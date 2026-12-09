@@ -18,6 +18,7 @@ POSTS = DATA('posts.json')
 from content_wine import WINE_PRICES, WINE_INTRO
 from content_mice import (SERVICES, SERVICES_TAGLINE, WHY_US, WHY_US_CLOSING, HOTELS, SPORT_LEAD, SPORT_WHO, SPORT_TEAMS_INTRO, SPORT_SECTIONS, SPORT_WHY_SUB, SPORT_CLOSING)
 from content_mice import SPORT_SERVED as SPORT_SERVED_FULL, SPORT_WHY as SPORT_WHY_FULL
+import content_chisinau
 from content_2026 import (WINERIES_2026, WINERIES_ON_REQUEST, AGENCY_PDF, TASTE5_DAYS, AGENCY_TOUR_TYPES, DAY_TOURS_2026, NEW_DAY_TOURS,
                           MICE_INTRO, MICE_PHILOSOPHY, MICE_WHY_MOLDOVA, MICE_WHY_DETAILS, MICE_SERVICES, MICE_WHY_US, MICE_HOTELS, SPORT_SINCE, SPORT_ASSOCIATIONS,
                           SPORT_CLUBS, SPORT_SERVED, SPORT_SERVICES, SPORT_CATERING, SPORT_TRANSPORT, SPORT_TRAINING, SPORT_COORDINATION, SPORT_TIRASPOL, SPORT_WHY, PROGRAMME_DAYS, PROGRAMME_FACTS,
@@ -1189,6 +1190,46 @@ def content_page(key, section, title, intro, src_slugs):
     layout(f'/{key}/', f'{title} | Enjoy Moldova', intro, body, [crumbs_ld(*([] if section == 'about-us' else [('Plan your trip', '/plan-your-trip/')]), (sec_name, sec_url), (title, f'/{key}/'))])
 
 
+def chisinau_page():
+    """Chișinău: four icon tabs instead of one long column. Texts in content_chisinau.py."""
+    c = content_chisinau
+    key, title, intro = 'about-moldova/chisinau', 'Chișinău', PAGES['about-moldova/chisinau'][2]
+    tabs = (('highlights', 'f-star', 'Highlights', 'What to see'), ('landmarks', 'f-tower', 'Yesterday & today', f'{len(c.LANDMARKS)} historic buildings'),
+            ('history', 'f-route', 'History', 'From 1436 to 1991'), ('people', 'f-bird', 'Famous people', f'{len(c.PEOPLE)} names'))
+    tab_html = ''.join(f'<a class="ch-tab" id="tab-{k}" href="#{k}">{ic(i, "ic ic-lg")}<b>{e(h)}</b><span>{e(s)}</span></a>' for k, i, h, s in tabs)
+    high = ''.join(f'<article class="card">{"<div class=ph>"}{pic(c.IMG + p + ".jpg", n, "(max-width: 640px) 90vw, 290px")}</div><div class="body"><h3>{e(n)}</h3><p class="meta">{e(x)}</p></div></article>'
+                   for p, n, x in c.HIGHLIGHTS)
+    chips = ''.join(f'<button type="button" class="chip{" on" if k == "culture" else ""}" data-filter="{k}">{e(n)} <small>{sum(x[0] == k for x in c.LANDMARKS)}</small></button>' for k, n in c.CATS)
+    chips += f'<button type="button" class="chip" data-filter="all">All <small>{len(c.LANDMARKS)}</small></button>'
+    year = lambda y: f' <small>{y}</small>' if y else ''
+    lands = ''.join(f'<li data-cats="{k}"><p class="then"><span>Yesterday</span>{e(a)}{year(ay)}</p><p class="now"><span>Today</span>{e(b)}{year(by)}</p></li>'
+                    for k, a, ay, b, by in c.LANDMARKS)
+    eras = ''.join(f'<details{" open" if i == 0 else ""}><summary>{e(h)}</summary><ol class="ch-time">{"".join(f"<li><b>{e(d)}</b><span>{e(x)}</span></li>" for d, x in items)}</ol></details>'
+                   for i, (h, items) in enumerate(c.ERAS))
+    theories = ''.join(f'<div class="feat"><h3>{e(h)}</h3><p>{e(x)}</p></div>' for h, x in c.NAME_THEORIES)
+    initials = lambda n: ''.join(w[0] for w in n.split('(')[0].replace('&', '').split()[:2])
+    people = ''.join(f'<li><i aria-hidden="true">{e(initials(n))}</i><div><b>{e(n)}</b><span>{e(x)}</span></div></li>' for n, x in c.PEOPLE)
+    trail = [('Plan your trip', '/plan-your-trip/'), ('About Moldova', '/about-moldova/')]
+    body = page_hero('About Moldova', title, intro, c.IMG + 'cityhall.jpg').replace('class="phero"', 'class="phero ch-hero"') + f"""
+<section class="section"><div class="wrap">{crumbs(*trail, (title, None))}
+<div class="ch-intro prose"><blockquote>“{e(c.QUOTE_LINE)}”</blockquote>{''.join(f'<p>{e(x)}</p>' for x in c.INTRO)}</div></div></section>
+<section class="facts section"><div class="wrap"><div class="grid g4">{''.join(f'<div><b>{e(n)}</b><span>{e(t)}</span></div>' for n, t in c.FACTS)}</div></div></section>
+<section class="section"><div class="wrap ch">
+<nav class="ch-tabs" aria-label="Chișinău sections">{tab_html}</nav>
+<div class="ch-panel" id="p-highlights"><h2>Chișinău highlights</h2><div class="grid g4">{high}</div>
+<p class="mt">{e(c.ALSO)}</p><div class="note mt"><b>Fancy a glass of Moldovan wine?</b> In town, try Carpe Diem Wine Shop &amp; Bar (136 Columna St) or the Wine.md tasting room (62 Șciusev St). Or visit one of the <a href="/tours/wineries/">wineries near Chișinău</a>.</div></div>
+<div class="ch-panel" id="p-landmarks"><h2>Landmarks: yesterday &amp; today</h2><p>Buildings in the city centre that have survived and still recall the architecture of the old days.</p>
+<div><div class="chips js-filter mt">{chips}</div><ul class="then-now js-items">{lands}</ul><p class="empty" hidden></p></div><p class="small mt">{e(c.LANDMARK_SOURCES)}</p></div>
+<div class="ch-panel" id="p-history"><h2>Historical background</h2>{eras}
+<h2 class="mt">Where does the name come from?</h2><p class="mb">{e(c.NAME_INTRO)}</p><div class="grid g2">{theories}</div><p class="small mt">{e(c.GEO)}</p></div>
+<div class="ch-panel" id="p-people"><h2>Famous people of Chișinău</h2><ul class="people">{people}</ul></div>
+</div></section>
+<section class="section pt0"><div class="wrap"><h2 class="mb">Tours that start in Chișinău</h2><div class="grid g3">{''.join(card(BY_SLUG[s]) for s in c.TOURS)}</div></div></section>{cta_band()}"""
+    layout(f'/{key}/', 'Chișinău: What to See, History & Landmarks | Enjoy Moldova',
+           'Chișinău highlights: cathedral, Triumphal Arch, parks and museums, historic buildings yesterday and today, history and famous people.',
+           body, [crumbs_ld(*trail, (title, f'/{key}/'))])
+
+
 def section_index(section, title, intro, img):
     items = ''.join(f'<a class="card link-card" href="/{k}/"><div class="body"><h3>{e(v[1])}</h3><p class="meta">{e(v[2])}</p><div class="foot"><span class="more">Read more →</span></div></div></a>'
                     for k, v in PAGES.items() if v[0] == section)
@@ -1743,7 +1784,7 @@ if __name__ == '__main__':
     for t in TOURS: tour_page(t)
     section_index('about-moldova', 'About Moldova', 'Facts, the capital, food and why Moldova is worth the trip.', '/img/orheiul-vechi.jpg')
     section_index('useful-info', 'Useful info', 'Practical information for your trip: phone numbers, customs, borders and embassies.', '/img/capriana.jpg')
-    for k, v in PAGES.items(): content_page(k, *v)
+    for k, v in PAGES.items(): chisinau_page() if k == 'about-moldova/chisinau' else content_page(k, *v)
     plan_hub(); safety_page(); itinerary_page(); cricova_vs_milestii()
     blog(); about_us(); mice_pages(); photo_credits(); wineries_page(); why_partner(); tour_samples(); contact(); legal_pages(); thank_you(); not_found()
     builder_page(); destinations_page()

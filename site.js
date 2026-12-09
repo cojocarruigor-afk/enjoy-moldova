@@ -332,3 +332,22 @@ $$('.js-gallery').forEach(g => {
   track.addEventListener('scroll', mark, { passive: true }); mark();
   slides.forEach((s, i) => s.addEventListener('click', () => wgOpen(slides, i)));
 });
+
+// Chișinău page: icon tabs show one section at a time (without JS all sections stay visible)
+const chTabs = $$('.ch-tab');
+if (chTabs.length) {
+  const show = key => chTabs.forEach(t => {
+    const on = t.id === `tab-${key}`;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-current', on);
+    $(`#p-${t.id.slice(4)}`).hidden = !on;
+  });
+  chTabs.forEach(t => t.addEventListener('click', e => {
+    e.preventDefault();
+    history.replaceState(null, '', t.hash);
+    show(t.hash.slice(1));
+  }));
+  const wanted = location.hash.slice(1);
+  show(chTabs.some(t => t.id === `tab-${wanted}`) ? wanted : 'highlights');
+  $('.ch .js-filter .chip.on')?.click();
+}
