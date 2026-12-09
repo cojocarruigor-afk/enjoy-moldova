@@ -352,19 +352,28 @@ if (chTabs.length) {
   $('.ch .js-filter .chip.on')?.click();
 }
 
-// MICE venues: show only the cards that match all four filters
+// MICE venues: show only the cards that fit the group size and match the four filters
 const venueForm = $('.v-filters');
 if (venueForm) {
   const apply = () => {
     const wanted = $$('select', venueForm).filter(s => s.value);
+    const people = +venueForm.elements.people.value || 0;
     let n = 0;
     $$('.v-card').forEach(c => {
-      const ok = wanted.every(s => (c.dataset[s.name] || '').split(' ').includes(s.value));
+      const ok = +c.dataset.max >= people && wanted.every(s => (c.dataset[s.name] || '').split(' ').includes(s.value));
       c.hidden = !ok;
       n += ok;
     });
     $('.v-count').textContent = n === 1 ? '1 venue' : n ? `${n} venues` : 'No venue matches these filters.';
   };
-  venueForm.addEventListener('change', apply);
+  venueForm.addEventListener('input', apply);
+  venueForm.addEventListener('submit', e => e.preventDefault()); // Enter in the number field must not reload the page
   venueForm.addEventListener('reset', () => setTimeout(apply));
+}
+
+// a venue card's "Request a quote" lands on the MICE form with the venue already written in
+const askedVenue = new URLSearchParams(location.search).get('venue');
+if (askedVenue && $('#ev-msg')) {
+  $('#ev-msg').value = `Venue: ${askedVenue}`;
+  addEventListener('load', () => $('#quote').scrollIntoView({ behavior: 'instant' }));
 }
