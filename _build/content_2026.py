@@ -307,12 +307,11 @@ MICE_WHY_DETAILS = [
         'Strong professional relationships with airlines, hotels, transport providers, travel companies and international industry associations',
         'Awarded Best Inbound Travel Agency in the Republic of Moldova (Moldova Tourism Awards 2024)',
     ], ('About us', '/about-us/')),
-    ('Conference hotels in Chișinău', [
-        'Radisson Blu Leogrand 5★: 143 rooms, six function rooms (520 sq m) and Moldova’s Convention Center (1,200 sq m, four divisible sections)',
-        'Courtyard by Marriott 4★: modern meeting and event space with audio-visual equipment, next to MallDova',
-        'MIMI Hotel & Business Center 4★: 108 rooms, six conference rooms for 10 to 150 participants',
-        'Bristol Central Park 4★: 114 rooms, three halls for up to 120, 100 and 30 participants',
-        'Mercure Chisinau Center Jazz 4★: 74 rooms, three meeting rooms, the largest about 150 sq m for up to 130 participants',
+    ('Event venues across Moldova', [
+        'Conference hotels in Chișinău: Radisson Blu Leogrand, Courtyard by Marriott, Mercure Jazz, ibis Styles, BERD’S, MIMI, Bristol Central Park, VisPas',
+        'Business and event centres in Chișinău: URBAN Business Center, Summit Events & Conference Centre, ARTCOR Creative Hub, maib park',
+        'Wineries: Castel Mimi, Cricova, Chateau Cojușna',
+        'In the regions: Codru Tourist Complex (Orhei), NORTEK (Bălți), Central Hotel (Soroca), Hotel Russia (Tiraspol)',
     ], ('Hotels & venues', '/mice/hotels-venues/')),
     ('Wineries for tastings and events', [
         'Cricova Wine Cellars', 'Château Purcari', 'Mileștii Mici Wine Cellars', 'Castel Mimi', 'Château Vartely', 'Château Cojușna', 'Asconi Winery',

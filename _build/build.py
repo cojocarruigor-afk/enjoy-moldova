@@ -16,7 +16,7 @@ ASSET_V = {f: hashlib.md5(open(os.path.join(os.path.dirname(os.path.dirname(os.p
 SITE_PAGES = {p['slug']: p for p in DATA('pages.json')}
 POSTS = DATA('posts.json')
 from content_wine import WINE_PRICES, WINE_INTRO
-from content_mice import (SERVICES, SERVICES_TAGLINE, WHY_US, WHY_US_CLOSING, HOTELS, SPORT_LEAD, SPORT_WHO, SPORT_TEAMS_INTRO, SPORT_SECTIONS, SPORT_WHY_SUB, SPORT_CLOSING)
+from content_mice import (SERVICES, SERVICES_TAGLINE, WHY_US, WHY_US_CLOSING, VENUES, VENUES_INTRO, VENUES_SHORT, VENUE_SUITS, SPORT_LEAD, SPORT_WHO, SPORT_TEAMS_INTRO, SPORT_SECTIONS, SPORT_WHY_SUB, SPORT_CLOSING)
 from content_mice import SPORT_SERVED as SPORT_SERVED_FULL, SPORT_WHY as SPORT_WHY_FULL
 import content_chisinau
 from content_2026 import (AGENCY_PDF, TASTE5_DAYS, AGENCY_TOUR_TYPES, DAY_TOURS_2026, NEW_DAY_TOURS,
@@ -66,6 +66,8 @@ SPRITE = '''<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 <symbol id="f-church" viewBox="0 0 48 48"><path d="M24 3v7M21 6h6M24 10c-6 4-9 8-9 12h18c0-4-3-8-9-12zM15 22h18v22H15zM21 44v-7a3 3 0 0 1 6 0v7M7 44h34"/></symbol>
 <symbol id="f-fortress" viewBox="0 0 48 48"><path d="M8 44V18h6v-5h5v5h10v-5h5v5h6v26zM8 27h32M20 44v-9a4 4 0 0 1 8 0v9"/></symbol>
 <symbol id="f-heart" viewBox="0 0 48 48"><path d="M24 42L8 26a8.5 8.5 0 0 1 16-12 8.5 8.5 0 0 1 16 12z"/><path d="M24 20l5 5-5 5-5-5z" fill="currentColor"/></symbol>
+<symbol id="f-people" viewBox="0 0 48 48"><circle cx="18" cy="16" r="7"/><path d="M5 40a13 13 0 0 1 26 0M32 10a7 7 0 0 1 0 13M36 28a13 13 0 0 1 8 12"/></symbol>
+<symbol id="f-bed" viewBox="0 0 48 48"><path d="M5 10v30M5 31h38v9M43 31v-6a6 6 0 0 0-6-6H21v12"/><circle cx="13" cy="23" r="4"/></symbol>
 <symbol id="f-bottle" viewBox="0 0 48 48"><path d="M20 4h8M21 4v9l-5 6v23a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V19l-5-6V4M16 26h16M16 36h16"/></symbol>
 </svg>'''
 
@@ -1641,16 +1643,16 @@ MICE_PAGES = [('/mice/why-moldova/', 'Why choose Moldova?'), ('/mice/services/',
 MICE_CARD_INTRO = {
     '/mice/why-moldova/': 'A distinctive destination. Meaningful connections. Memorable experiences.',
     '/mice/services/': 'Venues, AV, hotels, catering, transfers, registration and interpreters from one partner.',
-    '/mice/hotels-venues/': 'Five conference hotels in central Chișinău, meeting rooms for up to 1,200 m².',
+    '/mice/hotels-venues/': VENUES_SHORT,
     '/mice/sport-travel/': f'Team logistics for national associations and clubs since {SPORT_SINCE}.',
 }
 
 
 def mice_hero(title, intro, img, stats=True, cta='#quote', show_credit=True, note=''):
-    facts = (('2001', 'founded, local DMC'), ('5', 'conference hotels'), (str(len(SPORT_ASSOCIATIONS)), 'national football associations'), ('2024', 'Best Inbound Travel Agency'))
+    facts = (('2001', 'founded, local DMC'), (str(len(VENUES)), 'event venues'), (str(len(SPORT_ASSOCIATIONS)), 'national football associations'), ('2024', 'Best Inbound Travel Agency'))
     st = ''.join(f'<div><b>{a}</b><span>{e(b)}</span></div>' for a, b in facts)
     return f'''<section class="phero mice-hero" style="--hero:url({rsrc(img, 1600)});--hero-sm:url({rsrc(img, 960)})"><div class="wrap">
-{'<p class="eyebrow light">MICE &amp; Business Travel</p>' if stats else ''}<h1>{e(title)}</h1><p class="mh-lead">{e(intro)}</p>{f'<p class="mh-intro">{e(note)}</p>' if note else ''}
+{'<p class="eyebrow light">MICE &amp; Business Travel</p>' if stats else ''}<h1>{e(title)}</h1>{f'<p class="mh-lead">{e(intro)}</p>' if intro else ""}{f'<p class="mh-intro">{e(note)}</p>' if note else ''}
 <div class="ctas"><a class="btn btn-primary" href="{cta}">Request an event proposal</a><a class="{"btn btn-ghost-light" if stats else "mh-call"}" href="tel:{SITE["phone"].replace(" ", "")}">Call {SITE["phone"]}</a></div>
 {f'<div class="mice-stats">{st}</div>' if stats else ''}</div>{credit(img) if show_credit else ''}</section>'''
 
@@ -1673,16 +1675,16 @@ def rows_html(items, icon='f-romb'):
 
 
 def mice_pages():
-    imgs = {'/mice/why-moldova/': '/img/wine-tasting-table.jpg', '/mice/services/': '/img/cricova.jpg', '/mice/hotels-venues/': '/img/commons/radisson-blu-leogrand.jpg', '/mice/sport-travel/': '/img/commons/zimbru-stadium.jpg'}
+    imgs = {'/mice/why-moldova/': '/img/hero-vineyard.jpg', '/mice/services/': '/img/unsplash/svc-networking.jpg', '/mice/hotels-venues/': '/img/commons/radisson-blu-leogrand.jpg', '/mice/sport-travel/': '/img/commons/zimbru-stadium.jpg'}
     cards = ''.join(f'<a class="mice-card" href="{u}"><div class="ph">{pic(imgs[u], n, sizes="(max-width: 640px) 90vw, 300px")}</div><div class="mc-body"><h3>{e(n)}</h3><p>{e(MICE_CARD_INTRO[u])}</p><span class="mc-go">Explore <span aria-hidden="true">→</span></span></div></a>' for u, n in MICE_PAGES)
     intro = ''.join(f'<p>{e(x)}</p>' for x in MICE_INTRO)
     mice_layout('/mice/', 'Your trusted local DMC partner in Moldova', 'Conferences, seminars, corporate meetings, incentive trips and sport travel, organised end to end by one local team.',
-                '/img/unsplash/mice-cover.jpg', f"""<div class="mice-about"><div class="prose">{intro}</div><p class="mice-quote">{e(MICE_PHILOSOPHY)}</p></div>
-<h2 class="mice-h mt">What we organise</h2><div class="mice-grid">{cards}</div>""",
+                '/img/hero-river.jpg', f"""<div class="mice-about"><div class="prose">{intro}</div><p class="mice-quote">{e(MICE_PHILOSOPHY)}</p></div>
+<div class="mice-grid mt">{cards}</div>""",
                 'MICE and business travel in Moldova: conference venues, hotels, transport, catering and sport travel, organised by Enjoy Moldova by Solei Tourism, a DMC since 2001.')
     # ---- the four MICE pages share one template: cover, facts bar, short intro, card grids, closing band, related links
     for path, title, sub, cover, facts, intro, body, desc in mice_sub_pages():
-        mice_layout(path, title, sub, cover, mfacts(facts) + (f'<div class="m-intro reveal">{intro}</div>' if intro else '') + body + mice_band(path) + mice_related(path),
+        mice_layout(path, title, sub, cover, (mfacts(facts) if facts else '') + (f'<div class="m-intro reveal">{intro}</div>' if intro else '') + body + mice_band(path) + mice_related(path),
                     desc, form=False, biz=True)
 
 
@@ -1726,13 +1728,37 @@ def mice_related(path):
     return f'<nav class="m-related" aria-label="More on MICE"><span>More on MICE</span>{links}</nav>'
 
 
+def venue_list():
+    """Venue cards with the client's four filters (site.js hides the cards that do not match)."""
+    cards = ''
+    for key, name, place, kind, cap, facilities, suits, stay, types in VENUES:
+        words = {w.strip().lower() for w in suits.split(',')}
+        data = {'location': 'chisinau' if place == 'Chișinău' else 'regions', 'type': types,
+                'suit': ' '.join(k for k, _, ws in VENUE_SUITS if words & set(ws)),
+                'stay': 'onsite' if stay.startswith('On-site') else 'none' if stay else ''}
+        attrs = ''.join(f' data-{k}="{v}"' for k, v in data.items())
+        cards += (f'<article class="m-card v-card"{attrs}><div class="m-ph">{pic(f"/img/venues/{key}.jpg", name, sizes="(max-width: 640px) 92vw, (max-width: 980px) 46vw, 380px")}</div>'
+                  f'<div class="m-cb"><h2>{e(name)}</h2><p class="m-sub">{e(place)} · {e(kind)}</p>'
+                  f'<p>{e(" · ".join(w.strip().capitalize() for w in suits.split(",")))}</p>'
+                  f'<p class="v-cap">{ic("f-people")}{e(cap)}</p><p>{e(facilities)}</p>'
+                  + (f'<p class="v-stay">{ic("f-bed")}{e(stay)}</p>' if stay else '') + '</div></article>')
+    filters = [('location', 'Location', 'All locations', [('chisinau', 'Chișinău'), ('regions', 'Regions')]),
+               ('type', 'Venue type', 'All types', [('hotel', 'Hotel'), ('centre', 'Conference & event centre'), ('winery', 'Winery')]),
+               ('suit', 'Suitable for', 'All events', [(k, n) for k, n, _ in VENUE_SUITS]),
+               ('stay', 'Accommodation', 'Any', [('onsite', 'On-site'), ('none', 'Not on-site')])]
+    selects = ''.join(f'<label>{n}<select name="{k}" autocomplete="off"><option value="">{first}</option>' + ''.join(f'<option value="{v}">{e(t)}</option>' for v, t in opts) + '</select></label>'
+                      for k, n, first, opts in filters)
+    return (f'<section class="m-sec" aria-label="Venues"><form class="v-filters">{selects}<button type="reset" class="chip">Clear filters</button></form>'
+            f'<p class="v-count" aria-live="polite">{len(VENUES)} venues</p><div class="m-grid c3">{cards}</div></section>')
+
+
 def mice_sub_pages():
     # 1. Why choose Moldova
     why_img = ['/img/hero-river.jpg', '/img/unsplash/banquet-hall.jpg', '/img/wine-tasting-table.jpg', '/img/orheiul-vechi.jpg', '/img/unsplash/team-golden-hour.jpg', '/img/unsplash/event-room-setup.jpg']
     why = ''.join(mcard(h, x, img=im, details=f'<h4>{e(dt)}</h4>{mlist(items)}', link=lk)
                   for k, ((_, h, x), im, (dt, items, lk)) in enumerate(zip(MICE_WHY_MOLDOVA, why_img, MICE_WHY_DETAILS), 1))
     yield ('/mice/why-moldova/', 'Why choose Moldova for your next event?', 'A distinctive destination. Meaningful connections. Memorable experiences.', '/img/unsplash/meeting-room.jpg',
-           [('2001', 'local DMC since'), ('5', 'conference hotels in Chișinău'), ('1,200 sq m', 'largest convention center'), ('7', 'partner wineries')],
+           [('2001', 'local DMC since'), (str(len(VENUES)), 'event venues'), ('1,200 sq m', 'largest convention center'), ('7', 'partner wineries')],
            '<p>Conferences, executive meetings, incentive trips, team building and corporate celebrations: since 2001 Enjoy Moldova by Solei Tourism selects the venue, books the hotels and arranges transfers, catering, audio-visual equipment, interpreters and the social programme, with one point of contact from the first request to the last transfer.</p>',
            msec('Six reasons to meet in Moldova', why, 3),
            'Why choose Moldova for your next event: versatile venues, wine and gastronomy, culture and one local DMC partner for everything.')
@@ -1741,23 +1767,14 @@ def mice_sub_pages():
     svc = ''.join(mcard(h, x, img=im) for h, x, im in SERVICES)
     why_us = ''.join(mcard(h, x) for h, x in WHY_US)
     yield ('/mice/services/', 'Our services: MICE & conference packages', SERVICES_TAGLINE, '/img/unsplash/event-room-setup.jpg',
-           [('10', 'MICE services'), ('1', 'local point of contact'), ('2001', 'established'), ('5', 'conference hotels in Chișinău')],
+           [('10', 'MICE services'), ('1', 'local point of contact'), ('2001', 'established'), (str(len(VENUES)), 'event venues')],
            f'<p>{e(WHY_US_CLOSING[0])}</p>',
            msec('Our Services', svc, 5) + msec('Why work with us?', why_us, 4, after=f'<p class="m-note">{e(WHY_US_CLOSING[1])}</p>'),
            'MICE services in Moldova: conference venues, audio-visual, accommodation, catering, transfers, registration, interpreters, branding, networking and tours.')
 
-    # 3. Hotels & venues
-    rows = ''.join(f'<tr><th scope="row">{e(h["name"])}</th><td>{h["stars"]}-star</td><td>{e(h["rooms"])}</td><td>{e(h["halls"])}</td><td>{e(h["largest"])}</td></tr>' for h in HOTELS)
-    table = (f'<section class="m-sec reveal"><div class="m-sec-h"><h2>At a glance</h2></div><div class="m-table"><table><thead><tr><th scope="col">Hotel</th><th scope="col">Category</th>'
-             f'<th scope="col">Rooms</th><th scope="col">Meeting space</th><th scope="col">Largest room</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
-    hotels = ''.join(mcard(h['name'], head=f'<div class="m-spec"><span class="m-stars">{h["stars"]}-star hotel</span><b>{e(h["rooms"])} rooms</b><span>{e(h["location"])}</span></div>',
-                           sub=f'{h["halls"]} · largest: {h["largest"]}',
-                           details=f'<p><b>Best for:</b> {e(h["best"])}</p>' + ''.join(f'<p>{e(p)}</p>' for p in h['about']) + ''.join(f'<h4>{e(t)}</h4>{mlist(xs)}' for t, xs in h['blocks']),
-                           link=('Hotel website', h['web'])) for h in HOTELS)
-    yield ('/mice/hotels-venues/', 'Hotels & venues in Chișinău', 'Five conference hotels in the city centre, from 74 to 143 rooms, with meeting space up to 1,200 sq m.', '/img/commons/radisson-blu-leogrand.jpg',
-           [('5', 'conference hotels'), ('4–5-star', 'international and local brands'), ('74–143', 'rooms per hotel'), ('1,200 sq m', 'largest convention center')],
-           '', table + msec('The hotels', hotels, 3),
-           'Conference hotels in Chișinău: Radisson Blu Leogrand, Courtyard by Marriott, MIMI Hotel, Bristol Central Park and Mercure Jazz, with rooms and meeting capacity.')
+    # 3. Hotels & venues (client's list of 10.12.2026: short title, no facts bar, no table, no venue websites)
+    yield ('/mice/hotels-venues/', 'Hotels & venues', '', '/img/commons/radisson-blu-leogrand.jpg', [], f'<p>{e(VENUES_INTRO)}</p>', venue_list(),
+           'Event venues in Moldova: conference hotels, event centres and wineries in Chișinău and the regions, with capacity, facilities and accommodation.')
 
     # 4. Sport travel
     served = ''.join(mcard(h, x) for h, x in SPORT_SERVED_FULL)
@@ -1778,7 +1795,9 @@ def mice_sub_pages():
 
 
 def photo_credits():
-    rows = ''.join(f'<tr><td><a href="{c[2]}" rel="noopener" target="_blank">{e(p.rsplit("/", 1)[-1])}</a></td><td>{e(c[0] or "Wikimedia Commons")}</td><td>{e(c[1])}</td></tr>'
+    # venue photos: source named but not linked (client: no links to the venues' websites)
+    name = lambda p, c: e(p.rsplit("/", 1)[-1]) if p.startswith('/img/venues/') else f'<a href="{c[2]}" rel="noopener" target="_blank">{e(p.rsplit("/", 1)[-1])}</a>'
+    rows = ''.join(f'<tr><td>{name(p, c)}</td><td>{e(c[0] or "Wikimedia Commons")}</td><td>{e(c[1])}</td></tr>'
                    for p, c in sorted(PHOTO_CREDITS.items()))
     body = f'''{page_hero("About", "Photo credits", "Photos from Wikimedia Commons, Unsplash and other websites used here, with their authors and sources.", "/img/hero-vineyard.jpg")}
 <section class="section"><div class="wrap narrow">{crumbs(("Photo credits", None))}<div class="m-table"><table><thead><tr><th scope="col">Photo</th><th scope="col">Author</th><th scope="col">Licence</th></tr></thead><tbody>{rows}</tbody></table></div>
