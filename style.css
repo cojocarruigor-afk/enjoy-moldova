@@ -955,3 +955,18 @@ details.dest-type>summary h2{margin:0}
 .phero.tr-hero{background-position:center 75%;padding-top:200px}
 .phero.tr-hero::before{background:linear-gradient(180deg,rgba(30,10,15,0) 35%,rgba(30,10,15,.55) 70%,rgba(30,10,15,.82) 100%)}
 .phero.tr-hero{background-blend-mode:normal;padding-top:260px}
+
+/* wineries and monasteries */
+.card .ph.ph-none{display:flex;align-items:center;justify-content:center}
+.ph-none .ic{width:56px;height:56px;color:var(--wine);stroke-width:4}
+.pnum{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--wine);color:var(--on-dark);font:600 13px var(--sans);vertical-align:middle}
+.pmap{max-width:520px;margin:0 auto var(--s5);text-align:center}.pmap svg{width:100%;height:auto}
+.pmap a{cursor:pointer}.pmap a line{stroke:var(--wine);stroke-width:1}.pmap a .pt{fill:var(--wine)}
+.pmap a .bg{fill:var(--wine);stroke:#fff;stroke-width:1.5}.pmap a text{fill:#fff;font:600 10px var(--sans);text-anchor:middle}
+.pmap a:hover .bg,.pmap a:focus-visible .bg{fill:var(--ink)}
+.zone,.grid .card{scroll-margin-top:110px}
+.prose.place{max-width:760px}
+.place-loc{display:flex;gap:var(--s3);align-items:flex-start;background:var(--card);border-radius:var(--r);padding:14px 16px}
+.place-loc .ic{flex:none;width:26px;height:26px;color:var(--wine);stroke-width:5}
+.prose .wg{margin-bottom:var(--s3)}
+@media (max-width:640px){.prose .wc-ctas{flex-wrap:wrap}.prose .wc-ctas .btn{flex:1 1 100%}}
