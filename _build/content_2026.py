@@ -242,7 +242,7 @@ PROGRAMME_DAYS = {
         ('Arta Rustica and the legends of the north', 'B/L', 'The carpet studio Arta Rustica, then Soroca: the fortress, the Candle of Gratitude and the Roma quarter. Night in Soroca.'),
         ('Saharna Monastery and a cheese farm', 'B/D', 'Saharna and its 22 waterfalls, cheese tasting at the Fromage farm in Horodiște, a sarmale masterclass and dinner at Hanul Hanganu in Lalova.'),
         ('Țipova canyon and the legend of wine', 'B/L', 'The Țipova cave monastery, a one-hour hike to the waterfalls, lunch in Țipova, then a tour and tasting at Château Vartely.'),
-        ('Codrii forests, the House of Honey and Căpriana', 'B/L', 'The nature museum of the Codrii reserve, honey tasting and lunch at Conacul Mierii, then Căpriana, the oldest monastery in Moldova.'),
+        ('Codrii forests, the House of Honey and Căpriana', 'B/L', 'The nature museum of the Codrii reserve, honey tasting and lunch at Conacul Mierii, then Căpriana, one of the oldest monasteries in Moldova.'),
         ('Departure', 'B', 'Check-out and transfer to the airport.')],
     'wine-and-gastronomy': [
         ('Arrival in Chișinău', 'D', 'Transfer to the hotel and a first taste of Moldovan wine at the INVINO oenotheque.'),

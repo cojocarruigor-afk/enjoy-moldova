@@ -1,0 +1,1588 @@
+{
+ "zones": {
+  "winery": [
+   [
+    "near",
+    "Near Chișinău"
+   ],
+   [
+    "centre",
+    "Central Moldova"
+   ],
+   [
+    "south",
+    "South & south-east"
+   ],
+   [
+    "transnistria",
+    "Transnistria"
+   ]
+  ],
+  "monastery": [
+   [
+    "near",
+    "In and near Chișinău"
+   ],
+   [
+    "codri",
+    "Codri forests, west"
+   ],
+   [
+    "north",
+    "Orhei and the north"
+   ],
+   [
+    "southeast",
+    "South-east"
+   ]
+  ]
+ },
+ "places": [
+  {
+   "key": "cricova",
+   "kind": "winery",
+   "name": "Cricova",
+   "tagline": "An underground wine city just outside Chișinău.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location & wine region",
+     "Cricova town, about 15 km north of Chișinău · Codru wine region."
+    ],
+    [
+     "History",
+     "Founded in 1952, Cricova is one of Moldova's best-known wineries."
+    ],
+    [
+     "Wines & grapes",
+     "Leading producer of sparkling wines made by the classic French method (méthode champenoise), aged in bottle for up to three years, plus still wines."
+    ],
+    [
+     "Distinctive features",
+     "About 120 km of limestone galleries with streets named after wines, and collection cellars holding rare vintages and famous private collections."
+    ],
+    [
+     "Visitor experiences",
+     "Guided tours of the galleries by electric train, with tastings of 4 to 7 wines served with snacks or a full Moldovan lunch."
+    ],
+    [
+     "Did you know?",
+     "Heads of state, astronauts and celebrities from around the world have visited the Cricova cellars."
+    ]
+   ],
+   "coords": [
+    47.138,
+    28.862
+   ]
+  },
+  {
+   "key": "milestii-mici",
+   "kind": "winery",
+   "name": "Mileștii Mici",
+   "tagline": "Home of the largest wine collection in the world.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location & wine region",
+     "Mileștii Mici village, Ialoveni district, about 20 km south of Chișinău · Codru wine region."
+    ],
+    [
+     "History",
+     "Its wine collection has held the Guinness World Record as the largest in the world since 2005."
+    ],
+    [
+     "Wines & grapes",
+     "The \"Golden Collection\" of well over a million bottles includes Fetească, Riesling, Pinot, Codru and other classic Moldovan wines."
+    ],
+    [
+     "Distinctive features",
+     "A labyrinth of limestone galleries more than 200 km long, about 55 km of it used for wine, at depths of up to 85 m and a constant cool temperature."
+    ],
+    [
+     "Visitor experiences",
+     "Tours of the underground streets by car or minibus, followed by tastings of 3 to 5 wines in themed halls, with a European or traditional Moldovan lunch."
+    ],
+    [
+     "Did you know?",
+     "The cellars are so large that visitors drive through them rather than walk."
+    ]
+   ],
+   "coords": [
+    46.92,
+    28.83
+   ]
+  },
+  {
+   "key": "purcari",
+   "kind": "winery",
+   "name": "Château Purcari",
+   "tagline": "Moldova's historic flagship estate since 1827.",
+   "zone": "south",
+   "fields": [
+    [
+     "Location & wine region",
+     "Purcari village, Ștefan Vodă district, near the Dniester, about 115 km south-east of Chișinău · Ștefan Vodă wine region."
+    ],
+    [
+     "History",
+     "Founded in 1827 by imperial decree as the first specialised winery in Bessarabia."
+    ],
+    [
+     "Wines & grapes",
+     "Famous reds such as Negru de Purcari and Rară Neagră de Purcari, made from local and international varieties."
+    ],
+    [
+     "Distinctive features",
+     "An elegant château, historic cellars and a lake surrounded by vineyards, warmed by the nearby Black Sea."
+    ],
+    [
+     "Visitor experiences",
+     "Guided tours with Classic or Reserve tastings of 4 wines, a restaurant and stylish accommodation among the vines."
+    ],
+    [
+     "Did you know?",
+     "Negru de Purcari was served at the British royal court and is said to have been a favourite of Queen Elizabeth II."
+    ]
+   ],
+   "coords": [
+    46.53,
+    29.85
+   ]
+  },
+  {
+   "key": "vartely",
+   "kind": "winery",
+   "name": "Château Vartely",
+   "tagline": "A modern estate at the gateway to Orheiul Vechi.",
+   "zone": "centre",
+   "fields": [
+    [
+     "Location & wine region",
+     "Orhei, about 50 km north of Chișinău · Codru wine region."
+    ],
+    [
+     "History",
+     "A young and ambitious estate founded in 2004 to make wines to European quality standards."
+    ],
+    [
+     "Wines & grapes",
+     "Still and sparkling wines from young vineyards planted with vines from European nurseries."
+    ],
+    [
+     "Distinctive features",
+     "A modern winery and tasting complex, with wines awarded at many international competitions."
+    ],
+    [
+     "Visitor experiences",
+     "Tours that combine the history of Moldovan winemaking with modern technology, ending in tastings from Inspiro (2 wines) to Taraboste (6 wines) and a sparkling \"Bubbles\" flight."
+    ],
+    [
+     "Did you know?",
+     "Its location makes it the ideal wine stop on day trips to Orheiul Vechi and Curchi Monastery."
+    ]
+   ],
+   "coords": [
+    47.368,
+    28.827
+   ]
+  },
+  {
+   "key": "cojusna",
+   "kind": "winery",
+   "name": "Château Cojușna",
+   "tagline": "A French-style château on the edge of Chișinău.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location & wine region",
+     "Cojușna village, Strășeni district, just outside Chișinău · Codru wine region."
+    ],
+    [
+     "History",
+     "A historic winery that has grown into a château-style tourist complex."
+    ],
+    [
+     "Wines & grapes",
+     "Still wines and divins (Moldovan brandy) aged in oak barrels."
+    ],
+    [
+     "Distinctive features",
+     "The Migdal Gallery holds about 175,000 bottles, the tasting rooms are decorated in medieval style, and a tower offers a panoramic view over the vineyards."
+    ],
+    [
+     "Visitor experiences",
+     "Programmes range from the Degusto Tour with 2 wines to premium tastings with cheese and chocolate, a divin tasting and lunch or dinner in the restaurant."
+    ],
+    [
+     "Did you know?",
+     "One of the most exclusive bottles in its cellars is a 1990 Marsala."
+    ]
+   ],
+   "coords": [
+    47.094,
+    28.669
+   ]
+  },
+  {
+   "key": "etcetera",
+   "kind": "winery",
+   "name": "Et Cetera",
+   "tagline": "A family estate among vineyards, orchards and lavender fields.",
+   "zone": "south",
+   "fields": [
+    [
+     "Location & wine region",
+     "Crocmaz village, Ștefan Vodă district, in the south-east of Moldova · Ștefan Vodă wine region."
+    ],
+    [
+     "History",
+     "A family business of the Luchianov brothers, who planted their first vineyards in 2002 and built the winery in 2009."
+    ],
+    [
+     "Wines & grapes",
+     "Red, white, rosé and sparkling wines, known for complex bouquets and notes of forest fruit."
+    ],
+    [
+     "Distinctive features",
+     "A modern, sustainable approach to winemaking in a landscape of hills, vineyards, peach orchards and lavender fields."
+    ],
+    [
+     "Visitor experiences",
+     "Wine tours and tastings, home-style cooking in the panoramic restaurant and rooms in the estate's guesthouse."
+    ],
+    [
+     "Did you know?",
+     "The brothers decided to build the winery after their very first wine won a gold medal at a local competition."
+    ]
+   ],
+   "coords": [
+    46.45,
+    29.988
+   ]
+  },
+  {
+   "key": "asconi",
+   "kind": "winery",
+   "name": "Asconi",
+   "tagline": "A family winery and traditional-style village complex.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location & wine region",
+     "Puhoi village, Ialoveni district, about 35 km south of Chișinău · Codru wine region."
+    ],
+    [
+     "History",
+     "A family winery founded in 1994 that opened to tourism in the 2010s."
+    ],
+    [
+     "Wines & grapes",
+     "White and red wines, plus rosé, sparkling and dessert wines, including an ice wine, made with modern Italian equipment."
+    ],
+    [
+     "Distinctive features",
+     "The estate is built in traditional village style, with thatched-roof cottages, gardens and a restaurant serving Moldovan dishes."
+    ],
+    [
+     "Visitor experiences",
+     "Winery tours, tastings of 3 to 5 wines or a tasting with traditional lunch, overnight stays, and wine-painting masterclasses for groups."
+    ],
+    [
+     "Did you know?",
+     "Overnight guests sleep in traditional cottages with handmade thatched roofs."
+    ]
+   ],
+   "coords": [
+    46.824,
+    29.034
+   ]
+  },
+  {
+   "key": "kvint",
+   "kind": "winery",
+   "name": "KVINT",
+   "tagline": "Over a century of divin making in Tiraspol.",
+   "zone": "transnistria",
+   "fields": [
+    [
+     "Location & wine region",
+     "Tiraspol, on the left bank of the Dniester."
+    ],
+    [
+     "History",
+     "Founded in 1897, it is one of the oldest and largest producers of divins (Moldovan brandy), wines and spirits in the region."
+    ],
+    [
+     "Wines & grapes",
+     "Divins of different ages, up to 50 years old, plus wines and other spirits, made partly from its own vineyards on the left bank of the Dniester."
+    ],
+    [
+     "Distinctive features",
+     "Its cellars hold around 11 million litres of grape spirits aged from 1 to 60 years."
+    ],
+    [
+     "Visitor experiences",
+     "Tours of the historic factory and guided tastings of divins and wines, including divin-and-chocolate pairings, as part of a day in Tiraspol."
+    ],
+    [
+     "Did you know?",
+     "The KVINT factory appears on a local 5-rouble banknote."
+    ]
+   ],
+   "coords": [
+    46.837,
+    29.611
+   ]
+  },
+  {
+   "key": "buket-moldavii",
+   "kind": "winery",
+   "name": "Buket Moldavii (Bouquet of Moldova)",
+   "tagline": "Vermouths, herbal balms and divins from the left bank of the Dniester.",
+   "zone": "transnistria",
+   "fields": [
+    [
+     "Location & wine region",
+     "Dubăsari, on the left bank of the Dniester."
+    ],
+    [
+     "History",
+     "A company with about a century of history that makes drinks with classic technologies and original recipes."
+    ],
+    [
+     "Wines & grapes",
+     "More than 60 drinks, including vermouths made from natural herbal infusions, aromatised wines, fruit liqueurs, divins and sparkling wines from grapes such as Muscat Bessarabsky."
+    ],
+    [
+     "Distinctive features",
+     "Over 450 ha of vineyards and 30 ha of aromatic herbs and spices, used for its drinks and herbal teas."
+    ],
+    [
+     "Visitor experiences",
+     "A tour of the bottling line, the herb store, the Divin ageing cellar and the Cosmic Museum, followed by one of four themed tastings, from \"Autentică\" with a tea ceremony to a mixology tasting."
+    ],
+    [
+     "Did you know?",
+     "Its signature drink is a herbal \"Cosmic Balm\"."
+    ]
+   ],
+   "coords": [
+    47.266,
+    29.162
+   ]
+  },
+  {
+   "key": "comrat-wines",
+   "kind": "winery",
+   "name": "Comrat Wines (Vinuri de Comrat)",
+   "tagline": "Wine and Gagauz traditions in the south of Moldova.",
+   "zone": "south",
+   "fields": [
+    [
+     "Location & wine region",
+     "Comrat, capital of the autonomous region of Gagauzia, in the south of Moldova."
+    ],
+    [
+     "History",
+     "Founded in 1897, it is considered the oldest winery in southern Moldova."
+    ],
+    [
+     "Wines & grapes",
+     "Red and sweet red wines are a local speciality in Comrat."
+    ],
+    [
+     "Distinctive features",
+     "19th-century cellars, tasting halls, a \"Museum of Forgotten Things\" and a reconstructed Gagauz village."
+    ],
+    [
+     "Visitor experiences",
+     "Programmes from a winery tour to tastings of 3 to 4 wines with a Gagauz lunch, a festive \"Gagauz Holiday\" with folk music, dancing and national costumes, and rooms at the Hotel Wine Garden."
+    ],
+    [
+     "Did you know?",
+     "The Gagauz are an Orthodox people who speak a Turkic language close to Turkish."
+    ]
+   ],
+   "coords": [
+    46.301,
+    28.656
+   ]
+  },
+  {
+   "key": "carlevana",
+   "kind": "winery",
+   "name": "Carlevana",
+   "tagline": "The pioneer of Moldovan ice wine.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location & wine region",
+     "Merenii Noi village, Anenii Noi district, about 25 km from Chișinău."
+    ],
+    [
+     "History",
+     "Founded in 1959, with a new chapter after privatisation in 1996."
+    ],
+    [
+     "Wines & grapes",
+     "Still, sparkling, sweet and fortified wines, from varieties such as Riesling, Rară Neagră, Pinot Gris and Sauvignon Gris."
+    ],
+    [
+     "Distinctive features",
+     "Some of the largest plantings of Riesling and Rară Neagră in Moldova, and a full winemaking complex."
+    ],
+    [
+     "Visitor experiences",
+     "Themed tours of the production cycle with tastings of the Renaissance, Raritet or Collection wines, plus a restaurant opened in 2021; visits run Thursday to Sunday."
+    ],
+    [
+     "Did you know?",
+     "In 2003 it became the first winery in Moldova to produce ice wine, called \"Brumăriu\"."
+    ]
+   ],
+   "coords": [
+    46.891,
+    29.242
+   ]
+  },
+  {
+   "key": "poiana",
+   "kind": "winery",
+   "name": "Vinăria Poiana",
+   "tagline": "A boutique winery in a forest clearing of the Codri.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location & wine region",
+     "Near Ulmu village, Ialoveni district, about 30 km from Chișinău · Codru wine region."
+    ],
+    [
+     "History",
+     "The first vines were planted in 2003, and the winery opened to visitors in 2017."
+    ],
+    [
+     "Wines & grapes",
+     "Small volumes of elegant wines, starting with the Ulmu range, shaped by the cool forest climate."
+    ],
+    [
+     "Distinctive features",
+     "A hillside meadow sloping down to a lake, surrounded by elm and oak forests in the heart of the Codri reserve."
+    ],
+    [
+     "Visitor experiences",
+     "Tastings, a restaurant with an impressive panorama and local products, accommodation and bicycle rides around the estate."
+    ],
+    [
+     "Did you know?",
+     "The winery produces around 20,000 bottles a year."
+    ]
+   ],
+   "coords": [
+    47.014,
+    28.546
+   ]
+  },
+  {
+   "key": "castel-mimi",
+   "kind": "winery",
+   "name": "Castel Mimi",
+   "tagline": "Moldova's wine castle.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location & wine region",
+     "Bulboaca village, Anenii Noi district, about 35 km south-east of Chișinău · Codru wine region."
+    ],
+    [
+     "History",
+     "Built in 1893 by Constantin Mimi, a remarkable Bessarabian figure, and opened to the public in September 2016."
+    ],
+    [
+     "Wines & grapes",
+     "Red, white and rosé wines; Mimi modernised local viticulture with productive European varieties such as Aligoté."
+    ],
+    [
+     "Distinctive features",
+     "A restored castle and cellars with more than 1,000 barrels, most of them French oak."
+    ],
+    [
+     "Visitor experiences",
+     "Classic, Iconic, Authentic and Fusion programmes with lunch or dinner, plus a restaurant, hotel and events."
+    ],
+    [
+     "Did you know?",
+     "For many years the castle's beauty was hidden under a layer of concrete."
+    ]
+   ],
+   "coords": [
+    46.89,
+    29.3
+   ]
+  },
+  {
+   "key": "luca",
+   "kind": "winery",
+   "name": "Casa Vinicolă Luca",
+   "tagline": "Meet the winemaker behind the Carpe Diem wines.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location & wine region",
+     "Cricova, near Chișinău · Codru wine region."
+    ],
+    [
+     "History",
+     "The Luca family has made wine for four generations and, after years of deportation, rebuilt its estate, starting the current winery in 2011."
+    ],
+    [
+     "Wines & grapes",
+     "Carpe Diem and Casa Vinicolă Luca wines from local grapes such as Viorica and the Fetească family, including orange and sparkling wines."
+    ],
+    [
+     "Distinctive features",
+     "Labels with photo portraits, and the title of the most awarded family winery in Moldova."
+    ],
+    [
+     "Visitor experiences",
+     "A winery tour with the winemaker, an introduction to sabrage, and the Carpe Diem, Wine-Lover or Wine-Expert packages with 5 to 7 wines and a shared meal; tours in Romanian, English, German and Russian."
+    ],
+    [
+     "Did you know?",
+     "It made Moldova's first zero-dosage sparkling wine, a Brut Natur."
+    ]
+   ],
+   "coords": [
+    47.134,
+    28.866
+   ]
+  },
+  {
+   "key": "mircesti",
+   "kind": "winery",
+   "name": "Crama Mircești",
+   "tagline": "The \"Little Tuscany of Moldova\".",
+   "zone": "centre",
+   "fields": [
+    [
+     "Location & wine region",
+     "Mircești village, Ungheni district, about 80 km west of Chișinău · Codru wine region."
+    ],
+    [
+     "History",
+     "Founded in 2011 by Arcadie Foșnea."
+    ],
+    [
+     "Wines & grapes",
+     "The Crama Mircești and premium Bardul din Mircești ranges, from varieties such as Fetească Neagră, Pinot Noir, Riesling and Viorica."
+    ],
+    [
+     "Distinctive features",
+     "A restored Brâncoveanu-style boyar mansion and 15 ha of vineyards at 270–340 m above sea level."
+    ],
+    [
+     "Visitor experiences",
+     "Guided tours, tastings, traditional meals and family events, easy to combine with nearby Răciula and Palanca."
+    ],
+    [
+     "Did you know?",
+     "Its rolling hills earned it the nickname \"Little Tuscany of Moldova\"."
+    ]
+   ],
+   "coords": [
+    47.403,
+    28.0
+   ]
+  },
+  {
+   "key": "din-vale",
+   "kind": "winery",
+   "name": "Vinăria din Vale",
+   "tagline": "A family winery in a UNESCO biosphere reserve.",
+   "zone": "south",
+   "fields": [
+    [
+     "Location & wine region",
+     "Slobozia Mare village, Cahul district, in the far south · Valul lui Traian wine region."
+    ],
+    [
+     "History",
+     "A family business of the Davidescu family, founded in 2002."
+    ],
+    [
+     "Wines & grapes",
+     "Red, white and rosé wines from Fetească Neagră, Fetească Albă, Cabernet Sauvignon, Merlot and Pinot Noir, including the \"7 Coline\" range."
+    ],
+    [
+     "Distinctive features",
+     "More than 1,000 ha of its own vineyards and hundreds of French oak barrels, next to Lake Beleu in the Lower Prut reserve."
+    ],
+    [
+     "Visitor experiences",
+     "Visits and tastings by appointment, which go well with nature walks and birdwatching in the reserve."
+    ],
+    [
+     "Did you know?",
+     "Lake Beleu is a relic of the ancient Danube."
+    ]
+   ],
+   "coords": [
+    45.577,
+    28.176
+   ]
+  },
+  {
+   "key": "domeniile-pana",
+   "kind": "winery",
+   "name": "Domeniile Pană",
+   "tagline": "Artisanal wines from old vines.",
+   "zone": "south",
+   "fields": [
+    [
+     "Location & wine region",
+     "Slobozia Mare village, Cahul district, in the south · Valul lui Traian wine region."
+    ],
+    [
+     "History",
+     "Founded by winemaker Nicolae Minciună after 20 years of professional experience."
+    ],
+    [
+     "Wines & grapes",
+     "Artisanal wines made in a \"low intervention\" style from grapes grown on old vines."
+    ],
+    [
+     "Distinctive features",
+     "Old vines whose deep roots bring concentration and character to the wines, and a renovated cellar."
+    ],
+    [
+     "Visitor experiences",
+     "Tastings in the cellar, led by the winemaker himself, easy to combine with Vinăria din Vale."
+    ]
+   ],
+   "coords": [
+    45.575,
+    28.178
+   ]
+  },
+  {
+   "key": "unicorn",
+   "kind": "winery",
+   "name": "Unicorn Estate",
+   "tagline": "A micro-winery with a drop of Mount Athos in every bottle.",
+   "zone": "south",
+   "fields": [
+    [
+     "Location & wine region",
+     "Vineyards in central Moldova and in the Purcari microzone in the south-east."
+    ],
+    [
+     "History",
+     "Founded by winemaker Sergiu Gălușca after experience in the Napa Valley and in France."
+    ],
+    [
+     "Wines & grapes",
+     "Proprietor's wines: whites from central Moldova and reds from Purcari, including \"Vinul Miresei\" (The Bride's Wine) and the Equilibrium and Symbioz ranges."
+    ],
+    [
+     "Distinctive features",
+     "Sandy, mineral-rich soils in Purcari cooled by breezes from the Black Sea, and every bottle made under the founder's personal control."
+    ],
+    [
+     "Visitor experiences",
+     "The estate welcomes visitors. Ask us to arrange your visit."
+    ],
+    [
+     "Did you know?",
+     "Each Unicorn wine contains a drop of wine made together with monks on Mount Athos."
+    ]
+   ],
+   "coords": [
+    46.525,
+    29.86
+   ]
+  },
+  {
+   "key": "tataru",
+   "kind": "winery",
+   "name": "Crama Tataru",
+   "tagline": "A small family winery in the Codri hills.",
+   "zone": "centre",
+   "fields": [
+    [
+     "Location & wine region",
+     "Pitușca village, Călărași district · Codru wine region."
+    ],
+    [
+     "History",
+     "The Tataru family has made wine since the 2000s and launched its own brand in 2019."
+    ],
+    [
+     "Wines & grapes",
+     "Small batches of wines from Muscat, Chardonnay, Aligoté, Fetească Regală, Fetească Neagră and a Cabernet-Merlot blend."
+    ],
+    [
+     "Distinctive features",
+     "About 7 ha of vineyards on sunny slopes, with the whole family involved in the work."
+    ],
+    [
+     "Visitor experiences",
+     "Tastings with family hospitality, easy to combine with the monasteries and wooden churches of Călărași."
+    ]
+   ],
+   "coords": [
+    47.234,
+    28.424
+   ]
+  },
+  {
+   "key": "gogu",
+   "kind": "winery",
+   "name": "Gogu Winery",
+   "tagline": "Award-winning wines from a family courtyard.",
+   "zone": "south",
+   "fields": [
+    [
+     "Location & wine region",
+     "Căușeni, in the south-east of Moldova · Ștefan Vodă wine region."
+    ],
+    [
+     "History",
+     "Winemaker Ilie Gogu continues a family tradition of four generations."
+    ],
+    [
+     "Wines & grapes",
+     "Signature wines such as the Metafora range, from local and international varieties, and certified organic wines since 2024."
+    ],
+    [
+     "Distinctive features",
+     "A small winery in the family household that exports to more than ten countries."
+    ],
+    [
+     "Visitor experiences",
+     "Tastings with traditional food in a room in the family courtyard, by reservation only."
+    ],
+    [
+     "Did you know?",
+     "The visit pairs well with the historic Church of the Dormition in Căușeni."
+    ]
+   ],
+   "coords": [
+    46.65,
+    29.407
+   ]
+  },
+  {
+   "key": "doina-vin",
+   "kind": "winery",
+   "name": "Doina Vin",
+   "tagline": "A family winery with roots going back to 1875.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location & wine region",
+     "Răzeni village, Ialoveni district, about 30 km from Chișinău · Codru wine region."
+    ],
+    [
+     "History",
+     "Winemaking traditions here go back to 1875, and the winery is run by the Borș family."
+    ],
+    [
+     "Wines & grapes",
+     "Red, white, rosé and sweet wines from more than ten varieties, including Merlot, Viorica, Chardonnay, Sauvignon, Fetească Neagră and Pinot Noir."
+    ],
+    [
+     "Distinctive features",
+     "Over 200 ha of vineyards and a 150-year-old cellar."
+    ],
+    [
+     "Visitor experiences",
+     "Guided tours with tastings, farm-to-table food and stories from the owner, on weekdays."
+    ],
+    [
+     "Did you know?",
+     "A historic water tower on the estate is being prepared as a panoramic viewpoint."
+    ]
+   ],
+   "coords": [
+    46.767,
+    28.902
+   ]
+  },
+  {
+   "key": "pomusoara",
+   "kind": "winery",
+   "name": "Pomușoară Dulcișoară",
+   "tagline": "A family micro-winery with a cellar from the early 1800s.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location & wine region",
+     "Cojușna village, Strășeni district, just outside Chișinău · Codru wine region."
+    ],
+    [
+     "History",
+     "Geo and Victoria Lupașcu first grew table grapes by hand and in 2017 began making their own wine."
+    ],
+    [
+     "Wines & grapes",
+     "The Temelia range, including rosés, Muscat Ottonel and Merlot."
+    ],
+    [
+     "Distinctive features",
+     "About 2 ha of vineyards grown without chemicals and a renovated cellar dating back to the early 1800s."
+    ],
+    [
+     "Visitor experiences",
+     "Wine served with home-cooked meals and preserves in a warm family atmosphere."
+    ],
+    [
+     "Did you know?",
+     "The name means \"Sweet Little Fruit\"."
+    ]
+   ],
+   "coords": [
+    47.09,
+    28.672
+   ]
+  },
+  {
+   "key": "kislov",
+   "kind": "winery",
+   "name": "KISLOV Family Winery",
+   "tagline": "Step inside a real working family winery.",
+   "zone": "transnistria",
+   "fields": [
+    [
+     "Location & wine region",
+     "Gâsca village, near Bender, on the right bank of the Dniester, about 1 hour from Chișinău."
+    ],
+    [
+     "History",
+     "The Kislov family revived a winemaking tradition more than 100 years old."
+    ],
+    [
+     "Wines & grapes",
+     "Premium wines made in limited batches, about 6,000 bottles a year."
+    ],
+    [
+     "Distinctive features",
+     "Winemaking artefacts over 100 years old, some still in use today, and an ageing cellar."
+    ],
+    [
+     "Visitor experiences",
+     "A two-hour visit to the vineyards, production area and cellar, with a tasting of 3 to 4 wines with plăcinte and cheeses; lunch, an open-air cinema among the vines and a boutique hotel room can be added."
+    ],
+    [
+     "Did you know?",
+     "The open-air cinema seats up to 44 guests."
+    ]
+   ],
+   "coords": [
+    46.781,
+    29.441
+   ]
+  },
+  {
+   "key": "kara-gani",
+   "kind": "winery",
+   "name": "Kara Gani",
+   "tagline": "Wines with a Gagauz accent.",
+   "zone": "south",
+   "fields": [
+    [
+     "Location & wine region",
+     "Vulcănești, Gagauzia, in the far south of Moldova · Valul lui Traian wine region."
+    ],
+    [
+     "History",
+     "Founded in 2006 by the Cerven family, five generations of home winemakers."
+    ],
+    [
+     "Wines & grapes",
+     "Wines with a Gagauz character, including the Ciotra range."
+    ],
+    [
+     "Distinctive features",
+     "About 10 ha of vineyards farmed organically from the start."
+    ],
+    [
+     "Visitor experiences",
+     "A cellar tour, a small museum and tastings with authentic Gagauz dishes; the trip can include Trajan's Wall and the monument to the Battle of Cahul."
+    ],
+    [
+     "Did you know?",
+     "\"Kara\" means \"black\" in Gagauz, and \"Gani\" is the family's name."
+    ]
+   ],
+   "coords": [
+    45.682,
+    28.402
+   ]
+  },
+  {
+   "key": "atu",
+   "kind": "winery",
+   "name": "ATU Urban Winery",
+   "tagline": "Moldova's first urban winery.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location & wine region",
+     "58 Dacia Blvd, Chișinău, on the road to the airport · Codru wine region."
+    ],
+    [
+     "History",
+     "Founded in 2016 by Vlada and Victor Vutcărău."
+    ],
+    [
+     "Wines & grapes",
+     "Small batches of handcrafted wines, including the revived local grape Codrinschii."
+    ],
+    [
+     "Distinctive features",
+     "A creative, colourful space in a former industrial building, with graffiti-covered walls."
+    ],
+    [
+     "Visitor experiences",
+     "Tastings where guests can design their own wine label, and wine-painting workshops."
+    ],
+    [
+     "Did you know?",
+     "It is the easiest winery to visit for travellers with little time, as no long drive is needed."
+    ]
+   ],
+   "coords": [
+    46.975,
+    28.884
+   ]
+  },
+  {
+   "key": "saharna",
+   "kind": "monastery",
+   "name": "Saharna Monastery (Holy Trinity)",
+   "tagline": "A place of pilgrimage hidden in a green gorge above the Dniester.",
+   "zone": "north",
+   "fields": [
+    [
+     "Location",
+     "Saharna village, Rezina district, on the right bank of the Dniester, about 100 km north of Chișinău."
+    ],
+    [
+     "History",
+     "The monastery grew from a community of hermits who carved their cells into the cliffs; the present monastery was founded in 1776."
+    ],
+    [
+     "Architecture & heritage",
+     "The ensemble combines an old rock church cut into the cliff with the main Holy Trinity Church and monastic buildings in the valley below."
+    ],
+    [
+     "Significance",
+     "Saharna is one of the largest pilgrimage centres in Moldova and keeps the relics of Saint Macarius."
+    ],
+    [
+     "Legends & interesting facts",
+     "Legend says a monk saw the Mother of God on top of Grimidon Hill, and her footprint remained in the stone, where a small chapel now stands."
+    ],
+    [
+     "Visitor experience",
+     "Visitors venerate the relics, climb to the footprint for views over the gorge and walk along the Saharna river past its cascades and small waterfalls."
+    ]
+   ],
+   "coords": [
+    47.691,
+    28.974
+   ]
+  },
+  {
+   "key": "tipova",
+   "kind": "monastery",
+   "name": "Țipova Rock Monastery",
+   "tagline": "Moldova's largest cave monastery, carved straight into the Dniester cliffs.",
+   "zone": "north",
+   "fields": [
+    [
+     "Location",
+     "Țipova village, Rezina district, on the limestone cliffs of the right bank of the Dniester."
+    ],
+    [
+     "History",
+     "One of the oldest monastic sites in Moldova: its oldest cells are believed to be about a thousand years old, and monks expanded it over many centuries."
+    ],
+    [
+     "Architecture & heritage",
+     "Three groups of cells, chapels and a cave church were cut out of the rock on several levels, linked by narrow paths and stairs."
+    ],
+    [
+     "Significance",
+     "It is the largest rock monastery in Moldova and one of the most impressive in Eastern Europe."
+    ],
+    [
+     "Legends & interesting facts",
+     "Tradition says Stephen the Great married Maria Voichița here, and that the mythical poet Orpheus is buried near the waterfall of the Țipova river."
+    ],
+    [
+     "Visitor experience",
+     "Visitors follow cliff-side trails into the cave church, then walk down to the waterfall and enjoy wide views over the river valley."
+    ]
+   ],
+   "coords": [
+    47.616,
+    28.966
+   ]
+  },
+  {
+   "key": "curchi",
+   "kind": "monastery",
+   "name": "Curchi Monastery",
+   "tagline": "Often called the most beautiful monastery in Moldova.",
+   "zone": "north",
+   "fields": [
+    [
+     "Location",
+     "Curchi village, Orhei district, about 55 km north of Chișinău."
+    ],
+    [
+     "History",
+     "It was founded in the 1770s by the boyar brothers Iordache and Vasile Curchi, closed and turned to secular use in the Soviet period, then returned to the Church and restored."
+    ],
+    [
+     "Architecture & heritage",
+     "Its grand Cathedral of the Nativity of the Mother of God, built in the early 19th century, blends classical and Byzantine features under green domes."
+    ],
+    [
+     "Significance",
+     "Curchi is one of the most important architectural monuments of Bessarabia and a symbol of the revival of Moldovan monastic life."
+    ],
+    [
+     "Legends & interesting facts",
+     "The whole complex sits in a quiet valley framed by forest and a lake, a setting that has made it a favourite for photographers."
+    ],
+    [
+     "Visitor experience",
+     "Visitors stroll through the landscaped courtyard, see the restored cathedral and easily combine the stop with nearby Orheiul Vechi."
+    ]
+   ],
+   "coords": [
+    47.336,
+    28.655
+   ]
+  },
+  {
+   "key": "orheiul-vechi",
+   "kind": "monastery",
+   "name": "Orheiul Vechi Monastery and Historical Complex",
+   "tagline": "Nature, archaeology and faith in one dramatic river gorge.",
+   "zone": "north",
+   "fields": [
+    [
+     "Location",
+     "Butuceni and Trebujeni villages, Orhei district, in the Răut river gorge, about 60 km north of Chișinău."
+    ],
+    [
+     "History",
+     "The site has been inhabited since ancient times; its cave monastery dates back to the 13th century."
+    ],
+    [
+     "Architecture & heritage",
+     "Remains of a Geto-Dacian fortress, a Golden Horde town, medieval Moldavian settlements and old baths lie around the cave church cut into the cliff."
+    ],
+    [
+     "Significance",
+     "Orheiul Vechi is Moldova's best-known cultural landscape and an open-air museum, where the cave monastery is still home to praying monks."
+    ],
+    [
+     "Legends & interesting facts",
+     "A stone cross and a small church on top of the cliff mark the monastery, which can only be entered through a passage carved in the rock."
+    ],
+    [
+     "Visitor experience",
+     "Visitors climb to the cave church, take in panoramic views over the river loop and visit Butuceni, with its 19th-century peasant houses and a traditional lunch in a local guesthouse."
+    ]
+   ],
+   "coords": [
+    47.3,
+    28.98
+   ]
+  },
+  {
+   "key": "causeni",
+   "kind": "monastery",
+   "name": "Church of the Dormition of the Mother of God, Căușeni",
+   "tagline": "A half-buried church hiding Moldova's finest medieval frescoes.",
+   "zone": "southeast",
+   "fields": [
+    [
+     "Location",
+     "Centre of Căușeni town (str. Meșterul Radu 1), about 85 km south-east of Chișinău."
+    ],
+    [
+     "History",
+     "The church was built in the 17th–18th centuries, when Căușeni was a Tatar capital under Ottoman rule."
+    ],
+    [
+     "Architecture & heritage",
+     "It is set partly below ground level and its interior is covered with rare 18th-century frescoes in the style of the Hurez school, with warm colours on a deep blue background."
+    ],
+    [
+     "Significance",
+     "A national architectural monument and one of the most valuable medieval art monuments in Moldova, it was placed on the World Monuments Watch in 2010."
+    ],
+    [
+     "Legends & interesting facts",
+     "Tradition says it was built half underground because no church was allowed to rise higher than a rider on horseback."
+    ],
+    [
+     "Visitor experience",
+     "Visitors enter a church-museum managed by the National Museum of Art, restored with support from the Moldovan and US governments, open Tuesday to Sunday, 10:00–18:00."
+    ]
+   ],
+   "coords": [
+    46.65,
+    29.407
+   ]
+  },
+  {
+   "key": "hagimus",
+   "kind": "monastery",
+   "name": "Martha and Mary Monastery (Hagimus)",
+   "tagline": "A young convent known for its music and its healing spring.",
+   "zone": "southeast",
+   "fields": [
+    [
+     "Location",
+     "Near Hagimus village, Căușeni district, about 75 km south-east of Chișinău, off the Căușeni–Bender road."
+    ],
+    [
+     "History",
+     "It was founded in 1997 by Bishop Dorimedont and has grown into a complete monastic ensemble in just a few decades."
+    ],
+    [
+     "Architecture & heritage",
+     "The complex includes four churches and two chapels, among them a two-storey church of Saints Martha and Mary and a small wooden church dedicated to Stephen the Great."
+    ],
+    [
+     "Significance",
+     "The convent is a spiritual and educational centre, with an arts lyceum and free summer camps for children."
+    ],
+    [
+     "Legends & interesting facts",
+     "The nuns' choir has recorded several albums of carols and sacred songs and sang at Putna Monastery in 2004, at the 500th anniversary of Stephen the Great's death."
+    ],
+    [
+     "Visitor experience",
+     "Pilgrims stop at the Spring of the Mother of God, blessed in 2005, and guided visits can be booked in Romanian, Russian and English."
+    ]
+   ],
+   "coords": [
+    46.765,
+    29.48
+   ]
+  },
+  {
+   "key": "noul-neamt",
+   "kind": "monastery",
+   "name": "Noul Neamț Monastery, Chițcani",
+   "tagline": "\"New Neamț\", with one of the tallest bell towers in the region.",
+   "zone": "southeast",
+   "fields": [
+    [
+     "Location",
+     "Chițcani village, near Tighina (Bender), on the Dniester, about 70 km south-east of Chișinău."
+    ],
+    [
+     "History",
+     "It was founded in 1864 by monks from the famous Neamț Monastery in Romania, closed in the Soviet period and reopened in 1989."
+    ],
+    [
+     "Architecture & heritage",
+     "The monastery has four churches with icons from the 18th to the 20th centuries and a bell tower about 70 metres high."
+    ],
+    [
+     "Significance",
+     "It carries on the spiritual traditions of Neamț and today also houses a theological seminary."
+    ],
+    [
+     "Legends & interesting facts",
+     "The bell tower can be seen from far across the Dniester plain and is one of the landmarks of the area."
+    ],
+    [
+     "Visitor experience",
+     "Visitors tour the churches and the courtyard, and the stop fits naturally into a day trip to Tighina Fortress and Tiraspol."
+    ]
+   ],
+   "coords": [
+    46.782,
+    29.611
+   ]
+  },
+  {
+   "key": "capriana",
+   "kind": "monastery",
+   "name": "Căpriana Monastery",
+   "tagline": "One of Moldova's oldest monasteries and a symbol of national revival.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location",
+     "Căpriana village, Strășeni district, in the Codri forest reserve, about 40 km north-west of Chișinău."
+    ],
+    [
+     "History",
+     "First documented in the 1420s and rebuilt in stone in the 16th century, it was closed in Soviet times and reopened in 1989; the complex was restored in 2003–2007."
+    ],
+    [
+     "Architecture & heritage",
+     "The complex has three churches, including the Church of the Dormition, considered the oldest surviving church in Moldova."
+    ],
+    [
+     "Significance",
+     "Supported by Moldavian princes, it was a major cultural centre whose library once held one of the richest collections of old manuscripts in the region."
+    ],
+    [
+     "Legends & interesting facts",
+     "Gavriil Bănulescu-Bodoni, the first Metropolitan of Chișinău, is buried here, and local legends speak of treasures hidden in the old church."
+    ],
+    [
+     "Visitor experience",
+     "Visitors explore the churches with a guide, walk in the surrounding forest and can continue to Château Cojușna for a wine tasting."
+    ]
+   ],
+   "coords": [
+    47.128,
+    28.509
+   ]
+  },
+  {
+   "key": "hancu",
+   "kind": "monastery",
+   "name": "Hâncu Monastery",
+   "tagline": "A peaceful convent in a forest valley of the Codri hills.",
+   "zone": "codri",
+   "fields": [
+    [
+     "Location",
+     "Bursuc village, Nisporeni district, about 55 km west of Chișinău."
+    ],
+    [
+     "History",
+     "It was founded in 1678 by the high steward Mihail Hâncu after his daughter Parascheva chose monastic life."
+    ],
+    [
+     "Architecture & heritage",
+     "The convent is dedicated to Saint Parascheva, with a large cathedral of the Holy Apostles Peter and Paul and well-tended gardens."
+    ],
+    [
+     "Significance",
+     "Hâncu is one of the oldest and most visited convents in central Moldova."
+    ],
+    [
+     "Legends & interesting facts",
+     "Tradition says young Parascheva hid from Tatar raiders in these very forests before founding her religious life here."
+    ],
+    [
+     "Visitor experience",
+     "Visitors enjoy the quiet setting, drink from the spring believed to bring healing and walk in the surrounding nature reserve."
+    ]
+   ],
+   "coords": [
+    47.095,
+    28.299
+   ]
+  },
+  {
+   "key": "frumoasa",
+   "kind": "monastery",
+   "name": "Frumoasa Monastery",
+   "tagline": "The monastery of the \"beautiful valley\".",
+   "zone": "codri",
+   "fields": [
+    [
+     "Location",
+     "Frumoasa village, Călărași district, in the Codri forests, about 70 km north-west of Chișinău."
+    ],
+    [
+     "History",
+     "It was founded in 1804 by monks from Neamț Monastery, closed in 1946, used for decades as a home for children with disabilities and returned to the monks in 1994."
+    ],
+    [
+     "Architecture & heritage",
+     "Its churches have been patiently restored, and the monastery keeps icons and objects from its old wooden church."
+    ],
+    [
+     "Significance",
+     "One of its novices was the future Metropolitan Iosif Naniescu, a great church leader of the 19th century."
+    ],
+    [
+     "Legends & interesting facts",
+     "The monastery and the village take their name from the valley where it was built, as \"frumoasa\" means \"beautiful\" in Romanian."
+    ],
+    [
+     "Visitor experience",
+     "Visitors see the small monastery museum and enjoy walks in the forested valley."
+    ]
+   ],
+   "coords": [
+    47.33,
+    28.401
+   ]
+  },
+  {
+   "key": "raciula",
+   "kind": "monastery",
+   "name": "Răciula Monastery",
+   "tagline": "A forest convent on the \"Monastery Route\" of Călărași.",
+   "zone": "codri",
+   "fields": [
+    [
+     "Location",
+     "Răciula village, Călărași district, about 60 km north-west of Chișinău."
+    ],
+    [
+     "History",
+     "It began in the late 18th century as a small hermitage for monks and became a convent in 1811, when nuns from a nearby hermitage settled here."
+    ],
+    [
+     "Architecture & heritage",
+     "The complex includes churches dedicated to the Nativity of the Mother of God and to Saint Nicholas and a wooden church of Saint Demetrius from 1927."
+    ],
+    [
+     "Significance",
+     "Răciula is part of the Călărași Monastery Route, which links several historic monasteries in the Codri forests."
+    ],
+    [
+     "Legends & interesting facts",
+     "The hermitage took its name from the forest glade where it was founded."
+    ],
+    [
+     "Visitor experience",
+     "Visitors stop at the well-kept spring and can combine the visit with the Honey House in Răciula and the monasteries of Hârjauca and Frumoasa."
+    ]
+   ],
+   "coords": [
+    47.305,
+    28.35
+   ]
+  },
+  {
+   "key": "condrita",
+   "kind": "monastery",
+   "name": "Condrița Monastery",
+   "tagline": "A forest monastery just half an hour from Chișinău.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location",
+     "Condrița village, Chișinău municipality, in the Codri forest, about 25 km from the city centre."
+    ],
+    [
+     "History",
+     "Documents point to around 1783, when it depended on Căpriana Monastery; it became independent in 1918, was closed in the communist era and reopened in 1993."
+    ],
+    [
+     "Architecture & heritage",
+     "The men's monastery has two churches and monastic cells set among oak forests."
+    ],
+    [
+     "Significance",
+     "It is dedicated to Saint Nicholas and is one of the oldest monasteries close to the capital."
+    ],
+    [
+     "Legends & interesting facts",
+     "Tradition places its beginnings much earlier, in 1616."
+    ],
+    [
+     "Visitor experience",
+     "Visitors enjoy a quiet half-day escape from the city with forest walks around the monastery."
+    ]
+   ],
+   "coords": [
+    47.057,
+    28.572
+   ]
+  },
+  {
+   "key": "varzaresti",
+   "kind": "monastery",
+   "name": "Vărzărești Monastery",
+   "tagline": "The oldest documented monastery in Moldova.",
+   "zone": "codri",
+   "fields": [
+    [
+     "Location",
+     "Vărzărești village, Nisporeni district, about 70 km west of Chișinău."
+    ],
+    [
+     "History",
+     "It is first mentioned in a charter of Prince Alexander the Good dated 25 April 1420 and has been a convent since 1815."
+    ],
+    [
+     "Architecture & heritage",
+     "The convent keeps the miracle-working icon of the Mother of God of Vărzărești, a fragment of the Holy Cross and relics of saints."
+    ],
+    [
+     "Significance",
+     "In 2020 the National Bank of Moldova issued a commemorative coin for the monastery's 600th anniversary."
+    ],
+    [
+     "Legends & interesting facts",
+     "Tradition links its founding to a local nobleman named Stan Vărzari, and the icon became known as miracle-working after it survived a fire."
+    ],
+    [
+     "Visitor experience",
+     "Pilgrims come to pray before the icon and to enjoy the calm of this six-century-old place of prayer."
+    ]
+   ],
+   "coords": [
+    47.105,
+    28.183
+   ]
+  },
+  {
+   "key": "cosauti",
+   "kind": "monastery",
+   "name": "Cosăuți Monastery",
+   "tagline": "A stone monastery on a scenic bend of the Dniester.",
+   "zone": "north",
+   "fields": [
+    [
+     "Location",
+     "Cosăuți village, Soroca district, on the Dniester, 15 km from Soroca and about 170 km from Chișinău."
+    ],
+    [
+     "History",
+     "The first monastery was founded in 1729, closed in 1833 and later destroyed by landslides; the new complex was built from 1990 onwards."
+    ],
+    [
+     "Architecture & heritage",
+     "The new buildings are made of the famous local Cosăuți stone, and a small chapel still marks the site of the old monastery."
+    ],
+    [
+     "Significance",
+     "It is dedicated to the Protection of the Mother of God and continues almost three centuries of monastic life in the area."
+    ],
+    [
+     "Legends & interesting facts",
+     "The nearby \"La Pristol\" spring is linked to the legend of an old monk whose prayer made clear water flow from the rock."
+    ],
+    [
+     "Visitor experience",
+     "Visitors drink from the spring and can combine the visit with Soroca Fortress and the open-air workshops of the Cosăuți stonemasons."
+    ]
+   ],
+   "coords": [
+    48.226,
+    28.281
+   ]
+  },
+  {
+   "key": "rudi",
+   "kind": "monastery",
+   "name": "Rudi Monastery",
+   "tagline": "One of the most secluded convents in Moldova.",
+   "zone": "north",
+   "fields": [
+    [
+     "Location",
+     "Rudi village, Soroca district, in the Rudi–Arionești landscape reserve near the Dniester."
+    ],
+    [
+     "History",
+     "Its Holy Trinity Church was built between 1770 and 1777, and the monastery survived destruction and closure over the following centuries."
+    ],
+    [
+     "Architecture & heritage",
+     "The church is a rare example in Bessarabia of the medieval Moldavian architectural style, with thick stone walls and a slender silhouette."
+    ],
+    [
+     "Significance",
+     "Rudi is one of the most valuable religious monuments of northern Moldova."
+    ],
+    [
+     "Legends & interesting facts",
+     "The surrounding reserve also hides a point of the UNESCO-listed Struve Geodetic Arc."
+    ],
+    [
+     "Visitor experience",
+     "Visitors walk down a forest path to the castle-like main building and enjoy viewpoints over the Dniester valley."
+    ]
+   ],
+   "coords": [
+    48.327,
+    27.901
+   ]
+  },
+  {
+   "key": "wooden-church-chisinau",
+   "kind": "monastery",
+   "name": "Wooden Church of the Dormition, Chișinău (Village Museum)",
+   "tagline": "One of the oldest wooden churches in Moldova, right in the capital.",
+   "zone": "near",
+   "fields": [
+    [
+     "Location",
+     "Village Museum (Muzeul Satului), 56 Dacia Blvd, at the southern entrance to Chișinău, near a lake."
+    ],
+    [
+     "History",
+     "Tradition dates the church to 1642, when monks of Hârjauca Monastery raised it from Codri oak, while the national monument register dates it to 1820; it later served the village of Hirișeni and was moved to Chișinău in 2009."
+    ],
+    [
+     "Architecture & heritage",
+     "Restorers numbered and reused about 400 old oak beams, rebuilt the roof and treated the wood, and the church reopened in 2011."
+    ],
+    [
+     "Significance",
+     "It is a protected national monument and a symbol of old Moldovan wooden architecture."
+    ],
+    [
+     "Legends & interesting facts",
+     "By 2009 it had collapsed into a pile of beams with icons and books among the ruins, before it was rescued and rebuilt with traditional methods."
+    ],
+    [
+     "Visitor experience",
+     "The church is still active, and visitors can see it together with the museum's traditional village houses and a second relocated wooden church from Gârbova."
+    ]
+   ],
+   "coords": [
+    46.972,
+    28.89
+   ]
+  },
+  {
+   "key": "palanca",
+   "kind": "monastery",
+   "name": "Wooden Church of Palanca",
+   "tagline": "A village church built without a single metal nail.",
+   "zone": "codri",
+   "fields": [
+    [
+     "Location",
+     "Palanca village, Hârjauca commune, Călărași district, about 70 km north-west of Chișinău."
+    ],
+    [
+     "History",
+     "It was built between 1819 and 1826 by the local community together with the monks of Hârjauca Monastery."
+    ],
+    [
+     "Architecture & heritage",
+     "The church is made of hand-hewn beams joined with traditional dovetail joints, without metal nails."
+    ],
+    [
+     "Significance",
+     "A protected national monument, it is one of the best examples of the wooden churches that once dotted the Codri forests."
+    ],
+    [
+     "Legends & interesting facts",
+     "In the early 2000s it was taken apart piece by piece, every beam numbered, and rebuilt on a new site to protect it from water damage."
+    ],
+    [
+     "Visitor experience",
+     "Visitors discover it on the Wooden Churches Route of Călărași, the district that holds most of Moldova's roughly 60 wooden churches."
+    ]
+   ],
+   "coords": [
+    47.334,
+    28.202
+   ]
+  }
+ ]
+}

@@ -75,7 +75,7 @@ TOURS = [
          card='1.5 million bottles, 80 m underground',
          highlights=['Petru Costin Gallery: Soviet-era collection and the largest horseshoe collection (Guinness record)',
                      'Mileștii Mici: 200 km of limestone tunnels and about 1.5 million bottles',
-                     'Căpriana, the oldest monastery in Moldova, in the Codrii forests'],
+                     'Căpriana, one of the oldest monasteries in Moldova, in the Codrii forests'],
          inclusions=[TRANSPORT, GUIDE, 'Entry fee at the Petru Costin Gallery of Collections', 'Cellar tour with a local guide (tasting not included)'],
          extras=['Wine tasting at Mileștii Mici', 'Traditional lunch in Căpriana village'],
          notes=['The gallery is open Wednesday to Sunday.']),
@@ -111,7 +111,7 @@ TOURS = [
          images=['/img/tours/cricova-winery-and-orheiul-vechi-tour-1.jpg', '/img/cricova.jpg', '/img/orheiul-vechi.jpg']),
     dict(slug='capriana-monastery', title='Căpriana Monastery & Château Cojușna', kind='day', duration='Full day',
          cats=['day-trips', 'culture-heritage', 'wine-tours'],
-         summary='The oldest monastery in Moldova, deep in the Codrii forest, then a French-style château with cellars and a distillery.',
+         summary='One of the oldest monasteries in Moldova, deep in the Codrii forest, then a French-style château with cellars and a distillery.',
          card='Oldest monastery + château tasting',
          highlights=['Căpriana Monastery, first mentioned in 1420',
                      'Château Cojușna cellars, distillery and wine collection',
@@ -328,7 +328,7 @@ DESTINATIONS = [
      ['hiking-tour-tipova-saharna', 'countryside-tour']),
     ('orheiul-vechi', 'Orheiul Vechi', (47.30, 28.98), 'Cave monasteries in the Răut gorge, 60 km from Chișinău, nominated for UNESCO.', '/img/orheiul-vechi.jpg',
      ['old-orhei-complex-and-chateau-vartely-winery', 'cricova-winery-and-orheiul-vechi-tour', 'wine-and-gastronomy', 'culturewineandgastronomytour']),
-    ('capriana', 'Căpriana Monastery', (47.128, 28.509), 'The oldest monastery in Moldova, first mentioned in 1420, deep in the Codrii forests.', '/img/capriana.jpg',
+    ('capriana', 'Căpriana Monastery', (47.128, 28.509), 'One of the oldest monasteries in Moldova, first documented in the 1420s, deep in the Codrii forests.', '/img/capriana.jpg',
      ['capriana-monastery', 'milestii-mici-wine-cellars-and-private-gallery-by-petru-costin', 'culturewineandgastronomytour']),
     ('cricova', 'Cricova', (47.138, 28.862), 'An underground wine city with 120 km of streets named after wines.', '/img/cricova.jpg',
      ['cricova-winery-and-orheiul-vechi-tour', 'wine-and-gastronomy', 'culturewineandgastronomytour', 'countryside-tour', 'wine-tastings']),
@@ -367,7 +367,7 @@ DEST_KIND = {'cricova': 'winery', 'milestii-mici': 'winery', 'castel-mimi': 'win
 
 # Smaller points on the map: the wineries from our tasting list and the sights named in the tours.
 # Coordinates: OpenStreetMap (Nominatim), 24 Oct 2026. Texts: facts from moldova.solei.md only.
-WINE_LIST = 'One of the 13 wineries in our wine tours & tastings programme. Ask us for a tasting.'
+WINE_LIST = 'In our wine tours & tastings programme. Ask us for a tasting.'
 POIS = [
     # key, name, kind, (lat, lon), icon, text, tour slugs
     ('vartely', 'Château Vartely', 'winery', (47.368, 28.827), 'f-glass',

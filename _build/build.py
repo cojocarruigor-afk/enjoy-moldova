@@ -19,7 +19,7 @@ from content_wine import WINE_PRICES, WINE_INTRO
 from content_mice import (SERVICES, SERVICES_TAGLINE, WHY_US, WHY_US_CLOSING, HOTELS, SPORT_LEAD, SPORT_WHO, SPORT_TEAMS_INTRO, SPORT_SECTIONS, SPORT_WHY_SUB, SPORT_CLOSING)
 from content_mice import SPORT_SERVED as SPORT_SERVED_FULL, SPORT_WHY as SPORT_WHY_FULL
 import content_chisinau
-from content_2026 import (WINERIES_2026, WINERIES_ON_REQUEST, AGENCY_PDF, TASTE5_DAYS, AGENCY_TOUR_TYPES, DAY_TOURS_2026, NEW_DAY_TOURS,
+from content_2026 import (AGENCY_PDF, TASTE5_DAYS, AGENCY_TOUR_TYPES, DAY_TOURS_2026, NEW_DAY_TOURS,
                           MICE_INTRO, MICE_PHILOSOPHY, MICE_WHY_MOLDOVA, MICE_WHY_DETAILS, MICE_SERVICES, MICE_WHY_US, MICE_HOTELS, SPORT_SINCE, SPORT_ASSOCIATIONS,
                           SPORT_CLUBS, SPORT_SERVED, SPORT_SERVICES, SPORT_CATERING, SPORT_TRANSPORT, SPORT_TRAINING, SPORT_COORDINATION, SPORT_TIRASPOL, SPORT_WHY, PROGRAMME_DAYS, PROGRAMME_FACTS,
                           PROGRAMME_INCLUDED, PROGRAMME_HIGHLIGHTS, NEW_TOUR_PHOTOS, SPORT_TRUSTED)
@@ -86,7 +86,7 @@ def rsrc(path, w):
     return f"/img/r/{w}/{path[5:].rsplit('.', 1)[0]}.webp"
 
 
-PHOTO_CREDITS = DATA('photo_credits.json')  # Wikimedia Commons photos: author, licence, file page
+PHOTO_CREDITS = DATA('photo_credits.json')  # photos not our own: author or website, licence, source page
 
 
 def credit(path):
@@ -300,7 +300,7 @@ MENU = [
         ('Wineries & wine tastings', [('All wineries', '/tours/wineries/', True)]),
         ('By interest', [('Wine tours', '/tours/wine-tours/', False), ('Culture & heritage', '/tours/culture-heritage/', False),
                          ('Nature & countryside', '/tours/nature-countryside/', False), ('Active trips', None, False)])]),
-    ('Destinations', '/destinations/', [('By type', [(n, f'/destinations/#{k}', True) for k, n in DEST_TYPES])]),
+    ('Destinations', '/destinations/', [('By type', [(n, {'wineries': '/tours/wineries/', 'monasteries': '/destinations/monasteries/'}.get(k, f'/destinations/#{k}'), True) for k, n in DEST_TYPES])]),
     ('Plan your trip', '/plan-your-trip/', [
         ('Before you go', [('Is Moldova safe?', '/plan-your-trip/is-moldova-safe/', False), ('Moldova in 3, 5 or 7 days', '/plan-your-trip/moldova-itinerary/', True),
                            ('Cricova or Mileștii Mici?', '/plan-your-trip/cricova-vs-milestii-mici/', True), ('Build my trip', None, False)]),
@@ -591,13 +591,26 @@ def place_badges(items, W, H):
     return {items[i][0]: (min(max(p[0], 20), W - 20), min(max(p[1], 20), H - 20)) for i, p in enumerate(pos)}
 
 
-def moldova_map(page_links=False):
+def map_land():
+    """Width, height and background of the map: border, Nistru, country names."""
     border = chaikin(simplify_ring([proj(*p) for p in GEO['country'][0]], 1.6), True)
     river = [p for p in max(GEO['nistru'], key=len) if p[1] <= 48.47 and 27.56 <= p[0] <= 30.13]  # the Moldovan stretch
     nistru = chaikin(simplify([proj(*p) for p in river], 1.4), False)
     cx = sum(x for x, _ in border) / len(border)
     cy = sum(y for _, y in border) / len(border)
     W, H = 480, int(PAD * 2 + (LAT0 - 45.42) * K)
+    sx, sy = proj(28.55, 48.05)
+    px, py = proj(27.55, 47.55)
+    land = f'''<text class="ctry" x="40" y="{H * .55:.0f}">ROMANIA</text><text class="ctry" x="{W - 120}" y="70">UKRAINE</text>
+<path class="land draw" pathLength="1" d="{to_path(border, True)}"/>
+<path class="stitch" d="{to_path(border, True)}" transform="translate({cx:.1f} {cy:.1f}) scale(.955) translate({-cx:.1f} {-cy:.1f})"/>
+<path class="river draw" pathLength="1" d="{to_path(nistru, False)}"/>
+<text class="rname" x="{sx + 40:.0f}" y="{sy - 18:.0f}">Nistru</text><text class="rname" x="{px - 40:.0f}" y="{py:.0f}">Prut</text>'''
+    return W, H, land
+
+
+def moldova_map(page_links=False):
+    W, H, land = map_land()
 
     # every point: key, name, kind, real x/y, radius, icon
     pts = [(k, n, 'hub' if k == 'chisinau' else DEST_KIND.get(k, 'sight'), *proj(lon, lat), 19 if k == 'chisinau' else 17, MAP_ICON.get(k), True)
@@ -626,14 +639,8 @@ def moldova_map(page_links=False):
 {line}<circle class="pt" cx="{x:.1f}" cy="{y:.1f}" r="3"/><g transform="translate({bx:.1f} {by:.1f})"><g class="b-in"><circle class="bg" r="{r}"/>{inner}</g>
 <text class="lbl" x="{-(r + 8) if left else r + 8}" y="5" text-anchor="{'end' if left else 'start'}">{e(name)}</text></g></g>''')
 
-    sx, sy = proj(28.55, 48.05)
-    px, py = proj(27.55, 47.55)
     svg = f'''<svg class="mdmap" viewBox="0 0 {W} {H}" data-zoom="{zx:.0f} {zy:.0f} {zw:.0f} {zh:.0f}" role="group" aria-label="Illustrated map of Moldova with the places we visit">
-<text class="ctry" x="40" y="{H * .55:.0f}">ROMANIA</text><text class="ctry" x="{W - 120}" y="70">UKRAINE</text>
-<path class="land draw" pathLength="1" d="{to_path(border, True)}"/>
-<path class="stitch" d="{to_path(border, True)}" transform="translate({cx:.1f} {cy:.1f}) scale(.955) translate({-cx:.1f} {-cy:.1f})"/>
-<path class="river draw" pathLength="1" d="{to_path(nistru, False)}"/>
-<text class="rname" x="{sx + 40:.0f}" y="{sy - 18:.0f}">Nistru</text><text class="rname" x="{px - 40:.0f}" y="{py:.0f}">Prut</text>
+{land}
 <g class="compass" transform="translate({W - 50} {H - 60})"><svg class="ic" x="-18" y="-18" width="36" height="36"><use href="#f-sun"/></svg><text y="-26">N</text></g>
 {''.join(badges)}</svg>'''
 
@@ -652,9 +659,13 @@ def moldova_map(page_links=False):
         panels.append(f'''<article class="dest-panel" data-dest="{key}" hidden><div class="ph" style="background-image:url({rsrc(img, 960)})"></div>
 <div class="dp-body"><h3>{e(name)}</h3><p>{e(blurb)}</p>{extra}{f'<h4>{len(slugs)} tours go here</h4><ul class="dp-tours">{tour_li(slugs)}</ul>' if slugs else ''}</div></article>''')
     for key, name, kind, _, icon, text, slugs in POIS:
+        more = ''
+        if key in PLACES:
+            text = PLACES[key]['tagline'] if kind == 'winery' else text
+            more = f'<p><a class="more" href="{place_url(key)}">About {e(name)} →</a></p>'
         ask = wa(f'Hello! I’d like a tour and tasting at {name}.', 'Ask for a tasting', 'btn btn-wa') if kind == 'winery' else ''
         panels.append(f'''<article class="dest-panel poi-panel" data-dest="{key}" hidden><div class="dp-body"><div class="dp-ic k-{kind}">{ic(icon, 'ic ic-lg')}</div>
-<p class="eyebrow">{KIND_LABEL[kind]}</p><h3>{e(name)}</h3><p>{e(text)}</p><h4>{'Included in' if len(slugs) > 1 else 'Visited on'}</h4><ul class="dp-tours">{tour_li(slugs)}</ul>{ask}</div></article>''')
+<p class="eyebrow">{KIND_LABEL[kind]}</p><h3>{e(name)}</h3><p>{e(text)}</p>{more}<h4>{'Included in' if len(slugs) > 1 else 'Visited on'}</h4><ul class="dp-tours">{tour_li(slugs)}</ul>{ask}</div></article>''')
     intro = '''<article class="dest-panel dp-intro" data-dest=""><div class="dp-body"><h3>Moldova on one map.</h3>
 <p>The big points are our destinations, the small ones the wineries and sights on our tours. Tap any of them.</p></div></article>'''
     n_w = sum(1 for p in pts if p[2] == 'winery')
@@ -869,7 +880,7 @@ def home():
     best = [BY_SLUG[s] for s in BESTSELLERS]
     n_day = sum(t['kind'] == 'day' and t['slug'] != 'wine-tastings' for t in TOURS)
     cat_chips = (f'<a class="chip" href="/tours/day-trips/">{ic("f-sun")}1-day trips <small>{n_day}</small></a>'
-                 f'<a class="chip" href="/tours/wineries/">{ic("f-glass")}Wineries &amp; wine tastings <small>13</small></a>'
+                 f'<a class="chip" href="/tours/wineries/">{ic("f-glass")}Wineries &amp; wine tastings <small>25</small></a>'
                  f'<a class="chip" href="/destinations/">{ic("f-route")}Destinations</a>')
     n_places = len(DESTINATIONS) + len(POIS)
     proof = [('2001', 'organising trips in Moldova, from Chișinău'), ('Awarded', 'Best Inbound Travel Agency in the Republic of Moldova, more than once'),
@@ -935,9 +946,9 @@ MULTI = [t for t in TOURS if t['kind'] == 'multi']
 def tours_index():
     """Tours = Popular tours (1-day trips live; weekend trips and city breaks soon) + Wineries + By interest (soon)."""
     popular = f'<a class="chip on" href="/tours/day-trips/">{ic("f-sun")}1-day trips <small>{len(DAY_TRIPS)}</small></a>'
-    body = page_hero('Tours', 'Tours in Moldova', 'Private 1-day trips from Chișinău and wine tastings at 13 wineries. Every tour can be adjusted to your dates.', '/img/cricova.jpg') + f'''
+    body = page_hero('Tours', 'Tours in Moldova', 'Private 1-day trips from Chișinău and wine tastings at Moldova’s wineries. Every tour can be adjusted to your dates.', '/img/cricova.jpg') + f'''
 <section class="section"><div class="wrap">{crumbs(('Tours', None))}
-<div class="chips">{popular}<a class="chip" href="/tours/wineries/">{ic("f-glass")}Wineries &amp; wine tastings <small>7</small></a>
+<div class="chips">{popular}<a class="chip" href="/tours/wineries/">{ic("f-glass")}Wineries &amp; wine tastings <small>25</small></a>
 <a class="chip" href="/travel-agencies/tour-samples/">{ic("f-route")}Multi-day programmes <small>{len(MULTI)}</small></a></div>
 <p class="small">Coming soon: weekend trips (2–3 days), city breaks and tours by interest.</p>
 <h2 class="mb mt">1-day trips from Chișinău</h2>
@@ -945,44 +956,144 @@ def tours_index():
 <p class="small mt">Prices are being updated for 2027. Travel agency? See our <a href="/travel-agencies/tour-samples/">customized tour samples</a>.</p>
 </div></section>{cta_band('Not sure which tour fits? We’ll suggest one.')}'''
     layout('/tours/', 'Tours in Moldova: 1-Day Trips & Wine Tastings | Enjoy Moldova',
-           'Private 1-day trips from Chișinău and wine tastings at 13 Moldovan wineries: Cricova, Mileștii Mici, Purcari, Château Vartely and more.',
+           'Private 1-day trips from Chișinău and wine tastings at Moldovan wineries: Cricova, Mileștii Mici, Purcari, Château Vartely and more.',
            body, [crumbs_ld(('Tours', '/tours/'))])
 
 
-def wineries_page():
-    """Wineries & wine tastings: the 7 wineries of the 2026 price list, complete: description, days, every tasting with its price per group size."""
-    day_tour = {'cricova': 'cricova-winery-and-orheiul-vechi-tour', 'milestii-mici': 'milestii-mici-wine-cellars-and-private-gallery-by-petru-costin',
-                'castel-mimi': 'trip-to-transnistria', 'vartely': 'old-orhei-complex-and-chateau-vartely-winery', 'cojusna': 'chisinau-cojusna',
-                'asconi': 'chisinau-asconi', 'purcari': 'causeni-purcari'}
-    cards = []
-    for w in WINERIES_2026:
-        pr = WINE_PRICES[w['key']]
-        head = ''.join(f'<th scope="col">{n}<small>{"pax"}</small></th>' for n in pr['pax'])
-        rows = ''.join(f'<tr><th scope="row">{e(o)}</th>' + ''.join(f'<td>{"–" if v is None else f"{v}€"}</td>' for v in vals) + '</tr>' for o, vals in pr['rows'])
-        tour = BY_SLUG.get(day_tour.get(w['key'], ''))
-        extra = {'cricova': ['/img/cricova.jpg'], 'milestii-mici': ['/img/milestii-mici.jpg'], 'purcari': ['/img/purcari.jpg']}.get(w['key'], [])
-        gdir = os.path.join(ROOT, 'img', 'wineries', 'g')
-        photos = [f'/img/wineries/g/{f}' for f in sorted(os.listdir(gdir)) if f.startswith(w['key'] + '-')] + extra
-        slides = ''.join(f'<button class="wg-slide" type="button" data-full="{rsrc(ph, 1600)}" aria-label="Enlarge photo {n} of {len(photos)}: {e(w["name"])}">{pic(ph, w["name"], sizes="(max-width: 980px) 100vw, 560px")}</button>' for n, ph in enumerate(photos, 1))
-        cards.append(f"""<article class="winery-card" id="{w['key']}"><div class="wg js-gallery"><div class="wg-track">{slides}</div>
+# ---------------------------------------------------------------- wineries and monasteries (client's two documents, 12.2026)
+PLACES_DATA = DATA('places.json')
+PLACES = {p['key']: p for p in PLACES_DATA['places']}
+MAIN_DEST = {d[0] for d in DESTINATIONS}
+IN_TRANSNISTRIA = {'kvint', 'buket-moldavii', 'kislov', 'noul-neamt'}
+KIND_LIST = {'winery': ('/tours/wineries/', 'Wineries', 'f-glass'), 'monastery': ('/destinations/monasteries/', 'Monasteries', 'f-church')}
+# photos we already had; new ones are /img/places/<key>.jpg
+OLD_PHOTO = {**{k: f'/img/{k}.jpg' for k in ('cricova', 'milestii-mici', 'purcari')},
+             **{k: f'/img/wineries/g/{k}-{n}.jpg' for k, n in (('vartely', 1), ('cojusna', 1), ('asconi', 3), ('castel-mimi', 1))},
+             'kvint': '/img/commons/kvint-distillery.jpg', 'saharna': '/img/saharna.jpg',
+             'orheiul-vechi': '/img/orheiul-vechi.jpg', 'capriana': '/img/capriana.jpg', 'hancu': '/img/commons/hancu-monastery.jpg'}
+DAY_TOUR = {'cricova': 'cricova-winery-and-orheiul-vechi-tour', 'milestii-mici': 'milestii-mici-wine-cellars-and-private-gallery-by-petru-costin',
+            'castel-mimi': 'trip-to-transnistria', 'vartely': 'old-orhei-complex-and-chateau-vartely-winery', 'cojusna': 'chisinau-cojusna',
+            'asconi': 'chisinau-asconi', 'purcari': 'causeni-purcari'}
+
+
+def place_url(key):
+    """One page per place: its destination page when there is one."""
+    return f'/destinations/{key}/' if key in MAIN_DEST else f"{KIND_LIST[PLACES[key]['kind']][0]}{key}/"
+
+
+def place_photo(key):
+    new = f'/img/places/{key}.jpg'
+    return new if os.path.exists(ROOT + new) else OLD_PHOTO.get(key)
+
+
+def from_price(key):
+    return min(v for _, r in WINE_PRICES[key]['rows'] for v in r if v)
+
+
+def tasting_html(key):
+    """Photos, opening days and every tasting with its price: the wineries of the 2026 price list."""
+    pr, name = WINE_PRICES[key], PLACES[key]['name']
+    head = ''.join(f'<th scope="col">{n}<small>pax</small></th>' for n in pr['pax'])
+    rows = ''.join(f'<tr><th scope="row">{e(o)}</th>' + ''.join(f'<td>{"–" if v is None else f"{v}€"}</td>' for v in vals) + '</tr>' for o, vals in pr['rows'])
+    tour = BY_SLUG.get(DAY_TOUR.get(key, ''))
+    extra = {'cricova': ['/img/cricova.jpg'], 'milestii-mici': ['/img/milestii-mici.jpg'], 'purcari': ['/img/purcari.jpg']}.get(key, [])
+    gdir = os.path.join(ROOT, 'img', 'wineries', 'g')
+    photos = [f'/img/wineries/g/{f}' for f in sorted(os.listdir(gdir)) if f.startswith(key + '-')] + extra
+    slides = ''.join(f'<button class="wg-slide" type="button" data-full="{rsrc(ph, 1600)}" aria-label="Enlarge photo {n} of {len(photos)}: {e(name)}">{pic(ph, name, sizes="(max-width: 980px) 100vw, 720px")}</button>' for n, ph in enumerate(photos, 1))
+    return f"""<h2 id="tastings">Tastings &amp; prices</h2>
+<div class="wg js-gallery"><div class="wg-track">{slides}</div>
 <button class="wg-nav prev" type="button" aria-label="Previous photo">‹</button><button class="wg-nav next" type="button" aria-label="Next photo">›</button><div class="wg-dots"></div></div>
-<div class="wc-body"><h3>{e(pr['title'])}</h3>
-<p class="wc-meta">{ic('f-sun')}{e(pr['days'])}<span>From <b>€{min(v for _, r in pr['rows'] for v in r if v)}</b> per person</span></p>
-{''.join(f'<p>{e(x)}</p>' for x in pr['text'].split(chr(10)))}
-<details class="wine-more"><summary>See tastings &amp; prices <span>{len(pr['rows'])} options</span></summary><div class="wine-prices"><table><caption>Price in EUR per 1 person, by group size</caption><thead><tr><th scope="col">Tour &amp; tasting</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>
+<p class="wc-meta">{ic('f-sun')}{e(pr['days'])}<span>From <b>€{from_price(key)}</b> per person</span></p>
+<details class="wine-more" open><summary>Tastings &amp; prices <span>{len(pr['rows'])} options</span></summary><div class="wine-prices"><table><caption>Price in EUR per 1 person, by group size</caption><thead><tr><th scope="col">Tour &amp; tasting</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>
 <ul class="wine-notes">{''.join(f'<li>{e(n)}</li>' for n in pr['notes'])}<li>Wine tours run in {e(pr['langs'])}</li></ul></details>
-<div class="wc-ctas"><a class="btn btn-primary" href="{QUOTE}">Request this tasting</a>{f'<a class="btn btn-outline" href="{tour["url"]}">Full-day tour with this winery</a>' if tour else ''}</div></div></article>""")
-    others = ''.join(f'<li>{e(n)}</li>' for n in WINERIES_ON_REQUEST)
-    body = page_hero('Tours', 'Wineries & wine tastings', 'Seven of Moldova’s best wineries, from Guinness-record cellars to family estates. Transport from Chișinău, tasting and guide arranged.', '/img/milestii-mici.jpg') + f"""
+<div class="wc-ctas"><a class="btn btn-primary" href="{QUOTE}">Request this tasting</a>{f'<a class="btn btn-outline" href="{tour["url"]}">Full-day tour with this winery</a>' if tour else ''}</div>"""
+
+
+def place_text(key):
+    """The client's text for one place, whole; then its tastings or an enquiry button."""
+    p = PLACES[key]
+    (where_h, where), *rest = p['fields']
+    text = ''.join(f'<div class="note mt"><b>Did you know?</b> {e(v)}</div>' if h == 'Did you know?' else f'<h2>{e(h)}</h2><p>{e(v)}</p>' for h, v in rest)
+    ask = (tasting_html(key) if key in WINE_PRICES else
+           f'<div class="wc-ctas mt"><a class="btn btn-primary" href="{QUOTE}">Ask about this {p["kind"]}</a>{wa("Hello! I’d like to visit " + p["name"] + ".")}</div>')
+    return f"""{TRANSNISTRIA_WARN if key in IN_TRANSNISTRIA else ''}<p class="place-loc">{ic('f-route')}<span><b>{e(where_h)}:</b> {e(where)}</span></p>{text}{ask}"""
+
+
+def place_card(key, num=None):
+    p = PLACES[key]
+    img = place_photo(key)
+    ph = f'<div class="ph">{pic(img, p["name"])}</div>' if img else f'<div class="ph ph-none">{ic(KIND_LIST[p["kind"]][2], "ic ic-lg")}</div>'
+    price = f'<div class="foot"><span>Tasting from <b>€{from_price(key)}</b> per person</span></div>' if key in WINE_PRICES else ''
+    n = f'<span class="pnum">{num}</span>' if num else ''
+    return f'<a class="card" id="{key}" href="{place_url(key)}">{ph}<div class="body"><h3>{n}{e(p["name"])}</h3><p class="meta">{e(p["tagline"])}</p>{price}</div></a>'
+
+
+def places_map(keys):
+    """One kind of place on the map: numbered dots (the numbers on the cards), each a link to the place."""
+    W, H, land = map_land()
+    pts = {k: proj(PLACES[k]['coords'][1], PLACES[k]['coords'][0]) for k in keys}
+    placed = place_badges([(k, x, y, 10) for k, (x, y) in pts.items()], W, H)
+    dots = ''.join(f'<a href="{place_url(k)}" aria-label="{n}. {e(PLACES[k]["name"])}"><title>{n}. {e(PLACES[k]["name"])}</title>'
+                   f'<line x1="{pts[k][0]:.1f}" y1="{pts[k][1]:.1f}" x2="{placed[k][0]:.1f}" y2="{placed[k][1]:.1f}"/><circle class="pt" cx="{pts[k][0]:.1f}" cy="{pts[k][1]:.1f}" r="2.5"/>'
+                   f'<circle class="bg" cx="{placed[k][0]:.1f}" cy="{placed[k][1]:.1f}" r="10"/><text x="{placed[k][0]:.1f}" y="{placed[k][1] + 4:.1f}">{n}</text></a>'
+                   for n, k in enumerate(keys, 1))
+    return f'<div class="pmap"><svg class="mdmap" viewBox="0 0 {W} {H}" role="group" aria-label="Map of Moldova">{land}{dots}</svg><p class="small">The numbers match the list below. Tap one to open it.</p></div>'
+
+
+def place_list(kind):
+    """Zone chips, the map and every place of this kind as cards, zone by zone."""
+    zones = []
+    for z, label in PLACES_DATA['zones'][kind]:
+        keys = sorted((k for k, p in PLACES.items() if p['kind'] == kind and p['zone'] == z), key=lambda k: k not in WINE_PRICES)
+        zones.append((z, label, keys))
+    order = [k for _, _, keys in zones for k in keys]
+    chips = ''.join(f'<a class="chip" href="#z-{z}">{e(label)} <small>{len(keys)}</small></a>' for z, label, keys in zones)
+    groups = ''.join(f'<h2 class="mt mb zone" id="z-{z}">{e(label)}</h2><div class="grid g3">{"".join(place_card(k, order.index(k) + 1) for k in keys)}</div>' for z, label, keys in zones)
+    return f'<div class="chips mb">{chips}</div>{places_map(order)}{groups}'
+
+
+def place_pages():
+    """A page for every winery and monastery that has no destination page of its own."""
+    pois = {p[0]: p[6] for p in POIS}
+    for key, p in PLACES.items():
+        if key in MAIN_DEST:
+            continue
+        list_url, list_name, _ = KIND_LIST[p['kind']]
+        img = place_photo(key)
+        hero = page_hero(list_name, p['name'], p['tagline'], img or ('/img/hero-vineyard.jpg' if p['kind'] == 'winery' else '/img/orheiul-vechi.jpg'))
+        if not img:  # no photo of this place yet: a plain header, not somebody else's picture
+            hero = f'<section class="phero"><div class="wrap"><p class="eyebrow light">{list_name}</p><h1>{e(p["name"])}</h1><p>{e(p["tagline"])}</p></div></section><div class="ornament"></div>'
+        tours = [BY_SLUG[s] for s in pois.get(key, []) if s != 'wine-tastings' and s in BY_SLUG]
+        tours_html = f'<h2 class="mt mb">Tours that go there</h2><div class="grid g3">{"".join(card(t) for t in tours[:3])}</div>' if tours else ''
+        near = sorted((k for k in PLACES if k != key), key=lambda k: km_between(p['coords'], PLACES[k]['coords']))[:3]
+        body = hero + f"""
+<section class="section"><div class="wrap">{crumbs((list_name, list_url), (p['name'], None))}
+<article class="prose place">{place_text(key)}</article>{tours_html}
+<h2 class="mt mb">Nearby wineries and monasteries</h2><div class="grid g3">{''.join(place_card(k) for k in near)}</div>
+<p class="mt"><a class="more" href="{list_url}">All {list_name.lower()} →</a></p></div></section>{cta_band(f'Want to visit? Tell us your dates.', f'Hello! I’d like to visit {p["name"]}.')}"""
+        layout(place_url(key), f'{p["name"]}, Moldova: Visitor Guide | Enjoy Moldova', f'{p["tagline"]} {p["fields"][0][1]}'[:158], body,
+               [crumbs_ld((list_name, list_url), (p['name'], place_url(key)))])
+
+
+def monasteries_page():
+    body = page_hero('Destinations', 'Monasteries and Places of Worship of Moldova',
+                     'Cave monasteries cut into river cliffs, quiet convents in the Codri forests and old wooden churches.', place_photo('curchi') or '/img/orheiul-vechi.jpg') + f"""
+<section class="section"><div class="wrap">{crumbs(('Destinations', '/destinations/'), ('Monasteries', None))}
+{place_list('monastery')}</div></section>{cta_band('Which monasteries would you like to see?', 'Hello! I’d like to visit monasteries in Moldova.')}"""
+    layout('/destinations/monasteries/', 'Monasteries of Moldova: 17 Places to Visit | Enjoy Moldova',
+           'Saharna, Țipova, Curchi, Orheiul Vechi, Căpriana and more: 17 monasteries and churches of Moldova, with their history and how to visit.',
+           body, [crumbs_ld(('Destinations', '/destinations/'), ('Monasteries', '/destinations/monasteries/'))])
+
+
+def wineries_page():
+    """Wineries & wine tastings: the client's 25 wineries; the 7 of the 2026 price list show their price."""
+    body = page_hero('Tours', 'Wineries & wine tastings', '25 wineries, from Guinness-record cellars to small family estates. Tell us which ones you would like to visit.', '/img/milestii-mici.jpg') + f"""
 <section class="section"><div class="wrap">{crumbs(('Tours', '/tours/'), ('Wineries & wine tastings', None))}
-{"".join(f"<p>{e(x)}</p>" for x in WINE_INTRO)}<p class="lead">Choose a winery below: every tasting with its price per group size, transport from Chișinău and back included. The same list is in our
+{"".join(f"<p>{e(x)}</p>" for x in WINE_INTRO)}<p class="lead">Tastings with prices per group size, transport from Chișinău and back included, are also in our
 <a class="pdf-inline" href="/pdf/wine-tours-tastings-2026.pdf" download>{ic('f-glass')}Wine Tours &amp; Tastings 2026 (PDF)</a>.</p>
-<div class="chips mb cat-chips">{''.join(f'<a class="chip" href="#{w["key"]}">{e(w["name"])}</a>' for w in WINERIES_2026)}</div>
-<div class="winery-list">{''.join(cards)}</div>
-<h2 class="mt">Also on request</h2><p>We also arrange visits and tastings at:</p><ul class="ticks cols2">{others}</ul>
-</div></section>{cta_band('Which winery would you like to visit?', 'Hello! I’d like a wine tasting in Moldova.')}"""
+{place_list('winery')}</div></section>{cta_band('Which winery would you like to visit?', 'Hello! I’d like a wine tasting in Moldova.')}"""
     layout('/tours/wineries/', 'Moldova Wineries & Wine Tastings 2026 | Enjoy Moldova',
-           'Wine tours and tastings at Cricova, Château Purcari, Mileștii Mici, Castel Mimi, Château Vartely, Château Cojușna and Asconi: days, tastings and prices from €23.',
+           'The wineries of Moldova: Cricova, Mileștii Mici, Château Purcari, Castel Mimi and 21 more, with tastings and prices from €23.',
            body, [crumbs_ld(('Tours', '/tours/'), ('Wineries & wine tastings', '/tours/wineries/'))])
 
 
@@ -1068,7 +1179,8 @@ def dest_info(key, latlon, slugs):
     plural = lambda n, w: f'{n} {w}{"s" if n != 1 else ""}'
     facts = [('f-route', 'From Chișinău', f'≈ {DEST_ROAD_KM[key]} km by road'),
              ('f-sun', 'Time needed', 'A full day from Chișinău' if day else 'Part of a multi-day tour'),
-             ('f-glass', 'Price', f'Day tours from €{min(prices)} per person' if prices else 'On request, for your group'),
+             ('f-glass', 'Price', f'Day tours from €{min(prices)} per person' if prices else
+              f'Tastings from €{from_price(key)} per person' if key in WINE_PRICES else 'On request, for your group'),
              ('f-romb', 'Tours', ' · '.join(x for x in (plural(len(day), 'day trip') if day else '', plural(len(multi), 'multi-day tour') if multi else '') if x))]
     facts_html = '<dl class="dest-facts">' + ''.join(f'<div>{ic(i)}<dt>{h}</dt><dd>{e(v)}</dd></div>' for i, h, v in facts) + '</dl>'
     combine = []
@@ -1093,25 +1205,29 @@ def dest_by_type():
     places = {k: (n, b, s, MAP_ICON.get(k, 'f-romb'), True) for k, n, _, b, _, s in DESTINATIONS}
     places.update({k: (n, x, s, i, False) for k, n, _, _, i, x, s in POIS})
     out = []
+    kinds = {'wineries': 'winery', 'monasteries': 'monastery'}
     for key, name in DEST_TYPES:
         rows = []
-        offers = {w['key'] for w in WINERIES_2026}
-        for k in sorted(DEST_TYPE[key], key=lambda k: k not in offers):  # wineries with a tasting offer first
+        if key in kinds:
+            keys = [k for k, p in PLACES.items() if p['kind'] == kinds[key]]
+            list_url = KIND_LIST[kinds[key]][0]
+            links = ''.join(f'<li><a href="{place_url(k)}">{e(PLACES[k]["name"])}</a></li>' for k in keys)
+            out.append(f'<details class="dest-type" id="{key}"{" open" if not out else ""}><summary><h2>{e(name)} <small>{len(keys)}</small></h2></summary>'
+                       f'<p><a class="btn btn-outline" href="{list_url}">All {name.lower()} with photos and map →</a></p><ul class="ticks cols2">{links}</ul></details>')
+            continue
+        for k in DEST_TYPE[key]:
             n, text, slugs, icon, main = places[k]
             href = f'/destinations/{k}/' if main else (BY_SLUG[slugs[0]]['url'] if slugs else '')
-            if k in offers:  # the winery's own offer: tastings and prices with transport
-                href = f'/tours/wineries/#{k}'
             title = f'<a href="{href}">{e(n)}</a>' if href else e(n)
-            state = ('<span class="d-state offer">Tasting offer</span>' if k in offers else
-                     f'<span class="d-state on">In {len(slugs)} tour{"s" if len(slugs) > 1 else ""}</span>' if slugs
+            state = (f'<span class="d-state on">In {len(slugs)} tour{"s" if len(slugs) > 1 else ""}</span>' if slugs
                      else '<span class="d-state">On request</span>')
-            rows.append(f'<li class="{"" if slugs or k in offers else "req"}">{ic(icon)}<div><b>{title}</b>{state}<span class="d-txt">{e(text)}</span></div></li>')
+            rows.append(f'<li class="{"" if slugs else "req"}">{ic(icon)}<div><b>{title}</b>{state}<span class="d-txt">{e(text)}</span></div></li>')
         body = (f'<ul class="gtk dense">{"".join(rows)}</ul>' if rows else
                 '<p>Ask us what is on during your dates.</p>')
         out.append(f'<details class="dest-type" id="{key}"{" open" if not out else ""}><summary><h2>{e(name)} <small>{len(rows) or ""}</small></h2></summary>{body}</details>')
     return f'''<section class="section pt0"><div class="wrap"><h2 class="mb">Destinations by type</h2>
 <div class="chips mb">{''.join(f'<a class="chip" href="#{k}">{e(n)}</a>' for k, n in DEST_TYPES)}</div>
-<p class="small mb"><span class="d-state on">In our tours</span> places we visit on our tours · <span class="d-state">On request</span> we arrange a visit on request · <span class="d-state offer">Tasting offer</span> winery visit with tasting and transport, priced by group size.</p>
+<p class="small mb"><span class="d-state on">In our tours</span> places we visit on our tours · <span class="d-state">On request</span> we arrange a visit on request.</p>
 <div class="dest-types">{''.join(out)}</div></div></section>'''
 
 
@@ -1128,7 +1244,8 @@ def destinations_page():
         body = page_hero('Destinations', name, blurb, img) + f'''
 <section class="section"><div class="wrap">{crumbs(('Destinations', '/destinations/'), (name, None))}
 <div class="side-layout"><aside class="side"><h4>Destinations</h4>{''.join(f'<a class="{"on" if k == key else ""}" href="/destinations/{k}/">{e(n)}</a>' for k, n, *_ in DESTINATIONS if k != 'chisinau')}</aside>
-<article class="prose">{TRANSNISTRIA_WARN if key == 'transnistria' else ''}{facts}
+<article class="prose">{TRANSNISTRIA_WARN if key == 'transnistria' else ''}{facts}{place_text(key) if key in PLACES else ''}
+{''.join(f'<p><a class="more" href="{place_url(k)}">{e(PLACES[k]["name"])}: history and what to see →</a></p>' for k in ('saharna', 'tipova')) if key == 'tipova-saharna' else ''}
 <h2>Tours that go to {e(name)}</h2><div class="grid g2">{''.join(card(t) for t in tours)}</div>
 {combine}{near}<p class="mt"><a class="more" href="/destinations/#{key}">See {e(name)} on the map →</a></p></article></div>
 </div></section>{cta_band(f'Want to see {name}? Tell us your dates.', f'Hello! I’d like to visit {name}.')}'''
@@ -1366,7 +1483,7 @@ def cricova_vs_milestii():
     body = f'''<p>Moldova has two famous underground wine cities, both a short drive from Chișinău. Travellers often ask which one to choose. Here’s how they compare, using the facts from our tours.</p>
 {table}
 <h2>Choose Cricova if…</h2><ul class="ticks"><li>you love sparkling wine and want to see how it’s made</li><li>you’d like elegant tasting halls</li><li>you want to combine it with the cave monastery of Orheiul Vechi on the same day</li></ul>
-<h2>Choose Mileștii Mici if…</h2><ul class="ticks"><li>you want to see a Guinness record with your own eyes</li><li>you’re curious about the Soviet past: the trip includes the Petru Costin Gallery</li><li>you’d like to add Căpriana, the oldest monastery in Moldova</li></ul>
+<h2>Choose Mileștii Mici if…</h2><ul class="ticks"><li>you want to see a Guinness record with your own eyes</li><li>you’re curious about the Soviet past: the trip includes the Petru Costin Gallery</li><li>you’d like to add Căpriana, one of the oldest monasteries in Moldova</li></ul>
 <h2>Why not both?</h2><p>They complement each other well. Our <a href="{BY_SLUG['culturewineandgastronomytour']['url']}">Culture, Wine &amp; Gastronomy Tour</a> includes both, or ask us to fit both into your stay.</p>
 <p><a class="btn btn-primary" href="{QUOTE}">Get a free quote</a></p>'''
     article('/plan-your-trip/cricova-vs-milestii-mici/', 'Plan your trip', 'Cricova or Mileștii Mici?', 'The two underground wine cities of Moldova, compared.', '/img/milestii-mici.jpg', body,
@@ -1663,10 +1780,10 @@ def mice_sub_pages():
 def photo_credits():
     rows = ''.join(f'<tr><td><a href="{c[2]}" rel="noopener" target="_blank">{e(p.rsplit("/", 1)[-1])}</a></td><td>{e(c[0] or "Wikimedia Commons")}</td><td>{e(c[1])}</td></tr>'
                    for p, c in sorted(PHOTO_CREDITS.items()))
-    body = f'''{page_hero("About", "Photo credits", "Photos from Wikimedia Commons and Unsplash used on this website, with their authors and licences.", "/img/hero-vineyard.jpg")}
+    body = f'''{page_hero("About", "Photo credits", "Photos from Wikimedia Commons, Unsplash and other websites used here, with their authors and sources.", "/img/hero-vineyard.jpg")}
 <section class="section"><div class="wrap narrow">{crumbs(("Photo credits", None))}<div class="m-table"><table><thead><tr><th scope="col">Photo</th><th scope="col">Author</th><th scope="col">Licence</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="small mt">All other photos: Enjoy Moldova by Solei Tourism.</p></div></section>'''
-    layout('/photo-credits/', 'Photo credits | Enjoy Moldova', 'Authors and licences of the Wikimedia Commons and Unsplash photos used on the Enjoy Moldova website.', body, [ORG_LD])
+    layout('/photo-credits/', 'Photo credits | Enjoy Moldova', 'Authors and sources of the photos from Wikimedia Commons, Unsplash and other websites used by Enjoy Moldova.', body, [ORG_LD])
 
 
 def contact():
@@ -1818,7 +1935,7 @@ if __name__ == '__main__':
     for k, v in PAGES.items(): custom[k]() if k in custom else content_page(k, *v)
     plan_hub(); safety_page(); itinerary_page(); cricova_vs_milestii()
     blog(); about_us(); mice_pages(); photo_credits(); wineries_page(); why_partner(); tour_samples(); contact(); legal_pages(); thank_you(); not_found()
-    builder_page(); destinations_page()
+    builder_page(); destinations_page(); monasteries_page(); place_pages()
     n = redirects()
     k = design_kit()
     print('built', len(TOURS), 'tours,', len(DESTINATIONS) - 1, 'destinations,', n, 'redirects,', k, 'motifs')
