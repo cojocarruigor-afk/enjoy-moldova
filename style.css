@@ -952,3 +952,4 @@ details.dest-type>summary h2{margin:0}
 @media (max-width:900px){.then-now{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.ch-tabs{grid-template-columns:1fr 1fr}.then-now,.people{grid-template-columns:1fr}.ch-time li{grid-template-columns:1fr;gap:2px}}
 .phero.ch-hero{background-position:center 25%;padding-top:180px}
+.phero.tr-hero{background-position:center 75%;padding-top:200px}

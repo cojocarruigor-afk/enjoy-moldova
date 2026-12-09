@@ -29,7 +29,7 @@ CATEGORIES = {
                                intro='Limestone canyons, waterfalls, Codrii forests and village life, far from the city noise.'),
 }
 
-TRANSPORT = 'Private transport: car (1–3 travellers), minivan (4–5) or minibus (6–8)'
+TRANSPORT = 'Private transport: car (1–3 travellers), minivan (4–6) or minibus (7–20)'
 GUIDE = 'Licensed English-speaking guide (other languages on request)'
 
 TOURS = [
@@ -226,14 +226,6 @@ PAGE_TEXT = {
 <li><b>Events and cultural tourism:</b> wine festival, music festivals, sport events</li>
 <li><b>Catering:</b> group meals, wine dinners, tastings</li>
 <li><b>Guide services</b> in English and other languages on request</li></ul>''',
-    'about-us/transportation': '''<ul class="gtk">
-<li><div><b>Cars, including VIP cars</b>For 1–3 travellers.</div></li>
-<li><div><b>Minivans</b>For 4–5 travellers.</div></li>
-<li><div><b>Minibuses</b>For 6–8 travellers.</div></li>
-<li><div><b>Coaches</b>For larger groups.</div></li>
-<li><div><b>Rent-a-car</b>On request.</div></li></ul>
-<p>Airport transfers, transport for tours across Moldova and transfers to neighbouring countries.</p>
-<div class="todo"><b>De completat</b>PDF-ul cu prezentarea mașinilor și capacitatea exactă a autocarelor.</div>''',
 }
 
 # ---- Clean URLs. Old WordPress slugs get a 301 redirect (written to REDIRECTS-301.csv and redirects.htaccess) ----
