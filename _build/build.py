@@ -1,6 +1,6 @@
 # Builds the static prototype into the parent folder: python -I _build/build.py
 # Every page shares one layout(). Folk motifs (sprite + hero tree) are our own drawings in the Enjoy Moldova logo style.
-import json, os, re, html, sys
+import json, os, re, html, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import (SITE, CATEGORIES, TOURS, PAGES, BLOG_CATS, INTERESTS, TRIP_TAGS, TRIP_ORDER, DESTINATIONS, NEW_SLUGS,
                      PAGE_REDIRECTS, CELLAR_TOURS, TRANSNISTRIA_TOURS, HIKING_TOURS, RELATED_TOURS, DEST_KEYWORDS, ITINERARIES, POIS, DEST_KIND,
@@ -1729,26 +1729,28 @@ def mice_related(path):
 
 
 def venue_list():
-    """Venue cards with the client's four filters (site.js hides the cards that do not match)."""
+    """Venue cards with a participants filter and the client's four filters (site.js hides the cards that do not match)."""
     cards = ''
     for key, name, place, kind, cap, facilities, suits, stay, types in VENUES:
         words = {w.strip().lower() for w in suits.split(',')}
         data = {'location': 'chisinau' if place == 'Chișinău' else 'regions', 'type': types,
                 'suit': ' '.join(k for k, _, ws in VENUE_SUITS if words & set(ws)),
-                'stay': 'onsite' if stay.startswith('On-site') else 'none' if stay else ''}
+                'stay': 'onsite' if stay.startswith('On-site') else 'none' if stay else '',
+                'max': re.search(r'\d+', cap).group()}
         attrs = ''.join(f' data-{k}="{v}"' for k, v in data.items())
         cards += (f'<article class="m-card v-card"{attrs}><div class="m-ph">{pic(f"/img/venues/{key}.jpg", name, sizes="(max-width: 640px) 92vw, (max-width: 980px) 46vw, 380px")}</div>'
                   f'<div class="m-cb"><h2>{e(name)}</h2><p class="m-sub">{e(place)} · {e(kind)}</p>'
                   f'<p>{e(" · ".join(w.strip().capitalize() for w in suits.split(",")))}</p>'
                   f'<p class="v-cap">{ic("f-people")}{e(cap)}</p><p>{e(facilities)}</p>'
-                  + (f'<p class="v-stay">{ic("f-bed")}{e(stay)}</p>' if stay else '') + '</div></article>')
+                  '<div class="v-foot">' + (f'<p class="v-stay">{ic("f-bed")}{e(stay)}</p>' if stay else '')
+                  + f'<a class="v-ask" href="/mice/?venue={urllib.parse.quote(name)}#quote" aria-label="Request a quote for {e(name)}">Request a quote</a></div></div></article>')
     filters = [('location', 'Location', 'All locations', [('chisinau', 'Chișinău'), ('regions', 'Regions')]),
                ('type', 'Venue type', 'All types', [('hotel', 'Hotel'), ('centre', 'Conference & event centre'), ('winery', 'Winery')]),
                ('suit', 'Suitable for', 'All events', [(k, n) for k, n, _ in VENUE_SUITS]),
                ('stay', 'Accommodation', 'Any', [('onsite', 'On-site'), ('none', 'Not on-site')])]
     selects = ''.join(f'<label>{n}<select name="{k}" autocomplete="off"><option value="">{first}</option>' + ''.join(f'<option value="{v}">{e(t)}</option>' for v, t in opts) + '</select></label>'
                       for k, n, first, opts in filters)
-    return (f'<section class="m-sec" aria-label="Venues"><form class="v-filters">{selects}<button type="reset" class="chip">Clear filters</button></form>'
+    return (f'<section class="m-sec" aria-label="Venues"><form class="v-filters"><label>Participants<input name="people" type="number" min="1" inputmode="numeric" placeholder="How many?" autocomplete="off"></label>{selects}<button type="reset" class="chip">Clear filters</button></form>'
             f'<p class="v-count" aria-live="polite">{len(VENUES)} venues</p><div class="m-grid c3">{cards}</div></section>')
 
 
