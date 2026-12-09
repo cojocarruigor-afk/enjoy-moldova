@@ -732,7 +732,7 @@ nav.main{gap:var(--s4);font-size:var(--fs-sm)}
 .wc-meta{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;color:var(--muted);margin:var(--s1) 0 var(--s3)}.wc-meta .ic{color:var(--wine)}
 .wc-meta span{margin-left:auto;color:var(--ink)}.wc-meta span b{color:var(--wine);font-size:var(--fs-lg)}
 .wc-ctas{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s3)}
-.ticks.cols2{columns:2;column-gap:var(--s6)}
+.ticks.cols2{grid-template-columns:1fr 1fr;column-gap:var(--s6)}
 .pdf-list{list-style:none;padding:0;display:grid;gap:0;max-width:720px}
 .pdf-list li{display:flex;align-items:center;gap:var(--s4);padding:var(--s3) 0;border-bottom:1px solid var(--line)}
 .pdf-list li>a:first-child{font-weight:600;flex:1;text-decoration:none}.pdf-list span{color:var(--muted);font-size:var(--fs-sm)}
@@ -887,7 +887,7 @@ details.dest-type>summary h2{margin:0}
 @media (prefers-reduced-motion:reduce){.mice-card,.mice-card .ph img{transition:none}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (max-width:640px){.ticks.cols2{columns:1}.wc-meta span{margin-left:0;width:100%}}
+@media (max-width:640px){.ticks.cols2{grid-template-columns:1fr}.wc-meta span{margin-left:0;width:100%}}
 
 /* wineries: full price list per winery (20.11) */
 .wine-prices{overflow-x:auto;margin:var(--s4) 0 var(--s2);border:1px solid var(--line);border-radius:10px;background:var(--card)}
