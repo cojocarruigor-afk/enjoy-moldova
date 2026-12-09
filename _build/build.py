@@ -394,6 +394,8 @@ def layout(path, title, desc, body, schema=None, wa_msg='Hello! I’d like to pl
 def write(path, page):
     out = os.path.join(ROOT, path.strip('/'), 'index.html') if path != '/404.html' else os.path.join(ROOT, '404.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    # internal "to do" notes (Romanian) stay in the source, never on the public pages
+    page = re.sub(r'<div class="todo[^"]*">.*?</div>', '', page, flags=re.S)
     open(out, 'w', encoding='utf8').write(page)
 
 
@@ -1105,7 +1107,7 @@ def dest_by_type():
                      else '<span class="d-state">On request</span>')
             rows.append(f'<li class="{"" if slugs or k in offers else "req"}">{ic(icon)}<div><b>{title}</b>{state}<span class="d-txt">{e(text)}</span></div></li>')
         body = (f'<ul class="gtk dense">{"".join(rows)}</ul>' if rows else
-                '<div class="todo"><b>De completat: lista festivalurilor</b>Echipa trimite lista și o descriere scurtă a fiecăruia.</div>')
+                '<p>Ask us what is on during your dates.</p>')
         out.append(f'<details class="dest-type" id="{key}"{" open" if not out else ""}><summary><h2>{e(name)} <small>{len(rows) or ""}</small></h2></summary>{body}</details>')
     return f'''<section class="section pt0"><div class="wrap"><h2 class="mb">Destinations by type</h2>
 <div class="chips mb">{''.join(f'<a class="chip" href="#{k}">{e(n)}</a>' for k, n in DEST_TYPES)}</div>
