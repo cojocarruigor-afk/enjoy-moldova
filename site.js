@@ -351,3 +351,20 @@ if (chTabs.length) {
   show(chTabs.some(t => t.id === `tab-${wanted}`) ? wanted : 'highlights');
   $('.ch .js-filter .chip.on')?.click();
 }
+
+// MICE venues: show only the cards that match all four filters
+const venueForm = $('.v-filters');
+if (venueForm) {
+  const apply = () => {
+    const wanted = $$('select', venueForm).filter(s => s.value);
+    let n = 0;
+    $$('.v-card').forEach(c => {
+      const ok = wanted.every(s => (c.dataset[s.name] || '').split(' ').includes(s.value));
+      c.hidden = !ok;
+      n += ok;
+    });
+    $('.v-count').textContent = n === 1 ? '1 venue' : n ? `${n} venues` : 'No venue matches these filters.';
+  };
+  venueForm.addEventListener('change', apply);
+  venueForm.addEventListener('reset', () => setTimeout(apply));
+}
