@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# working notes stay on the laptop (the repository is public)
+*.md
