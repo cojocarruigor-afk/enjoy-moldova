@@ -1453,8 +1453,6 @@ def about_us():
                 ('2023', 'Back at ITB Berlin', 'New itineraries for our partners, at stand 206 in hall 1.1.', 'tourist-fair-itb-berlin-2023'),
                 ('2024', 'Best travel agency for inbound tourism', 'Moldova Tourism Awards 2024: first place in inbound tourism in the Republic of Moldova.', 'moldova-tourism-awards')]
     tl = ''.join(f'<li><span class="tl-year">{y}</span><div><h3>{e(h)}</h3><p>{e(t)}</p><a class="more" href="/{s}/">Read the story →</a></div></li>' for y, h, t, s in timeline)
-    team = ''.join(f'<div class="team-slot">{ic(i, "ic ic-lg")}<b>{r}</b><span>Photo, name, languages</span></div>' for i, r in
-                   [('f-bird', 'Your guide'), ('f-glass', 'Wine expert'), ('f-route', 'Trip planner'), ('f-heart', 'Groups & MICE')])
     body = page_hero('About us', 'Enjoy Moldova by Solei Tourism', 'A Chișinău-based travel company since 2001, repeatedly awarded Best Inbound Travel Agency in the Republic of Moldova.', '/img/besalma.jpg') + f'''
 <section class="facts section"><div class="wrap"><div class="grid g4">
 <div><b>2001</b><span>founded in Chișinău</span></div><div><b>Since 2009</b><span>travel for football teams: 23 national associations and 28 clubs</span></div>
@@ -1467,9 +1465,6 @@ def about_us():
 <p>We work with individual travellers, groups, companies and travel agencies, and present Moldova every year at international fairs such as ITB Berlin.</p>
 <p><a class="more" href="/about-us/our-services/">Our services →</a> · <a class="more" href="/about-us/transportation/">Transportation →</a></p></div>
 <h2 class="mt mb">Our story</h2><ol class="timeline">{tl}</ol>
-<h2 class="mt">The people you’ll travel with</h2>
-<div class="todo"><b>De completat: echipa</b>3–6 oameni: o fotografie, numele, rolul și limbile vorbite. Oamenii reali sunt ce lipsește cel mai mult de pe site.</div>
-<div class="team">{team}</div>
 <article class="prose narrow-prose mt"><details class="readmore"><summary>Read our full company profile</summary>{text_to_html('about-us', src)}</details>
 <p><a class="more" href="/mice/">MICE &amp; Business Travel →</a> · <a class="more" href="/travel-agencies/tour-samples/">For travel agencies →</a></p></article></div></section>{cta_band()}'''
     layout('/about-us/', 'About Enjoy Moldova by Solei Tourism | Since 2001', 'Enjoy Moldova by Solei Tourism: Moldova DMC since 2001, awarded Best Inbound Travel Agency. Tours, transfers, guides, business travel and MICE.', body, [ORG_LD])
