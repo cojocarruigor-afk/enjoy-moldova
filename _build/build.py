@@ -313,7 +313,7 @@ MENU = [
                       ('Transportation services', '/about-us/transportation/', True), ('Contact', '/contact/', True)])]),
     ('MICE & Business Travel', '/mice/', [('MICE & Business Travel', [('Why choose Moldova?', '/mice/why-moldova/', True), ('Our services', '/mice/services/', True),
                                                                    ('Hotels & venues', '/mice/hotels-venues/', True), ('Sport travel', '/mice/sport-travel/', True)])]),
-    ('For travel agencies', '/travel-agencies/tour-samples/', [('For travel agencies', [('Why partner with us?', None, False),
+    ('For travel agencies', '/travel-agencies/tour-samples/', [('For travel agencies', [('Why partner with us?', '/travel-agencies/why-partner-with-us/', True),
                                                                                         ('Customized tour samples', '/travel-agencies/tour-samples/', True)])]),
     ('Blog', '/blog/', []),
 ]
@@ -992,15 +992,42 @@ def programme_card(t):
 <div class="prog-ctas"><a class="btn btn-primary" href="{t['url']}">View programme</a><a class="btn btn-outline" href="{t['pdf']}" download>{ic('f-route')}PDF</a></div></div></article>"""
 
 
+def why_partner():
+    """For travel agencies: text approved by the client on 09.12.2026."""
+    facts = (('Since 2001', 'local DMC'), ('2024', 'Best Inbound Travel Agency'), ('13', 'partner wineries'), ('23', 'national football associations served'))
+    reasons = (('f-bird', 'One contact for everything', 'One local team coordinates your group from arrival to departure.'),
+               ('f-route', 'Tailor-made group tours', 'Pick a ready programme or send us your idea. We fit it to your dates and budget.'),
+               ('f-glass', 'Experiences your clients will remember', 'Record-breaking wine cellars, cave monasteries, Gagauz villages and Transnistria.'),
+               ('f-star', 'A proven track record', f'Awarded Best Inbound Travel Agency in Moldova. Since {SPORT_SINCE} we have arranged travel for {len(SPORT_ASSOCIATIONS)} national football associations and {len(SPORT_CLUBS)} clubs.'))
+    steps = (('Send your request', 'Dates, group size, interests.'), ('Get your proposal', 'A day-by-day programme with a quote.'),
+             ('Confirm', 'We book everything and look after your group.'))
+    ask = '<a class="btn btn-primary" href="/travel-agencies/tour-samples/#quote">Request a proposal</a>'
+    body = page_hero('For travel agencies', 'Your Moldova DMC for travel agencies', 'You sell the trip. We run it in Moldova: hotels, transport, guides, wine tastings and meals.', '/img/hero-vineyard.jpg') + f"""
+<section class="section"><div class="wrap">{crumbs(('For travel agencies', None), ('Why partner with us?', None))}
+<div class="wc-ctas">{ask}<a class="btn btn-outline" href="/travel-agencies/tour-samples/">See sample programmes</a></div></div></section>
+<section class="facts section"><div class="wrap"><div class="grid g4">{''.join(f'<div><b>{n}</b><span>{e(t)}</span></div>' for n, t in facts)}</div></div></section>
+<section class="section"><div class="wrap"><h2 class="mb">Why partner with us?</h2>
+<div class="grid g2">{''.join(f'<div class="feat">{ic(i, "ic ic-lg")}<h3>{e(h)}</h3><p>{e(x)}</p></div>' for i, h, x in reasons)}</div>
+<h2 class="mt mb">How it works</h2>
+<div class="grid g3 steps">{''.join(f'<div class="step"><h3>{e(h)}</h3><p>{e(x)}</p></div>' for h, x in steps)}</div>
+<h2 class="mt mb">Ready to bring your group to Moldova?</h2><div class="wc-ctas">{ask}</div>
+</div></section>"""
+    layout('/travel-agencies/why-partner-with-us/', 'Moldova DMC for Travel Agencies | Enjoy Moldova',
+           'Local Moldova DMC since 2001. Tailor-made group tours, wine experiences and one point of contact for travel agencies. Request a proposal.',
+           body, [ORG_LD, crumbs_ld(('Why partner with us?', '/travel-agencies/why-partner-with-us/'))])
+
+
 def tour_samples():
     """For travel agencies: the multi-day programmes as samples; each card opens the programme or downloads its PDF (prices only in the PDF)."""
     types = ''.join(f'<li>{e(x)}</li>' for x in AGENCY_TOUR_TYPES)
     body = page_hero('For travel agencies', 'Customized tour samples', 'Multi-day programmes we run for groups formed by our partners abroad. Every sample can be adjusted to your group, dates and budget.', '/img/purcari.jpg') + f"""
 <section class="section"><div class="wrap">{crumbs(('For travel agencies', None), ('Customized tour samples', None))}
 <div class="note"><b>How it works:</b> you form the group, we organise everything in Moldova: hotels, transport, guides, tastings and meals. Group rates on request, groups from 5 people. Each programme has a PDF with prices that you can send to your clients.</div>
-<div class="grid g3 mt">{''.join(programme_card(t) for t in MULTI)}</div>
-<div class="contact-layout mt"><div class="prose"><h2>What we can organise for your groups</h2><ul class="ticks cols2">{types}</ul>
-<p>A DMC based in Chișinău since 2001, repeatedly awarded Best Inbound Travel Agency in Moldova, with one local contact for the whole programme.</p>
+<div class="prose mt"><h2>What we can organise for your groups</h2><ul class="ticks cols2">{types}</ul>
+<p>A DMC based in Chișinău since 2001, repeatedly awarded Best Inbound Travel Agency in Moldova, with one local contact for the whole programme.</p></div>
+<h2 class="mt mb">Sample programmes</h2>
+<div class="grid g3">{''.join(programme_card(t) for t in MULTI)}</div>
+<div class="contact-layout mt"><div class="prose">
 <div class="partner-contact">{ic('f-bird', 'ic ic-lg')}<div><b>Contact for partners</b>Incoming Tourism Department · <a href="mailto:{SITE['email']}">{SITE['email']}</a> · <a href="{SITE['phone_href']}">{SITE['phone']}</a></div></div></div>
 <div class="form-card" id="quote"><h2>Request a programme</h2><p class="small">Tell us the dates, group size and the programme you like.</p>{quote_form('custom', button='Request a proposal', tours=MULTI, custom='Custom programme')}</div></div>
 </div></section>"""
@@ -1718,7 +1745,7 @@ if __name__ == '__main__':
     section_index('useful-info', 'Useful info', 'Practical information for your trip: phone numbers, customs, borders and embassies.', '/img/capriana.jpg')
     for k, v in PAGES.items(): content_page(k, *v)
     plan_hub(); safety_page(); itinerary_page(); cricova_vs_milestii()
-    blog(); about_us(); mice_pages(); photo_credits(); wineries_page(); tour_samples(); contact(); legal_pages(); thank_you(); not_found()
+    blog(); about_us(); mice_pages(); photo_credits(); wineries_page(); why_partner(); tour_samples(); contact(); legal_pages(); thank_you(); not_found()
     builder_page(); destinations_page()
     n = redirects()
     k = design_kit()
