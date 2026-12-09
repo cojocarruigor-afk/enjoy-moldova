@@ -1211,9 +1211,10 @@ def transport_page():
     body = page_hero('About us', title, 'Comfortable, Reliable and Tailor-Made Transportation Solutions', '/img/transport/fleet.jpg').replace('class="phero"', 'class="phero tr-hero"') + f"""
 <section class="section"><div class="wrap">{crumbs(('About us', '/about-us/'), ('Transportation services', None))}
 <div class="prose"><p class="lead">At <b>Enjoy Moldova</b>, we provide professional transportation services throughout the Republic of Moldova and to neighboring countries, offering reliable and comfortable travel solutions for individual travelers, tourist groups, corporate delegations, sports teams and other organized groups.</p>
-<p>Our diverse fleet includes a wide range of vehicles, from comfortable passenger cars and minivans to minibuses and large coaches with capacities ranging from 30 to 60 seats. This flexibility allows us to accommodate different group sizes and travel requirements, ensuring the right transportation solution for every occasion.</p>
-<p>Whether you need an airport transfer, a private vehicle for a business delegation, transportation for a sightseeing tour, or comprehensive ground transportation arrangements for an international sports team, we are ready to take care of every detail.</p></div>
-<h2 class="mt mb">Our vehicles</h2><div class="grid g2">{fleet}</div></div></section>
+</div>
+<h2 class="mt mb">Our vehicles</h2><div class="grid g2">{fleet}</div>
+<div class="prose mt"><p>Our diverse fleet includes a wide range of vehicles, from comfortable passenger cars and minivans to minibuses and large coaches with capacities ranging from 30 to 60 seats. This flexibility allows us to accommodate different group sizes and travel requirements, ensuring the right transportation solution for every occasion.</p>
+<p>Whether you need an airport transfer, a private vehicle for a business delegation, transportation for a sightseeing tour, or comprehensive ground transportation arrangements for an international sports team, we are ready to take care of every detail.</p></div></div></section>
 <section class="section pt0"><div class="wrap"><div class="prose"><h2>Comfort, Safety &amp; Professional Service</h2>
 <p>We place great emphasis on passenger comfort, safety and service quality. Our transportation services are provided by modern, well-maintained and comfortable vehicles, equipped with air conditioning and, where applicable, onboard microphones and other facilities to ensure a pleasant travel experience.</p>
 <p>Our experienced and professional drivers are familiar with local routes and destinations and are committed to providing safe, punctual and smooth transportation throughout your journey.</p></div>

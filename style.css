@@ -953,3 +953,5 @@ details.dest-type>summary h2{margin:0}
 @media (max-width:640px){.ch-tabs{grid-template-columns:1fr 1fr}.then-now,.people{grid-template-columns:1fr}.ch-time li{grid-template-columns:1fr;gap:2px}}
 .phero.ch-hero{background-position:center 25%;padding-top:180px}
 .phero.tr-hero{background-position:center 75%;padding-top:200px}
+.phero.tr-hero::before{background:linear-gradient(180deg,rgba(30,10,15,0) 35%,rgba(30,10,15,.55) 70%,rgba(30,10,15,.82) 100%)}
+.phero.tr-hero{background-blend-mode:normal;padding-top:260px}
