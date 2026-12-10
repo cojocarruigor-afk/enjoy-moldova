@@ -999,3 +999,6 @@ details.dest-type>summary h2{margin:0}
 .mice-about .prose{max-width:none}
 .mice-quote{margin-top:var(--s5);text-align:center;border-left:0;border-top:1px solid var(--line);padding:var(--s5) 0 0}
 .mice-hero::before{background:linear-gradient(100deg,rgba(18,12,14,.78) 0%,rgba(18,12,14,.48) 50%,rgba(18,12,14,.1) 100%)}
+
+/* client (11.12.2026): text runs as wide as the cards and photos around it; legal pages stay narrow */
+.about-intro,.ch-intro,.prose.place,.narrow-prose:not(.legal),.m-intro,.wrap>.lead,.about-intro .lead,.prose>.lead{max-width:none}
