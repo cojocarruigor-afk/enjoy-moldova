@@ -1770,8 +1770,7 @@ def mice_sub_pages():
     why = ''.join(mcard(h, x, img=im, details=f'<h4>{e(dt)}</h4>{mlist(items)}', link=lk)
                   for k, ((_, h, x), im, (dt, items, lk)) in enumerate(zip(MICE_WHY_MOLDOVA, why_img, MICE_WHY_DETAILS), 1))
     yield ('/mice/why-moldova/', 'Why choose Moldova for your next event?', 'A distinctive destination. Meaningful connections. Memorable experiences.', '/img/venues/cojusna.jpg',
-           [('2001', 'local DMC since'), (str(len(VENUES)), 'event venues'), ('1,200 sq m', 'largest convention center'), ('7', 'partner wineries')],
-           '<p>Conferences, executive meetings, incentive trips, team building and corporate celebrations: since 2001 Enjoy Moldova by Solei Tourism selects the venue, books the hotels and arranges transfers, catering, audio-visual equipment, interpreters and the social programme, with one point of contact from the first request to the last transfer.</p>',
+           [], '',  # client (11.12.2026): no figures, no intro text; the page starts with the six reasons
            msec('Six reasons to meet in Moldova', why, 3),
            'Why choose Moldova for your next event: versatile venues, wine and gastronomy, culture and one local DMC partner for everything.')
 
