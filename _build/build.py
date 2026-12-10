@@ -1649,12 +1649,20 @@ MICE_CARD_INTRO = {
 }
 
 
-def mice_hero(title, intro, img, stats=True, cta='#quote', show_credit=True, note=''):
+SPORT_PDF = '/pdf/sport-travel-2026.pdf'  # made by _build/sport_pdf.py
+
+
+def event_quote(path):
+    """The MICE form; coming from Sport travel it opens with that event type already chosen (site.js)."""
+    return '/mice/?type=sport#quote' if path == '/mice/sport-travel/' else '/mice/#quote'
+
+
+def mice_hero(title, intro, img, stats=True, cta='#quote', show_credit=True, note='', pdf=''):
     facts = (('2001', 'founded, local DMC'), (str(len(VENUES)), 'event venues'), (str(len(SPORT_ASSOCIATIONS)), 'national football associations'), ('2024', 'Best Inbound Travel Agency'))
     st = ''.join(f'<div><b>{a}</b><span>{e(b)}</span></div>' for a, b in facts)
     return f'''<section class="phero mice-hero" style="--hero:url({rsrc(img, 1600)});--hero-sm:url({rsrc(img, 960)})"><div class="wrap">
 {'<p class="eyebrow light">MICE &amp; Business Travel</p>' if stats else ''}<h1>{e(title)}</h1>{f'<p class="mh-lead">{e(intro)}</p>' if intro else ""}{f'<p class="mh-intro">{e(note)}</p>' if note else ''}
-<div class="ctas"><a class="btn btn-primary" href="{cta}">Request an event proposal</a><a class="{"btn btn-ghost-light" if stats else "mh-call"}" href="tel:{SITE["phone"].replace(" ", "")}">Call {SITE["phone"]}</a></div>
+<div class="ctas"><a class="btn btn-primary" href="{cta}">Request an event proposal</a><a class="{"btn btn-ghost-light" if stats else "mh-call"}" href="tel:{SITE["phone"].replace(" ", "")}">Call {SITE["phone"]}</a>{f'<a class="mh-call" href="{pdf}" download>Download PDF</a>' if pdf else ''}</div>
 {f'<div class="mice-stats">{st}</div>' if stats else ''}</div>{credit(img) if show_credit else ''}</section>'''
 
 
@@ -1662,7 +1670,7 @@ def mice_layout(path, title, intro, img, inner, desc, form=True, biz=False, note
     tabs = '' if path == '/mice/' or biz else '<nav class="mice-tabs" aria-label="MICE pages">' + ''.join(
         f'<a{" aria-current=\"page\"" if u == path else ""} href="{u}">{e(n)}</a>' for u, n in [('/mice/', 'Overview')] + MICE_PAGES) + '</nav>'
     trail = (('MICE & Business Travel', '/mice/'), (title, None)) if path != '/mice/' else (('MICE & Business Travel', None),)
-    hero = mice_hero(title, intro, img) if path == '/mice/' else mice_hero(title, intro, img, stats=False, cta='/mice/#quote', show_credit=False, note=note) if biz else page_hero('MICE & Business Travel', title, intro, img)
+    hero = mice_hero(title, intro, img) if path == '/mice/' else mice_hero(title, intro, img, stats=False, cta=event_quote(path), show_credit=False, note=note, pdf=SPORT_PDF if path == '/mice/sport-travel/' else '') if biz else page_hero('MICE & Business Travel', title, intro, img)
     body = ('<div class="biz">' if biz else '') + hero + f"""
 <section class="section"><div class="wrap">{crumbs(*trail)}{tabs}
 <article class="mice-body">{inner}</article>
@@ -1680,9 +1688,9 @@ def mice_pages():
     cards = ''.join(f'<a class="mice-card" href="{u}"><div class="ph">{pic(imgs[u], n, sizes="(max-width: 640px) 90vw, 300px")}</div><div class="mc-body"><h3>{e(n)}</h3><p>{e(MICE_CARD_INTRO[u])}</p><span class="mc-go">Explore <span aria-hidden="true">→</span></span></div></a>' for u, n in MICE_PAGES)
     intro = ''.join(f'<p>{e(x)}</p>' for x in MICE_INTRO)
     mice_layout('/mice/', 'Your trusted local DMC partner in Moldova', 'Conferences, seminars, corporate meetings, incentive trips and sport travel, organised end to end by one local team.',
-                '/img/hero-river.jpg', f"""<div class="mice-about"><div class="prose">{intro}</div><p class="mice-quote">{e(MICE_PHILOSOPHY)}</p></div>
-<div class="mice-grid mt">{cards}</div>""",
-                'MICE and business travel in Moldova: conference venues, hotels, transport, catering and sport travel, organised by Enjoy Moldova by Solei Tourism, a DMC since 2001.')
+                '/img/hero-river.jpg', f"""<div class="mice-grid">{cards}</div>
+<div class="mice-about mt"><div class="prose">{intro}</div><p class="mice-quote">{e(MICE_PHILOSOPHY)}</p></div>""",
+                'MICE and business travel in Moldova: conference venues, hotels, transport, catering and sport travel, organised by Enjoy Moldova by Solei Tourism, a DMC since 2001.', biz=True)
     # ---- the four MICE pages share one template: cover, facts bar, short intro, card grids, closing band, related links
     for path, title, sub, cover, facts, intro, body, desc in mice_sub_pages():
         mice_layout(path, title, sub, cover, (mfacts(facts) if facts else '') + (f'<div class="m-intro reveal">{intro}</div>' if intro else '') + body + mice_band(path) + mice_related(path),
@@ -1720,8 +1728,9 @@ def mice_band(path):
         txt = f'<p class="m-band-t">{e(t)}<br>{e(s)}</p>' + ''.join(f'<p class="m-band-p">{e(p)}</p>' for p in ps) + f'<p class="m-band-p"><b>Enjoy Moldova by Solei Tourism</b> · {e(tag)}</p>'
     else:
         txt = '<p class="m-band-t">Make business happen.<br>Make Moldova memorable.</p>'
-    return f'''<div class="m-band reveal"><div>{txt}</div><div class="ctas"><a class="btn btn-primary" href="/mice/#quote">Request an event proposal</a>
-<a class="btn btn-ghost-light" href="tel:{SITE["phone"].replace(" ", "")}">Call {SITE["phone"]}</a></div></div>'''
+    pdf = f'<a class="btn btn-ghost-light" href="{SPORT_PDF}" download>Download PDF</a>' if path == '/mice/sport-travel/' else ''
+    return f'''<div class="m-band reveal"><div>{txt}</div><div class="ctas"><a class="btn btn-primary" href="{event_quote(path)}">Request an event proposal</a>
+<a class="btn btn-ghost-light" href="tel:{SITE["phone"].replace(" ", "")}">Call {SITE["phone"]}</a>{pdf}</div></div>'''
 
 
 def mice_related(path):

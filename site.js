@@ -371,9 +371,12 @@ if (venueForm) {
   venueForm.addEventListener('reset', () => setTimeout(apply));
 }
 
-// a venue card's "Request a quote" lands on the MICE form with the venue already written in
-const askedVenue = new URLSearchParams(location.search).get('venue');
-if (askedVenue && $('#ev-msg')) {
-  $('#ev-msg').value = `Venue: ${askedVenue}`;
+// a venue card's "Request a quote" lands on the MICE form with the venue already written in;
+// the Sport travel buttons land there with that event type already chosen
+const asked = new URLSearchParams(location.search);
+const askedVenue = asked.get('venue'), askedSport = asked.get('type') === 'sport';
+if ((askedVenue || askedSport) && $('#ev-msg')) {
+  if (askedVenue) $('#ev-msg').value = `Venue: ${askedVenue}`;
+  if (askedSport) $('#ev-type').value = 'Sport team travel';
   addEventListener('load', () => $('#quote').scrollIntoView({ behavior: 'instant' }));
 }

@@ -1,6 +1,6 @@
 # Football / sport travel presentation as a branded PDF for clients and partners.
 # Usage: python -I _build/sport_pdf.py  ->  ../prezentari/Enjoy-Moldova-Sport-Travel-2026.pdf (Chrome headless)
-import os, sys, html, base64, subprocess
+import os, sys, html, base64, subprocess, json, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 from content_mice import SPORT_LEAD, SPORT_WHO, SPORT_TEAMS_INTRO, SPORT_SERVED, SPORT_SECTIONS, SPORT_WHY_SUB, SPORT_WHY, SPORT_CLOSING
 from content_2026 import SPORT_ASSOCIATIONS, SPORT_CLUBS, SPORT_SINCE
@@ -17,6 +17,10 @@ lst = lambda xs: '<ul>' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ul>'
 secs = ''.join(f'''<section class="svc"><div class="ph" style="background-image:url({img(im, 900)})"></div><div><h3>{e(t)}</h3><p class="sub">{e(s)}</p>
 {''.join(f'<p>{e(p)}</p>' for p in ps)}{lst(items)}{''.join(f'<p>{e(p)}</p>' for p in after)}</div></section>''' for t, s, ps, items, after, im in SPORT_SECTIONS)
 t, s, ps, tag = SPORT_CLOSING
+# photos under a free licence must name their author
+credits = json.load(open(os.path.join(HERE, 'data', 'photo_credits.json'), encoding='utf8'))
+used = ['/img/commons/zimbru-stadium.jpg'] + [x[-1] for x in SPORT_SECTIONS]
+photo_by = ' · '.join(dict.fromkeys(f'{credits[p][0]} ({credits[p][1]})' for p in used if p in credits))
 doc = f'''<!doctype html><html><head><meta charset="utf-8"><title>Enjoy Moldova · Sports Team Travel & Logistics 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -57,10 +61,12 @@ ul{{padding-left:4.5mm;margin:1mm 0 2.5mm}}li{{margin-bottom:.8mm}}li::marker{{c
 <div class="close"><h2>{e(t)}</h2><p class="sub" style="color:#ffd1bf">{e(s)}</p>{''.join(f'<p>{e(p)}</p>' for p in ps)}
 <p class="contact" style="margin-top:4mm"><b>ENJOY MOLDOVA BY SOLEI TOURISM</b> · {e(tag)}<br>Incoming and Business Travel Department · 9, A. Corobceanu str., MD 2004 Chișinău, Republic of Moldova<br>
 incoming@solei.md · +373 22 890 900 · www.moldova.solei.md</p></div>
-<div class="foot"><span>“MS Travel Group” SRL | C/F 1007600021047</span><span>Enjoy Moldova by Solei Tourism</span></div></div>
+<div class="foot"><span>“MS Travel Group” SRL | C/F 1007600021047</span><span>Enjoy Moldova by Solei Tourism</span></div>
+<p style="font-size:7pt;color:#8a7f7b;margin-top:2mm">Stadium and city photos: {e(photo_by)}, via Wikimedia Commons.</p></div>
 </body></html>'''
 h = os.path.join(OUT, 'Enjoy-Moldova-Sport-Travel-2026.html'); open(h, 'w', encoding='utf8').write(doc)
 pdf = os.path.join(OUT, 'Enjoy-Moldova-Sport-Travel-2026.pdf')
 chrome = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 subprocess.run([chrome, '--headless=new', '--disable-gpu', '--no-pdf-header-footer', f'--print-to-pdf={pdf}', 'file:///' + h.replace(os.sep, '/')], check=True, capture_output=True)
+shutil.copy(pdf, os.path.join(ROOT, 'pdf', 'sport-travel-2026.pdf'))  # the copy the website offers for download
 print(pdf, os.path.getsize(pdf))
