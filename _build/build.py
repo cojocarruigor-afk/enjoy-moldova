@@ -133,6 +133,23 @@ def make_responsive():
 def p_for(t, pax):
     return next((p['eur'] for p in (t.get('price_table') or {}).get('prices', []) if p['pax'] == pax), None)
 
+_T = '/img/tours/'
+PHOTO_FIX = {  # client (11.12.2026): photos that fit the tour, sharp, no photo twice in a gallery
+    'milestii-mici-wine-cellars-and-private-gallery-by-petru-costin': [_T + 'milestii-mici-wine-cellars-and-private-gallery-by-petru-costin-1.jpg',
+        '/img/milestii-mici.jpg', '/img/wineries/g/milestii-mici-1.jpg'],
+    'old-orhei-complex-and-chateau-vartely-winery': [_T + 'old-orhei-complex-and-chateau-vartely-winery-1.jpg',
+        '/img/wineries/g/vartely-1.jpg', '/img/day/orhei-valley.jpg'],
+    'capriana-monastery': ['/img/day/capriana-church.jpg', _T + 'capriana-monastery-2.jpg', '/img/day/capriana-interior.jpg'],
+    'trip-to-transnistria': [_T + 'trip-to-transnistria-1.jpg', '/img/wineries/g/castel-mimi-1.jpg', _T + 'trip-to-transnistria-2.jpg'],
+    'gagausia-tour': [_T + 'gagausia-tour-1.jpg', '/img/gagauzia-festival.jpg'],
+    'soroca-fortress-tour': ['/img/day/soroca-outside.jpg', _T + 'soroca-fortress-tour-1.jpg', _T + 'soroca-fortress-tour-3.jpg'],
+    'hiking-tour-tipova-saharna': [_T + 'hiking-tour-tipova-saharna-1.jpg', '/img/places/tipova.jpg', _T + 'hiking-tour-tipova-saharna-2.jpg'],
+    'atv-buket-moldavii': ['/img/day/atv-dniester.jpg', '/img/places/buket-moldavii.jpg', '/img/day/atv-group.jpg'],
+    'plaiul-fagului-mircesti': ['/img/commons/plaiul-fagului.jpg', '/img/places/mircesti-wines.jpg', '/img/places/mircesti.jpg'],
+    'chisinau-asconi': ['/img/day/asconi-house.jpg', '/img/commons/chisinau-arch.jpg', '/img/day/asconi-village.jpg'],
+    'chisinau-cojusna': [_T + 'capriana-monastery-2.jpg', '/img/commons/chisinau-cathedral.jpg', '/img/wineries/g/cojusna-2.jpg'],
+    'causeni-purcari': ['/img/purcari.jpg', _T + 'purcari-winery-and-the-medieval-church-1.jpg', '/img/wineries/g/purcari-1.jpg'],
+}
 
 for t in TOURS:
     s = SITE_TOURS.get(t['slug'], {})
@@ -146,6 +163,11 @@ for t in TOURS:
     if t['kind'] == 'multi':  # site lists the multi-day highlights as <li>
         t.setdefault('highlights', [b[1] for b in s.get('blocks', []) if b[0] == 'li'])
     t['url'] = f"/tours/{NEW_SLUGS.get(t['slug'], t['slug'])}/"
+    t['images'] = PHOTO_FIX.get(t['slug'], t['images'])
+    if t['kind'] == 'day':  # client (11.12.2026): no prices or inclusions on 1-day trips until they send the new calculations
+        t['price_table'] = None
+        for k in ('price_from', 'price_low', 'price2', 'inclusions', 'extras'):
+            t.pop(k, None)
 
 CAT_ICON = {'multi-day-tours': 'f-route', 'day-trips': 'f-sun', 'wine-tours': 'f-glass', 'culture-heritage': 'f-tower', 'nature-countryside': 'f-tree'}
 INT_ICON = {'wine': 'f-glass', 'history': 'f-tower', 'soviet': 'f-star', 'nature': 'f-tree', 'villages': 'f-flower', 'food': 'f-bowl'}
@@ -251,6 +273,8 @@ def tour_body(t):
 
 
 def card_price(t):
+    if t['kind'] == 'day':
+        return '<span></span>'
     if t['kind'] == 'multi':
         return '<span class="price"><small>Group rates on request</small></span>'
     if t.get('price2'):
@@ -358,7 +382,7 @@ def layout(path, title, desc, body, schema=None, wa_msg='Hello! I’d like to pl
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <link rel="icon" href="/img/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v={ASSET_V['style.css']}">{ld}
 </head>
 <body>
@@ -785,11 +809,11 @@ def tour_page(t):
         price_box, book_attr = (f'<p class="from">For travel agencies</p><p class="big">Group rates<small> on request</small></p><p class="small">Groups from 5 people. '
                                 f'Full programme and prices in the PDF.</p><p><a class="btn btn-outline wide" href="{t["pdf"]}" download>Download PDF programme</a></p>'), ''
     else:
-        price_box, book_attr = '<p class="from">Price</p><p class="big">On request</p><p class="small">Send the form and we’ll reply with the price for your group.</p>', ''
+        price_box, book_attr = '<p class="from">Plan this tour</p><p class="small">Send the form and we’ll reply with the details for your group.</p>', ''
     cat_links = ' · '.join(f'<a href="/tours/{c}/">{CATEGORIES[c]["short"]}</a>' for c in t['cats'])
     msg = f'Hello! I’m interested in the {t["title"]}.'
     tn = t['slug'] in TRANSNISTRIA_TOURS
-    faq_keys = ['change', 'prices' if t['kind'] == 'day' else 'quote', 'pickup' if t['kind'] == 'day' else 'languages', 'cancel'] + (['safe'] if tn else [])
+    faq_keys = ['change', 'quote', 'pickup' if t['kind'] == 'day' else 'languages', 'cancel']
     # phones: price + button right under the title (the booking card sits far below on a narrow screen)
     if t.get('price2'):
         quick_label, quick_price = 'Price for 2 travellers', f'€{t["price2"]}<small> per person</small>'
@@ -798,7 +822,7 @@ def tour_page(t):
     elif t['kind'] == 'multi':
         quick_label, quick_price = 'For travel agencies', 'Group rates on request'
     else:
-        quick_label, quick_price = 'Price', 'On request'
+        quick_label, quick_price = '', ''
     # long site descriptions: first two blocks visible, the rest folded
     tp = tour_parts(t)
     route = route_html(t)
@@ -813,6 +837,27 @@ def tour_page(t):
         parts = tour_body(t).split('\n')
     about = '\n'.join(parts) if len(parts) <= 3 else (
         '\n'.join(parts[:2]) + '<details class="readmore"><summary>Read more about this tour</summary>' + '\n'.join(parts[2:]) + '</details>')
+    questions = f'<h2>Questions</h2>{faq_html(faq_keys)}'
+    quick = ((f'<div class="qb-price"><span>{quick_label}</span><b>{quick_price}</b></div>' if quick_price else '')
+             + f'<div class="qb-ctas"><a class="btn btn-primary" href="#book">Get my price</a>{wa(msg, "WhatsApp")}</div>')
+    if t['kind'] == 'day':  # one structure for every 1-day trip: About, stop by stop, Prices, Included, Good to know
+        short = ([f'<p>{e(tp[0])}</p>'] + tp[1]) if tp and tp[0] else parts
+        text = ''.join(short[:2]) + (f'<details class="readmore"><summary>Read more</summary>{"".join(short[2:])}</details>' if len(short) > 2 else '')
+        main = f'''<h2>About this tour</h2><div class="prose about-short">{text}</div>
+<div class="quick-book">{quick}</div>
+{route}{wineries}
+<h2>Prices</h2><p>Coming soon. Send us your dates and group size and we’ll reply with the price.</p>
+<h2>Included</h2><p>Coming soon.</p>
+{good_to_know(t)}
+<div class="tour-more">{questions}</div>'''
+    else:
+        main = f'''<p class="lead hook">{e(lead)}</p>
+<div class="quick-book">{quick}</div>
+{programme_facts(t)}
+{route}{f'<h2>Highlights</h2><ul class="hl">{hl}</ul>' if hl else ''}
+{table}{incl}{wineries}{good_to_know(t)}
+<div class="tour-more"><h2>About this tour</h2><div class="prose">{about}</div>
+{questions}</div>'''
     trail = ((('For travel agencies', '/travel-agencies/tour-samples/'),) if t['kind'] == 'multi'
              else (('Tours', '/tours/'), (CATEGORIES[t['cats'][0]]['name'], f"/tours/{t['cats'][0]}/")))
     if t['kind'] == 'multi':
@@ -824,15 +869,7 @@ def tour_page(t):
 <p class="eyebrow">{cat_links}</p>
 <h1>{e(t['title'])}</h1>
 <div class="chips static"><span class="chip">{ic('f-sun')}{e(t['duration'])}</span><span class="chip">{ic('f-romb')}{'From ' + str(t['min_pax']) + ' people' if t.get('min_pax') else 'Groups from 5' if t['kind'] == 'multi' else 'Private tour'}</span><span class="chip">{ic('f-bird')}Licensed guide</span>{f'<span class="chip">{ic("f-hook")}Passport needed</span>' if tn else ''}{f'<a class="chip chip-pdf" href="{t["pdf"]}" download>{ic("f-route")}PDF programme</a>' if t.get('pdf') else ''}</div>
-<p class="lead hook">{e(lead)}</p>
-<div class="quick-book"><div class="qb-price"><span>{quick_label}</span><b>{quick_price}</b></div>
-<div class="qb-ctas"><a class="btn btn-primary" href="#book">Get my price</a>{wa(msg, 'WhatsApp')}</div></div>
-{TRANSNISTRIA_WARN if tn else ''}{programme_facts(t)}
-{route if t['kind'] == 'multi' else ''}{f'<h2>Highlights</h2><ul class="hl">{hl}</ul>' if hl else ''}
-{route if t['kind'] != 'multi' else ''}
-{table}{incl}{wineries}{good_to_know(t)}
-<div class="tour-more"><h2>About this tour</h2><div class="prose">{about}</div>
-<h2>Questions</h2>{faq_html(faq_keys)}</div>
+{main}
 </div>
 <aside class="book" id="book"{book_attr}>{price_box}
 {quote_form(t['title'], compact=True, button='Request group rates' if t['kind'] == 'multi' else 'Get my price', **({'tours': MULTI, 'custom': 'Custom programme'} if t['kind'] == 'multi' else {}))}
@@ -841,12 +878,14 @@ def tour_page(t):
 </div></div>
 <section class="section pt0"><div class="wrap"><h2 class="mb">You may also like</h2><div class="grid g3">{''.join(card(r) for r in related)}</div></div></section>
 {cta_band(f'Want the {t["title"]} on your dates?', msg)}'''
-    if pt:
+    if t['kind'] == 'day':
+        offer = None
+    elif pt:
         offer = {'@type': 'AggregateOffer', 'priceCurrency': 'EUR', 'lowPrice': str(t['price_low']), 'highPrice': str(max(p['eur'] for p in pt['prices'])), 'url': 'https://moldova.solei.md' + t['url']}
     else:
         offer = {'@type': 'Offer', 'priceCurrency': 'EUR', 'url': 'https://moldova.solei.md' + t['url'], **({'price': str(t['price_from'])} if t.get('price_from') else {})}
     ld = {'@context': 'https://schema.org', '@type': 'TouristTrip', 'name': t['title'], 'description': t['summary'],
-          'image': ['https://moldova.solei.md' + i for i in imgs], 'provider': ORG_LD, 'offers': offer,
+          'image': ['https://moldova.solei.md' + i for i in imgs], 'provider': ORG_LD, **({'offers': offer} if offer else {}),
           'itinerary': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': h} for i, h in enumerate(t.get('highlights', []))]}}
     price_txt = f' €{t["price2"]} per person for 2.' if t.get('price2') else (f' From €{t["price_from"]} per person.' if t.get('price_from') else '')
     layout(t['url'], f"{t['title']} | Moldova Tours | Enjoy Moldova", (t['summary'] + price_txt)[:158], body,
@@ -955,7 +994,7 @@ def tours_index():
 <p class="small">Coming soon: weekend trips (2–3 days), city breaks and tours by interest.</p>
 <h2 class="mb mt">1-day trips from Chișinău</h2>
 <div class="grid g3">{''.join(card(t) for t in DAY_TRIPS)}</div>
-<p class="small mt">Prices are being updated for 2027. Travel agency? See our <a href="/travel-agencies/tour-samples/">customized tour samples</a>.</p>
+<p class="small mt">Prices are coming soon. Travel agency? See our <a href="/travel-agencies/tour-samples/">customized tour samples</a>.</p>
 </div></section>{cta_band('Not sure which tour fits? We’ll suggest one.')}'''
     layout('/tours/', 'Tours in Moldova: 1-Day Trips & Wine Tastings | Enjoy Moldova',
            'Private 1-day trips from Chișinău and wine tastings at Moldovan wineries: Cricova, Mileștii Mici, Purcari, Château Vartely and more.',

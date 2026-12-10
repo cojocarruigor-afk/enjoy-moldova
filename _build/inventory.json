@@ -1,0 +1,1684 @@
+{
+ "besalma": {
+  "n": 0,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/besalma.jpg",
+  "pages": [
+   "/",
+   "/about-us",
+   "/about-us/our-services",
+   "/destinations",
+   "/destinations/gagauzia",
+   "/tours/a-taste-of-moldova",
+   "/tours/culture-wine-gastronomy-tour"
+  ]
+ },
+ "capriana": {
+  "n": 1,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/capriana.jpg",
+  "pages": [
+   "/",
+   "/cancellation-policy",
+   "/destinations",
+   "/destinations/capriana",
+   "/destinations/monasteries",
+   "/destinations/monasteries/hancu",
+   "/destinations/monasteries/varzaresti",
+   "/plan-my-trip",
+   "/plan-your-trip",
+   "/plan-your-trip/customs-border-points",
+   "/plan-your-trip/festivals-holidays",
+   "/plan-your-trip/general-advice",
+   "/plan-your-trip/is-moldova-safe",
+   "/plan-your-trip/passport-visa",
+   "/privacy",
+   "/terms",
+   "/tours/culture-heritage",
+   "/tours/wineries/cojusna",
+   "/tours/wineries/tataru",
+   "/useful-info"
+  ]
+ },
+ "carpet-museum": {
+  "n": 2,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/carpet-museum.jpg",
+  "pages": [
+   "/destinations/castel-mimi",
+   "/destinations/gagauzia",
+   "/destinations/soroca",
+   "/destinations/transnistria",
+   "/plan-my-trip",
+   "/tours/a-taste-of-moldova",
+   "/tours/a-taste-of-moldova-5-days",
+   "/tours/capriana-monastery-chateau-cojusna",
+   "/tours/causeni-purcari",
+   "/tours/chisinau-asconi",
+   "/tours/chisinau-cojusna",
+   "/tours/countryside-tour",
+   "/tours/culture-heritage",
+   "/tours/culture-wine-gastronomy-tour",
+   "/tours/gagauzia-tour",
+   "/tours/milestii-mici-petru-costin-gallery",
+   "/tours/multi-day-tours",
+   "/tours/purcari-winery-medieval-church",
+   "/tours/soroca-fortress-arta-rustica",
+   "/tours/taste-of-transnistria",
+   "/tours/tipova-saharna-hiking",
+   "/tours/transnistria-mimi-castle",
+   "/tours/transnistria-tiraspol-bender",
+   "/tours/wine-gastronomy-tour",
+   "/tours/wine-tours",
+   "/tours/wine-tours-tastings",
+   "/travel-agencies/tour-samples"
+  ]
+ },
+ "commons/chisinau-alley": {
+  "n": 3,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/chisinau-alley.jpg",
+  "pages": [
+   "/about-moldova/chisinau"
+  ]
+ },
+ "commons/chisinau-arch": {
+  "n": 4,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/chisinau-arch.jpg",
+  "pages": [
+   "/about-moldova/chisinau",
+   "/tours/chisinau-asconi"
+  ]
+ },
+ "commons/chisinau-cathedral": {
+  "n": 5,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/chisinau-cathedral.jpg",
+  "pages": [
+   "/about-moldova/chisinau",
+   "/tours/chisinau-cojusna"
+  ]
+ },
+ "commons/chisinau-cityhall": {
+  "n": 6,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/chisinau-cityhall.jpg",
+  "pages": [
+   "/about-moldova/chisinau"
+  ]
+ },
+ "commons/chisinau-ethnography-museum": {
+  "n": 7,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/chisinau-ethnography-museum.jpg",
+  "pages": [
+   "/about-moldova/chisinau"
+  ]
+ },
+ "commons/chisinau-history-museum": {
+  "n": 8,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/chisinau-history-museum.jpg",
+  "pages": [
+   "/about-moldova/chisinau"
+  ]
+ },
+ "commons/chisinau-organ-hall": {
+  "n": 9,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/chisinau-organ-hall.jpg",
+  "pages": [
+   "/about-moldova/chisinau"
+  ]
+ },
+ "commons/chisinau-park": {
+  "n": 10,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/chisinau-park.jpg",
+  "pages": [
+   "/about-moldova/chisinau"
+  ]
+ },
+ "commons/chisinau-stephen": {
+  "n": 11,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/chisinau-stephen.jpg",
+  "pages": [
+   "/about-moldova/chisinau"
+  ]
+ },
+ "commons/codrii-forest": {
+  "n": 12,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/codrii-forest.jpg",
+  "pages": [
+   "/tours",
+   "/tours/codrii-reserve",
+   "/tours/day-trips",
+   "/tours/nature-countryside"
+  ]
+ },
+ "commons/dniester-molovata": {
+  "n": 13,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/dniester-molovata.jpg",
+  "pages": [
+   "/tours/atv-buket-moldavii"
+  ]
+ },
+ "commons/dniester-roghi": {
+  "n": 14,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/dniester-roghi.jpg",
+  "pages": [
+   "/tours",
+   "/tours/atv-buket-moldavii",
+   "/tours/day-trips",
+   "/tours/nature-countryside",
+   "/tours/wine-tours"
+  ]
+ },
+ "commons/hancu-monastery": {
+  "n": 15,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/hancu-monastery.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/hancu",
+   "/destinations/monasteries/varzaresti",
+   "/tours/codrii-reserve"
+  ]
+ },
+ "commons/kvint-distillery": {
+  "n": 16,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/kvint-distillery.jpg",
+  "pages": [
+   "/destinations/monasteries/hagimus",
+   "/destinations/monasteries/noul-neamt",
+   "/tours/taste-of-transnistria",
+   "/tours/wineries",
+   "/tours/wineries/kislov",
+   "/tours/wineries/kvint"
+  ]
+ },
+ "commons/plaiul-fagului": {
+  "n": 17,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/plaiul-fagului.jpg",
+  "pages": [
+   "/tours",
+   "/tours/day-trips",
+   "/tours/nature-countryside",
+   "/tours/plaiul-fagului-mircesti",
+   "/tours/wine-tours"
+  ]
+ },
+ "commons/radisson-blu-leogrand": {
+  "n": 18,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/radisson-blu-leogrand.jpg",
+  "pages": [
+   "/mice",
+   "/mice/hotels-venues"
+  ]
+ },
+ "commons/tighina-fortress": {
+  "n": 19,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/tighina-fortress.jpg",
+  "pages": [
+   "/tours/taste-of-transnistria"
+  ]
+ },
+ "commons/tiraspol-suvorov-square": {
+  "n": 20,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/tiraspol-suvorov-square.jpg",
+  "pages": [
+   "/mice/sport-travel",
+   "/tours",
+   "/tours/culture-heritage",
+   "/tours/day-trips",
+   "/tours/taste-of-transnistria"
+  ]
+ },
+ "commons/zimbru-match": {
+  "n": 21,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/zimbru-match.jpg",
+  "pages": [
+   "/mice/sport-travel"
+  ]
+ },
+ "commons/zimbru-night": {
+  "n": 22,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/zimbru-night.jpg",
+  "pages": [
+   "/mice/sport-travel"
+  ]
+ },
+ "commons/zimbru-stadium": {
+  "n": 23,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/commons/zimbru-stadium.jpg",
+  "pages": [
+   "/mice",
+   "/mice/sport-travel"
+  ]
+ },
+ "comrat-food": {
+  "n": 24,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/comrat-food.jpg",
+  "pages": [
+   "/tours/wine-gastronomy-tour"
+  ]
+ },
+ "cricova": {
+  "n": 25,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/cricova.jpg",
+  "pages": [
+   "/",
+   "/destinations",
+   "/destinations/capriana",
+   "/destinations/cricova",
+   "/destinations/gagauzia",
+   "/destinations/milestii-mici",
+   "/destinations/orheiul-vechi",
+   "/destinations/purcari",
+   "/destinations/transnistria",
+   "/mice/services",
+   "/plan-your-trip/cricova-vs-milestii-mici",
+   "/tours",
+   "/tours/a-taste-of-moldova",
+   "/tours/a-taste-of-moldova-5-days",
+   "/tours/atv-buket-moldavii",
+   "/tours/capriana-monastery-chateau-cojusna",
+   "/tours/causeni-purcari",
+   "/tours/chisinau-asconi",
+   "/tours/chisinau-cojusna",
+   "/tours/countryside-tour",
+   "/tours/cricova-old-orhei",
+   "/tours/culture-heritage",
+   "/tours/culture-wine-gastronomy-tour",
+   "/tours/gagauzia-tour",
+   "/tours/milestii-mici-petru-costin-gallery",
+   "/tours/multi-day-tours",
+   "/tours/old-orhei-chateau-vartely",
+   "/tours/plaiul-fagului-mircesti",
+   "/tours/purcari-winery-medieval-church",
+   "/tours/soroca-fortress-arta-rustica",
+   "/tours/taste-of-transnistria",
+   "/tours/tipova-saharna-hiking",
+   "/tours/transnistria-mimi-castle",
+   "/tours/transnistria-tiraspol-bender",
+   "/tours/wine-gastronomy-tour",
+   "/tours/wine-tours",
+   "/tours/wine-tours-tastings",
+   "/tours/wineries",
+   "/tours/wineries/buket-moldavii",
+   "/tours/wineries/cojusna",
+   "/tours/wineries/luca",
+   "/tours/wineries/vartely",
+   "/travel-agencies/tour-samples"
+  ]
+ },
+ "gagauzia-festival": {
+  "n": 26,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/gagauzia-festival.jpg",
+  "pages": [
+   "/blog",
+   "/blog/category/company-news",
+   "/blog/category/company-news/page/2",
+   "/blog/category/festivals-traditions",
+   "/blog/category/festivals-traditions/page/2",
+   "/blog/category/travel-tips",
+   "/blog/category/wine-wineries",
+   "/blog/category/wine-wineries/page/2",
+   "/blog/page/2",
+   "/blog/page/3",
+   "/blog/page/4",
+   "/blog/page/5",
+   "/tours/countryside-tour"
+  ]
+ },
+ "hero-river": {
+  "n": 27,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/hero-river.jpg",
+  "pages": [
+   "/",
+   "/mice",
+   "/mice/why-moldova"
+  ]
+ },
+ "hero-vineyard": {
+  "n": 28,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/hero-vineyard.jpg",
+  "pages": [
+   "/",
+   "/arta-rustica-museum",
+   "/best-tourism-villages-2023",
+   "/blog",
+   "/blog/category/travel-tips",
+   "/destinations",
+   "/discover-moldova-tour",
+   "/enjoy-moldova-by-train",
+   "/mice",
+   "/old-water-mill-in-belochi-village",
+   "/top-tours-moldova",
+   "/transfers-in-moldova",
+   "/travel-agencies/why-partner-with-us",
+   "/travel-to-moldova",
+   "/wizz-air-back-to-moldova"
+  ]
+ },
+ "milestii-mici": {
+  "n": 29,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/milestii-mici.jpg",
+  "pages": [
+   "/",
+   "/bic-picnic-at-milestii-mici-2019",
+   "/cricova-mustfest-2018-iii-edition",
+   "/destinations",
+   "/destinations/cricova",
+   "/destinations/milestii-mici",
+   "/destinations/monasteries/wooden-church-chisinau",
+   "/discover-moldovan-wines-at-the-global-conference-2018",
+   "/milesti-mici-wine-run",
+   "/plan-my-trip",
+   "/plan-your-trip",
+   "/plan-your-trip/cricova-vs-milestii-mici",
+   "/tours/culture-wine-gastronomy-tour",
+   "/tours/day-trips",
+   "/tours/wine-tours",
+   "/tours/wine-tours-tastings",
+   "/tours/wineries",
+   "/tours/wineries/asconi",
+   "/tours/wineries/atu",
+   "/tours/wineries/doina-vin",
+   "/wine-and-vineyards-of-moldova",
+   "/wine-tour-cricova-16-08-25",
+   "/wine-tour-milestii-mici"
+  ]
+ },
+ "moldova/dinner-table": {
+  "n": 30,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/moldova/dinner-table.jpg",
+  "pages": [
+   "/mice/sport-travel"
+  ]
+ },
+ "moldova/food-table": {
+  "n": 31,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/moldova/food-table.jpg",
+  "pages": [
+   "/mice/services"
+  ]
+ },
+ "moldova/grape-harvest": {
+  "n": 32,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/moldova/grape-harvest.jpg",
+  "pages": [
+   "/mice/why-moldova"
+  ]
+ },
+ "moldova/minibus-inside": {
+  "n": 33,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/moldova/minibus-inside.jpg",
+  "pages": [
+   "/mice/sport-travel"
+  ]
+ },
+ "moldova/team-arrival": {
+  "n": 34,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/moldova/team-arrival.jpg",
+  "pages": [
+   "/mice/sport-travel"
+  ]
+ },
+ "moldova/transfer-fleet": {
+  "n": 35,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/moldova/transfer-fleet.jpg",
+  "pages": [
+   "/mice/services"
+  ]
+ },
+ "monastery-aerial": {
+  "n": 36,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/monastery-aerial.jpg",
+  "pages": [
+   "/plan-your-trip"
+  ]
+ },
+ "orheiul-vechi": {
+  "n": 37,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/orheiul-vechi.jpg",
+  "pages": [
+   "/",
+   "/about-moldova",
+   "/about-moldova/facts",
+   "/about-moldova/moldovan-cuisine",
+   "/about-moldova/why-moldova",
+   "/contact",
+   "/destinations",
+   "/destinations/monasteries",
+   "/destinations/monasteries/saharna",
+   "/destinations/monasteries/tipova",
+   "/destinations/orheiul-vechi",
+   "/mice/why-moldova",
+   "/plan-your-trip/moldova-itinerary",
+   "/tours/a-taste-of-moldova-5-days",
+   "/tours/cricova-old-orhei",
+   "/tours/culture-wine-gastronomy-tour",
+   "/tours/day-trips",
+   "/tours/wine-gastronomy-tour",
+   "/tours/wineries/buket-moldavii",
+   "/tours/wineries/vartely"
+  ]
+ },
+ "places/atu": {
+  "n": 38,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/atu.jpg",
+  "pages": [
+   "/destinations/monasteries/wooden-church-chisinau",
+   "/tours/wineries",
+   "/tours/wineries/atu"
+  ]
+ },
+ "places/buket-moldavii": {
+  "n": 39,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/buket-moldavii.jpg",
+  "pages": [
+   "/tours/atv-buket-moldavii",
+   "/tours/wineries",
+   "/tours/wineries/buket-moldavii"
+  ]
+ },
+ "places/carlevana": {
+  "n": 40,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/carlevana.jpg",
+  "pages": [
+   "/tours/wineries",
+   "/tours/wineries/asconi",
+   "/tours/wineries/carlevana"
+  ]
+ },
+ "places/causeni": {
+  "n": 41,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/causeni.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/causeni",
+   "/tours/wineries/gogu"
+  ]
+ },
+ "places/comrat-wines": {
+  "n": 42,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/comrat-wines.jpg",
+  "pages": [
+   "/tours/wineries",
+   "/tours/wineries/comrat-wines",
+   "/tours/wineries/din-vale",
+   "/tours/wineries/domeniile-pana",
+   "/tours/wineries/kara-gani"
+  ]
+ },
+ "places/condrita": {
+  "n": 43,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/condrita.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/condrita",
+   "/tours/wineries/cojusna",
+   "/tours/wineries/poiana",
+   "/tours/wineries/pomusoara"
+  ]
+ },
+ "places/cosauti": {
+  "n": 44,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/cosauti.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/cosauti",
+   "/destinations/monasteries/rudi"
+  ]
+ },
+ "places/curchi": {
+  "n": 45,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/curchi.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/curchi",
+   "/tours/wineries/vartely"
+  ]
+ },
+ "places/din-vale": {
+  "n": 46,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/din-vale.jpg",
+  "pages": [
+   "/tours/wineries",
+   "/tours/wineries/din-vale",
+   "/tours/wineries/domeniile-pana",
+   "/tours/wineries/kara-gani"
+  ]
+ },
+ "places/doina-vin": {
+  "n": 47,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/doina-vin.jpg",
+  "pages": [
+   "/tours/wineries",
+   "/tours/wineries/asconi",
+   "/tours/wineries/comrat-wines",
+   "/tours/wineries/doina-vin"
+  ]
+ },
+ "places/domeniile-pana": {
+  "n": 48,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/domeniile-pana.jpg",
+  "pages": [
+   "/tours/wineries",
+   "/tours/wineries/din-vale",
+   "/tours/wineries/domeniile-pana",
+   "/tours/wineries/kara-gani"
+  ]
+ },
+ "places/etcetera": {
+  "n": 49,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/etcetera.jpg",
+  "pages": [
+   "/tours/wineries",
+   "/tours/wineries/etcetera",
+   "/tours/wineries/unicorn"
+  ]
+ },
+ "places/frumoasa": {
+  "n": 50,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/frumoasa.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/curchi",
+   "/destinations/monasteries/frumoasa",
+   "/destinations/monasteries/palanca",
+   "/destinations/monasteries/raciula",
+   "/tours/wineries/mircesti",
+   "/tours/wineries/tataru"
+  ]
+ },
+ "places/gogu": {
+  "n": 51,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/gogu.jpg",
+  "pages": [
+   "/destinations/monasteries/causeni",
+   "/tours/wineries",
+   "/tours/wineries/comrat-wines",
+   "/tours/wineries/gogu"
+  ]
+ },
+ "places/hagimus": {
+  "n": 52,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/hagimus.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/causeni",
+   "/destinations/monasteries/hagimus",
+   "/destinations/monasteries/noul-neamt",
+   "/tours/wineries/gogu",
+   "/tours/wineries/kislov",
+   "/tours/wineries/kvint"
+  ]
+ },
+ "places/kara-gani": {
+  "n": 53,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/kara-gani.jpg",
+  "pages": [
+   "/tours/wineries",
+   "/tours/wineries/din-vale",
+   "/tours/wineries/domeniile-pana",
+   "/tours/wineries/kara-gani"
+  ]
+ },
+ "places/kislov": {
+  "n": 54,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/kislov.jpg",
+  "pages": [
+   "/destinations/monasteries/causeni",
+   "/destinations/monasteries/hagimus",
+   "/destinations/monasteries/noul-neamt",
+   "/tours/wineries",
+   "/tours/wineries/carlevana",
+   "/tours/wineries/gogu",
+   "/tours/wineries/kislov",
+   "/tours/wineries/kvint"
+  ]
+ },
+ "places/luca": {
+  "n": 55,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/luca.jpg",
+  "pages": [
+   "/destinations/monasteries/wooden-church-chisinau",
+   "/tours/wineries",
+   "/tours/wineries/atu",
+   "/tours/wineries/buket-moldavii",
+   "/tours/wineries/luca"
+  ]
+ },
+ "places/mircesti": {
+  "n": 56,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/mircesti.jpg",
+  "pages": [
+   "/destinations/monasteries/palanca",
+   "/destinations/monasteries/rudi",
+   "/tours/plaiul-fagului-mircesti",
+   "/tours/wineries",
+   "/tours/wineries/mircesti"
+  ]
+ },
+ "places/mircesti-wines": {
+  "n": 57,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/mircesti-wines.jpg",
+  "pages": [
+   "/tours/plaiul-fagului-mircesti"
+  ]
+ },
+ "places/noul-neamt": {
+  "n": 58,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/noul-neamt.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/hagimus",
+   "/destinations/monasteries/noul-neamt",
+   "/tours/wineries/etcetera",
+   "/tours/wineries/kislov",
+   "/tours/wineries/kvint",
+   "/tours/wineries/unicorn"
+  ]
+ },
+ "places/palanca": {
+  "n": 59,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/palanca.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/frumoasa",
+   "/destinations/monasteries/palanca",
+   "/destinations/monasteries/raciula",
+   "/tours/wineries/mircesti"
+  ]
+ },
+ "places/poiana": {
+  "n": 60,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/poiana.jpg",
+  "pages": [
+   "/destinations/monasteries/condrita",
+   "/tours/wineries",
+   "/tours/wineries/poiana",
+   "/tours/wineries/pomusoara"
+  ]
+ },
+ "places/raciula": {
+  "n": 61,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/raciula.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/frumoasa",
+   "/destinations/monasteries/palanca",
+   "/destinations/monasteries/raciula",
+   "/tours/wineries/mircesti",
+   "/tours/wineries/tataru"
+  ]
+ },
+ "places/rudi": {
+  "n": 62,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/rudi.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/cosauti",
+   "/destinations/monasteries/rudi"
+  ]
+ },
+ "places/tataru": {
+  "n": 63,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/tataru.jpg",
+  "pages": [
+   "/destinations/monasteries/curchi",
+   "/destinations/monasteries/frumoasa",
+   "/destinations/monasteries/hancu",
+   "/destinations/monasteries/raciula",
+   "/destinations/monasteries/varzaresti",
+   "/tours/wineries",
+   "/tours/wineries/tataru"
+  ]
+ },
+ "places/tipova": {
+  "n": 64,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/tipova.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/cosauti",
+   "/destinations/monasteries/saharna",
+   "/destinations/monasteries/tipova"
+  ]
+ },
+ "places/unicorn": {
+  "n": 65,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/unicorn.jpg",
+  "pages": [
+   "/tours/wineries",
+   "/tours/wineries/etcetera",
+   "/tours/wineries/unicorn"
+  ]
+ },
+ "places/varzaresti": {
+  "n": 66,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/varzaresti.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/hancu",
+   "/destinations/monasteries/varzaresti"
+  ]
+ },
+ "places/wooden-church-chisinau": {
+  "n": 67,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/places/wooden-church-chisinau.jpg",
+  "pages": [
+   "/destinations/monasteries",
+   "/destinations/monasteries/wooden-church-chisinau",
+   "/tours/wineries/atu",
+   "/tours/wineries/doina-vin"
+  ]
+ },
+ "placinta-wine": {
+  "n": 68,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/placinta-wine.jpg",
+  "pages": [
+   "/destinations/cricova",
+   "/destinations/gagauzia",
+   "/destinations/orheiul-vechi",
+   "/destinations/transnistria",
+   "/plan-my-trip",
+   "/tours/a-taste-of-moldova",
+   "/tours/a-taste-of-moldova-5-days",
+   "/tours/atv-buket-moldavii",
+   "/tours/capriana-monastery-chateau-cojusna",
+   "/tours/causeni-purcari",
+   "/tours/chisinau-asconi",
+   "/tours/chisinau-cojusna",
+   "/tours/countryside-tour",
+   "/tours/cricova-old-orhei",
+   "/tours/culture-wine-gastronomy-tour",
+   "/tours/milestii-mici-petru-costin-gallery",
+   "/tours/multi-day-tours",
+   "/tours/old-orhei-chateau-vartely",
+   "/tours/plaiul-fagului-mircesti",
+   "/tours/purcari-winery-medieval-church",
+   "/tours/transnistria-mimi-castle",
+   "/tours/wine-gastronomy-tour",
+   "/tours/wine-tours",
+   "/tours/wine-tours-tastings",
+   "/tours/wineries/vartely",
+   "/travel-agencies/tour-samples"
+  ]
+ },
+ "purcari": {
+  "n": 69,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/purcari.jpg",
+  "pages": [
+   "/",
+   "/destinations",
+   "/destinations/purcari",
+   "/tours",
+   "/tours/causeni-purcari",
+   "/tours/culture-heritage",
+   "/tours/culture-wine-gastronomy-tour",
+   "/tours/day-trips",
+   "/tours/wine-tours",
+   "/tours/wine-tours-tastings",
+   "/tours/wineries",
+   "/tours/wineries/etcetera",
+   "/tours/wineries/unicorn",
+   "/travel-agencies/tour-samples"
+  ]
+ },
+ "saharna": {
+  "n": 70,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/saharna.jpg",
+  "pages": [
+   "/",
+   "/destinations",
+   "/destinations/cricova",
+   "/destinations/monasteries",
+   "/destinations/monasteries/cosauti",
+   "/destinations/monasteries/rudi",
+   "/destinations/monasteries/saharna",
+   "/destinations/monasteries/tipova",
+   "/destinations/tipova-saharna",
+   "/plan-my-trip",
+   "/plan-your-trip",
+   "/tours/a-taste-of-moldova",
+   "/tours/a-taste-of-moldova-5-days",
+   "/tours/atv-buket-moldavii",
+   "/tours/codrii-reserve",
+   "/tours/countryside-tour",
+   "/tours/cricova-old-orhei",
+   "/tours/culture-wine-gastronomy-tour",
+   "/tours/multi-day-tours",
+   "/tours/nature-countryside",
+   "/tours/old-orhei-chateau-vartely",
+   "/tours/plaiul-fagului-mircesti",
+   "/tours/tipova-saharna-hiking",
+   "/tours/wine-gastronomy-tour",
+   "/travel-agencies/tour-samples"
+  ]
+ },
+ "soroca": {
+  "n": 71,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/soroca.jpg",
+  "pages": [
+   "/",
+   "/destinations",
+   "/destinations/soroca",
+   "/tours/a-taste-of-moldova",
+   "/tours/a-taste-of-moldova-5-days",
+   "/tours/culture-heritage",
+   "/tours/multi-day-tours",
+   "/tours/soroca-fortress-arta-rustica",
+   "/tours/wine-tours",
+   "/travel-agencies/tour-samples"
+  ]
+ },
+ "tiraspol": {
+  "n": 72,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tiraspol.jpg",
+  "pages": [
+   "/",
+   "/destinations",
+   "/destinations/transnistria",
+   "/plan-my-trip",
+   "/tours/a-taste-of-moldova"
+  ]
+ },
+ "tours/capriana-monastery-1": {
+  "n": 73,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/capriana-monastery-1.jpg",
+  "pages": [
+   "/",
+   "/destinations/capriana",
+   "/discover-moldovan-wines-at-the-global-conference-2018",
+   "/plan-my-trip",
+   "/tours",
+   "/tours/capriana-monastery-chateau-cojusna",
+   "/tours/culture-heritage",
+   "/tours/day-trips",
+   "/tours/wine-tours",
+   "/tours/wineries/cojusna"
+  ]
+ },
+ "tours/capriana-monastery-2": {
+  "n": 74,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/capriana-monastery-2.jpg",
+  "pages": [
+   "/tours/capriana-monastery-chateau-cojusna"
+  ]
+ },
+ "tours/cricova-winery-and-orheiul-vechi-tour-1": {
+  "n": 75,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/cricova-winery-and-orheiul-vechi-tour-1.jpg",
+  "pages": [
+   "/",
+   "/a-magical-weekend-at-the-medieval-festival",
+   "/about-moldova/facts",
+   "/about-moldova/why-moldova",
+   "/arta-rustica-museum",
+   "/best-tourism-villages-2023",
+   "/best-wines-from-moldova-appreciated-in-japan",
+   "/bic-picnic-at-milestii-mici-2019",
+   "/bostaniada-2018-ethno-gastronomical",
+   "/castel-mimi-wine-eveniment",
+   "/cottm-china-outbound-travel-tourism-market",
+   "/cricova-mustfest-2018-iii-edition",
+   "/destinations/cricova",
+   "/destinations/monasteries/curchi",
+   "/destinations/orheiul-vechi",
+   "/duminica-mare-festival-of-moldovan-traditions",
+   "/easter-holidays-in-moldova",
+   "/easter-holidays-in-selemet-village",
+   "/enjoy-moldova-by-train",
+   "/enjoy-valentines-day-with-a-glass-of-wine",
+   "/events-and-festivals-2023",
+   "/flag-day-in-soroca",
+   "/global-culinary-travel-awards-winners",
+   "/great-news-in-the-world-of-wine-lovers",
+   "/gustar-festival-in-moldova",
+   "/happy-anniversary-solei-turism",
+   "/happy-new-year-at-codru-complex",
+   "/international-pottery-fair-la-vatra-olarului-vasile-gonciari",
+   "/international-womens-day",
+   "/iprosop-festival-of-traditional-towels",
+   "/itb-berlin-2018-the-perfect-holiday-starts-here",
+   "/mai-vin-2019-at-asconi-winery",
+   "/martisor-the-coming-of-spring",
+   "/merry-christmas",
+   "/mitt-moscow-international-travel-tourism",
+   "/moldova-on-netflix",
+   "/moldovan-winemaking-traditions-on-euronews",
+   "/plan-my-trip",
+   "/plan-your-trip/cricova-vs-milestii-mici",
+   "/rose-day-at-mimi-castle",
+   "/solei-turism-diplomas",
+   "/targul-de-turism-al-romaniei",
+   "/the-carpet-festival-gagauzia",
+   "/the-tree-of-life-agenda-2024",
+   "/top-tours-moldova",
+   "/tourist-fair-itb-berlin-the-perfect-holiday-starts-here",
+   "/tours",
+   "/tours/codrii-reserve",
+   "/tours/cricova-old-orhei",
+   "/tours/culture-heritage",
+   "/tours/day-trips",
+   "/tours/nature-countryside",
+   "/tours/wine-tours",
+   "/transfers-in-moldova",
+   "/travel-to-moldova",
+   "/wine-dinner-party-in-tokyo",
+   "/wine-festival-gagauz-sarap-yortusu-2018",
+   "/wine-festival-in-chisinau-2022",
+   "/wine-tour-cricova-16-08-25",
+   "/wine-tour-milestii-mici",
+   "/wine-tourism-conference-moldova-2018",
+   "/wine-vernissage-2023",
+   "/wine-vernissage-chisinau-2022",
+   "/wine-vernissage-the-magic-of-winter-discoveries",
+   "/wizz-air-back-to-moldova",
+   "/young-craftsmans-festival"
+  ]
+ },
+ "tours/gagausia-tour-1": {
+  "n": 76,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/gagausia-tour-1.jpg",
+  "pages": [
+   "/about-moldova/moldovan-cuisine",
+   "/destinations/gagauzia",
+   "/moldova-tourism-awards",
+   "/plan-my-trip",
+   "/plan-your-trip/moldova-itinerary",
+   "/the-carpet-festival-gagauzia",
+   "/tourist-fair-itb-berlin-2023",
+   "/tours",
+   "/tours/culture-heritage",
+   "/tours/day-trips",
+   "/tours/gagauzia-tour",
+   "/tours/wineries/comrat-wines",
+   "/wine-festival-gagauz-sarap-yortusu-2018"
+  ]
+ },
+ "tours/gagausia-tour-2": {
+  "n": 77,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/gagausia-tour-2.jpg",
+  "pages": [
+   "/tours/gagauzia-tour"
+  ]
+ },
+ "tours/hiking-tour-tipova-saharna-1": {
+  "n": 78,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/hiking-tour-tipova-saharna-1.jpg",
+  "pages": [
+   "/destinations/tipova-saharna",
+   "/plan-my-trip",
+   "/tours",
+   "/tours/culture-heritage",
+   "/tours/day-trips",
+   "/tours/nature-countryside",
+   "/tours/tipova-saharna-hiking"
+  ]
+ },
+ "tours/hiking-tour-tipova-saharna-2": {
+  "n": 79,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/hiking-tour-tipova-saharna-2.jpg",
+  "pages": [
+   "/tours/tipova-saharna-hiking"
+  ]
+ },
+ "tours/milestii-mici-wine-cellars-and-private-gallery-by-petru-costin-1": {
+  "n": 80,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/milestii-mici-wine-cellars-and-private-gallery-by-petru-costin-1.jpg",
+  "pages": [
+   "/",
+   "/a-magical-weekend-at-the-medieval-festival",
+   "/about-moldova/chisinau",
+   "/about-moldova/why-moldova",
+   "/arta-rustica-museum",
+   "/best-tourism-villages-2023",
+   "/best-wines-from-moldova-appreciated-in-japan",
+   "/bic-picnic-at-milestii-mici-2019",
+   "/bostaniada-2018-ethno-gastronomical",
+   "/castel-mimi-wine-eveniment",
+   "/cottm-china-outbound-travel-tourism-market",
+   "/cricova-mustfest-2018-iii-edition",
+   "/destinations/capriana",
+   "/destinations/milestii-mici",
+   "/discover-moldova-tour",
+   "/discover-moldovan-wines-at-the-global-conference-2018",
+   "/duminica-mare-festival-of-moldovan-traditions",
+   "/easter-holidays-in-moldova",
+   "/easter-holidays-in-selemet-village",
+   "/enjoy-moldova-by-train",
+   "/enjoy-valentines-day-with-a-glass-of-wine",
+   "/events-and-festivals-2023",
+   "/flag-day-in-soroca",
+   "/global-culinary-travel-awards-winners",
+   "/great-news-in-the-world-of-wine-lovers",
+   "/gustar-festival-in-moldova",
+   "/happy-anniversary-solei-turism",
+   "/happy-new-year-at-codru-complex",
+   "/international-pottery-fair-la-vatra-olarului-vasile-gonciari",
+   "/international-womens-day",
+   "/iprosop-festival-of-traditional-towels",
+   "/itb-berlin-2018-the-perfect-holiday-starts-here",
+   "/mai-vin-2019-at-asconi-winery",
+   "/martisor-the-coming-of-spring",
+   "/merry-christmas",
+   "/milesti-mici-wine-run",
+   "/mitt-moscow-international-travel-tourism",
+   "/moldova-on-netflix",
+   "/moldovan-winemaking-traditions-on-euronews",
+   "/old-water-mill-in-belochi-village",
+   "/plan-my-trip",
+   "/plan-your-trip/cricova-vs-milestii-mici",
+   "/plan-your-trip/is-moldova-safe",
+   "/plan-your-trip/moldova-itinerary",
+   "/rose-day-at-mimi-castle",
+   "/solei-turism-diplomas",
+   "/targul-de-turism-al-romaniei",
+   "/the-carpet-festival-gagauzia",
+   "/the-tree-of-life-agenda-2024",
+   "/tourist-fair-itb-berlin-the-perfect-holiday-starts-here",
+   "/tours",
+   "/tours/culture-heritage",
+   "/tours/day-trips",
+   "/tours/gagauzia-tour",
+   "/tours/milestii-mici-petru-costin-gallery",
+   "/tours/soroca-fortress-arta-rustica",
+   "/tours/taste-of-transnistria",
+   "/tours/transnistria-tiraspol-bender",
+   "/tours/wine-tours",
+   "/transfers-in-moldova",
+   "/travel-to-moldova",
+   "/wine-and-vineyards-of-moldova",
+   "/wine-dinner-party-in-tokyo",
+   "/wine-festival-gagauz-sarap-yortusu-2018",
+   "/wine-festival-in-chisinau-2022",
+   "/wine-tour-cricova-16-08-25",
+   "/wine-tour-milestii-mici",
+   "/wine-tourism-conference-moldova-2018",
+   "/wine-vernissage-2023",
+   "/wine-vernissage-chisinau-2022",
+   "/wine-vernissage-the-magic-of-winter-discoveries",
+   "/wizz-air-back-to-moldova",
+   "/young-craftsmans-festival"
+  ]
+ },
+ "tours/milestii-mici-wine-cellars-and-private-gallery-by-petru-costin-2": {
+  "n": 81,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/milestii-mici-wine-cellars-and-private-gallery-by-petru-costin-2.jpg",
+  "pages": [
+   "/tours/milestii-mici-petru-costin-gallery"
+  ]
+ },
+ "tours/old-orhei-complex-and-chateau-vartely-winery-1": {
+  "n": 82,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/old-orhei-complex-and-chateau-vartely-winery-1.jpg",
+  "pages": [
+   "/",
+   "/about-moldova/facts",
+   "/about-moldova/moldovan-cuisine",
+   "/arta-rustica-museum",
+   "/destinations/orheiul-vechi",
+   "/plan-my-trip",
+   "/plan-your-trip/is-moldova-safe",
+   "/plan-your-trip/moldova-itinerary",
+   "/top-tours-moldova",
+   "/tours",
+   "/tours/codrii-reserve",
+   "/tours/culture-heritage",
+   "/tours/day-trips",
+   "/tours/nature-countryside",
+   "/tours/old-orhei-chateau-vartely",
+   "/tours/wine-tours",
+   "/tours/wineries/vartely"
+  ]
+ },
+ "tours/old-orhei-complex-and-chateau-vartely-winery-2": {
+  "n": 83,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/old-orhei-complex-and-chateau-vartely-winery-2.jpg",
+  "pages": [
+   "/tours/old-orhei-chateau-vartely"
+  ]
+ },
+ "tours/purcari-winery-and-the-medieval-church-1": {
+  "n": 84,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/purcari-winery-and-the-medieval-church-1.jpg",
+  "pages": [
+   "/",
+   "/about-moldova/facts",
+   "/about-moldova/moldovan-cuisine",
+   "/best-wines-from-moldova-appreciated-in-japan",
+   "/destinations/monasteries/causeni",
+   "/destinations/purcari",
+   "/milesti-mici-wine-run",
+   "/plan-my-trip",
+   "/plan-your-trip/is-moldova-safe",
+   "/plan-your-trip/moldova-itinerary",
+   "/tours",
+   "/tours/causeni-purcari",
+   "/tours/culture-heritage",
+   "/tours/day-trips",
+   "/tours/purcari-winery-medieval-church",
+   "/tours/wine-tours",
+   "/wine-and-vineyards-of-moldova"
+  ]
+ },
+ "tours/purcari-winery-and-the-medieval-church-2": {
+  "n": 85,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/purcari-winery-and-the-medieval-church-2.jpg",
+  "pages": [
+   "/tours/purcari-winery-medieval-church"
+  ]
+ },
+ "tours/soroca-fortress-tour-1": {
+  "n": 86,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/soroca-fortress-tour-1.jpg",
+  "pages": [
+   "/tours/soroca-fortress-arta-rustica"
+  ]
+ },
+ "tours/soroca-fortress-tour-3": {
+  "n": 87,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/soroca-fortress-tour-3.jpg",
+  "pages": [
+   "/destinations/soroca",
+   "/flag-day-in-soroca",
+   "/plan-my-trip",
+   "/top-tours-moldova",
+   "/tours",
+   "/tours/culture-heritage",
+   "/tours/day-trips",
+   "/tours/soroca-fortress-arta-rustica"
+  ]
+ },
+ "tours/transnistria-tour-1": {
+  "n": 88,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/transnistria-tour-1.jpg",
+  "pages": [
+   "/destinations/transnistria",
+   "/discover-moldova-tour",
+   "/moldova-tourism-awards",
+   "/old-water-mill-in-belochi-village",
+   "/plan-my-trip",
+   "/tourist-fair-itb-berlin-2023",
+   "/tours",
+   "/tours/culture-heritage",
+   "/tours/day-trips",
+   "/tours/transnistria-tiraspol-bender",
+   "/tours/wineries/kvint"
+  ]
+ },
+ "tours/transnistria-tour-2": {
+  "n": 89,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/transnistria-tour-2.jpg",
+  "pages": [
+   "/tours/transnistria-tiraspol-bender"
+  ]
+ },
+ "tours/trip-to-transnistria-1": {
+  "n": 90,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/trip-to-transnistria-1.jpg",
+  "pages": [
+   "/",
+   "/a-magical-weekend-at-the-medieval-festival",
+   "/about-moldova/why-moldova",
+   "/best-tourism-villages-2023",
+   "/bostaniada-2018-ethno-gastronomical",
+   "/castel-mimi-wine-eveniment",
+   "/cottm-china-outbound-travel-tourism-market",
+   "/destinations/castel-mimi",
+   "/destinations/transnistria",
+   "/discover-moldova-tour",
+   "/duminica-mare-festival-of-moldovan-traditions",
+   "/easter-holidays-in-moldova",
+   "/easter-holidays-in-selemet-village",
+   "/enjoy-moldova-by-train",
+   "/enjoy-valentines-day-with-a-glass-of-wine",
+   "/events-and-festivals-2023",
+   "/global-culinary-travel-awards-winners",
+   "/great-news-in-the-world-of-wine-lovers",
+   "/gustar-festival-in-moldova",
+   "/happy-anniversary-solei-turism",
+   "/happy-new-year-at-codru-complex",
+   "/international-pottery-fair-la-vatra-olarului-vasile-gonciari",
+   "/international-womens-day",
+   "/iprosop-festival-of-traditional-towels",
+   "/itb-berlin-2018-the-perfect-holiday-starts-here",
+   "/mai-vin-2019-at-asconi-winery",
+   "/martisor-the-coming-of-spring",
+   "/merry-christmas",
+   "/mitt-moscow-international-travel-tourism",
+   "/moldova-on-netflix",
+   "/moldova-tourism-awards",
+   "/moldovan-winemaking-traditions-on-euronews",
+   "/old-water-mill-in-belochi-village",
+   "/plan-my-trip",
+   "/plan-your-trip/moldova-itinerary",
+   "/rose-day-at-mimi-castle",
+   "/solei-turism-diplomas",
+   "/targul-de-turism-al-romaniei",
+   "/the-tree-of-life-agenda-2024",
+   "/tourist-fair-itb-berlin-2023",
+   "/tourist-fair-itb-berlin-the-perfect-holiday-starts-here",
+   "/tours",
+   "/tours/culture-heritage",
+   "/tours/day-trips",
+   "/tours/transnistria-mimi-castle",
+   "/tours/wine-tours",
+   "/transfers-in-moldova",
+   "/travel-to-moldova",
+   "/wine-dinner-party-in-tokyo",
+   "/wine-festival-in-chisinau-2022",
+   "/wine-tourism-conference-moldova-2018",
+   "/wine-vernissage-2023",
+   "/wine-vernissage-chisinau-2022",
+   "/wine-vernissage-the-magic-of-winter-discoveries",
+   "/wizz-air-back-to-moldova",
+   "/young-craftsmans-festival"
+  ]
+ },
+ "tours/trip-to-transnistria-2": {
+  "n": 91,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/tours/trip-to-transnistria-2.jpg",
+  "pages": [
+   "/",
+   "/destinations",
+   "/destinations/castel-mimi",
+   "/tours/transnistria-mimi-castle"
+  ]
+ },
+ "transport/fleet": {
+  "n": 92,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/transport/fleet.jpg",
+  "pages": [
+   "/about-us/transportation",
+   "/mice/why-moldova"
+  ]
+ },
+ "transport/sprinter": {
+  "n": 93,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/transport/sprinter.jpg",
+  "pages": [
+   "/about-us/transportation"
+  ]
+ },
+ "transport/sprinter-inside": {
+  "n": 94,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/transport/sprinter-inside.jpg",
+  "pages": [
+   "/about-us/transportation"
+  ]
+ },
+ "transport/v-class": {
+  "n": 95,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/transport/v-class.jpg",
+  "pages": [
+   "/about-us/transportation"
+  ]
+ },
+ "transport/v-class-inside": {
+  "n": 96,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/transport/v-class-inside.jpg",
+  "pages": [
+   "/about-us/transportation"
+  ]
+ },
+ "venues/artcor": {
+  "n": 97,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/artcor.jpg",
+  "pages": [
+   "/mice/hotels-venues"
+  ]
+ },
+ "venues/berds": {
+  "n": 98,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/berds.jpg",
+  "pages": [
+   "/mice/hotels-venues"
+  ]
+ },
+ "venues/berds-notepad": {
+  "n": 99,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/berds-notepad.jpg",
+  "pages": [
+   "/mice/services"
+  ]
+ },
+ "venues/berds-reception": {
+  "n": 100,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/berds-reception.jpg",
+  "pages": [
+   "/mice/services"
+  ]
+ },
+ "venues/berds-room": {
+  "n": 101,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/berds-room.jpg",
+  "pages": [
+   "/mice/services"
+  ]
+ },
+ "venues/bristol": {
+  "n": 102,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/bristol.jpg",
+  "pages": [
+   "/mice/hotels-venues",
+   "/mice/services"
+  ]
+ },
+ "venues/castelmimi": {
+  "n": 103,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/castelmimi.jpg",
+  "pages": [
+   "/mice",
+   "/mice/hotels-venues"
+  ]
+ },
+ "venues/codru": {
+  "n": 104,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/codru.jpg",
+  "pages": [
+   "/mice/hotels-venues"
+  ]
+ },
+ "venues/cojusna": {
+  "n": 105,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/cojusna.jpg",
+  "pages": [
+   "/mice/hotels-venues",
+   "/mice/why-moldova"
+  ]
+ },
+ "venues/courtyard": {
+  "n": 106,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/courtyard.jpg",
+  "pages": [
+   "/mice/hotels-venues",
+   "/mice/services"
+  ]
+ },
+ "venues/cricova": {
+  "n": 107,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/cricova.jpg",
+  "pages": [
+   "/mice/hotels-venues",
+   "/mice/why-moldova"
+  ]
+ },
+ "venues/ibis": {
+  "n": 108,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/ibis.jpg",
+  "pages": [
+   "/mice/hotels-venues"
+  ]
+ },
+ "venues/maibpark": {
+  "n": 109,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/maibpark.jpg",
+  "pages": [
+   "/mice/hotels-venues"
+  ]
+ },
+ "venues/mercure": {
+  "n": 110,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/mercure.jpg",
+  "pages": [
+   "/mice/hotels-venues"
+  ]
+ },
+ "venues/mercure-microphones": {
+  "n": 111,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/mercure-microphones.jpg",
+  "pages": [
+   "/mice/services"
+  ]
+ },
+ "venues/mimi": {
+  "n": 112,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/mimi.jpg",
+  "pages": [
+   "/mice/hotels-venues"
+  ]
+ },
+ "venues/nortek": {
+  "n": 113,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/nortek.jpg",
+  "pages": [
+   "/mice/hotels-venues"
+  ]
+ },
+ "venues/radisson": {
+  "n": 114,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/radisson.jpg",
+  "pages": [
+   "/mice/hotels-venues",
+   "/mice/services"
+  ]
+ },
+ "venues/russia": {
+  "n": 115,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/russia.jpg",
+  "pages": [
+   "/mice/hotels-venues"
+  ]
+ },
+ "venues/soroca": {
+  "n": 116,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/soroca.jpg",
+  "pages": [
+   "/mice/hotels-venues"
+  ]
+ },
+ "venues/summit": {
+  "n": 117,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/summit.jpg",
+  "pages": [
+   "/mice/hotels-venues",
+   "/mice/services"
+  ]
+ },
+ "venues/urban": {
+  "n": 118,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/urban.jpg",
+  "pages": [
+   "/mice/hotels-venues"
+  ]
+ },
+ "venues/vispas": {
+  "n": 119,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/venues/vispas.jpg",
+  "pages": [
+   "/mice/hotels-venues"
+  ]
+ },
+ "wine-glass-grapes": {
+  "n": 120,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wine-glass-grapes.jpg",
+  "pages": [
+   "/tours/chisinau-cojusna"
+  ]
+ },
+ "wine-tasting-table": {
+  "n": 121,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wine-tasting-table.jpg",
+  "pages": [
+   "/mice/why-moldova",
+   "/plan-your-trip"
+  ]
+ },
+ "wineries/asconi": {
+  "n": 122,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/asconi.jpg",
+  "pages": [
+   "/about-moldova/chisinau",
+   "/tours",
+   "/tours/chisinau-asconi",
+   "/tours/day-trips",
+   "/tours/wine-tours"
+  ]
+ },
+ "wineries/cojusna": {
+  "n": 123,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/cojusna.jpg",
+  "pages": [
+   "/about-moldova/chisinau",
+   "/tours",
+   "/tours/chisinau-cojusna",
+   "/tours/day-trips",
+   "/tours/wine-tours"
+  ]
+ },
+ "wineries/g/asconi-1": {
+  "n": 124,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/asconi-1.jpg",
+  "pages": [
+   "/tours/wineries/asconi"
+  ]
+ },
+ "wineries/g/asconi-2": {
+  "n": 125,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/asconi-2.jpg",
+  "pages": [
+   "/tours/wineries/asconi"
+  ]
+ },
+ "wineries/g/asconi-3": {
+  "n": 126,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/asconi-3.jpg",
+  "pages": [
+   "/tours/wineries",
+   "/tours/wineries/asconi",
+   "/tours/wineries/carlevana",
+   "/tours/wineries/comrat-wines",
+   "/tours/wineries/doina-vin"
+  ]
+ },
+ "wineries/g/castel-mimi-1": {
+  "n": 127,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/castel-mimi-1.jpg",
+  "pages": [
+   "/destinations/castel-mimi",
+   "/tours/wineries",
+   "/tours/wineries/carlevana"
+  ]
+ },
+ "wineries/g/castel-mimi-2": {
+  "n": 128,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/castel-mimi-2.jpg",
+  "pages": [
+   "/destinations/castel-mimi"
+  ]
+ },
+ "wineries/g/cojusna-1": {
+  "n": 129,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/cojusna-1.jpg",
+  "pages": [
+   "/destinations/monasteries/condrita",
+   "/tours/wineries",
+   "/tours/wineries/cojusna",
+   "/tours/wineries/luca",
+   "/tours/wineries/poiana",
+   "/tours/wineries/pomusoara"
+  ]
+ },
+ "wineries/g/cojusna-2": {
+  "n": 130,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/cojusna-2.jpg",
+  "pages": [
+   "/tours/wineries/cojusna"
+  ]
+ },
+ "wineries/g/cojusna-3": {
+  "n": 131,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/cojusna-3.jpg",
+  "pages": [
+   "/tours/wineries/cojusna"
+  ]
+ },
+ "wineries/g/cojusna-4": {
+  "n": 132,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/cojusna-4.jpg",
+  "pages": [
+   "/tours/wineries/cojusna"
+  ]
+ },
+ "wineries/g/cricova-1": {
+  "n": 133,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/cricova-1.jpg",
+  "pages": [
+   "/destinations/cricova"
+  ]
+ },
+ "wineries/g/cricova-2": {
+  "n": 134,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/cricova-2.jpg",
+  "pages": [
+   "/destinations/cricova"
+  ]
+ },
+ "wineries/g/cricova-3": {
+  "n": 135,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/cricova-3.jpg",
+  "pages": [
+   "/destinations/cricova"
+  ]
+ },
+ "wineries/g/milestii-mici-1": {
+  "n": 136,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/milestii-mici-1.jpg",
+  "pages": [
+   "/destinations/milestii-mici"
+  ]
+ },
+ "wineries/g/milestii-mici-2": {
+  "n": 137,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/milestii-mici-2.jpg",
+  "pages": [
+   "/destinations/milestii-mici"
+  ]
+ },
+ "wineries/g/milestii-mici-3": {
+  "n": 138,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/milestii-mici-3.jpg",
+  "pages": [
+   "/destinations/milestii-mici"
+  ]
+ },
+ "wineries/g/purcari-1": {
+  "n": 139,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/purcari-1.jpg",
+  "pages": [
+   "/destinations/purcari"
+  ]
+ },
+ "wineries/g/vartely-1": {
+  "n": 140,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/vartely-1.jpg",
+  "pages": [
+   "/destinations/monasteries/curchi",
+   "/destinations/monasteries/saharna",
+   "/destinations/monasteries/tipova",
+   "/tours/wineries",
+   "/tours/wineries/vartely"
+  ]
+ },
+ "wineries/g/vartely-2": {
+  "n": 141,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/g/vartely-2.jpg",
+  "pages": [
+   "/tours/wineries/vartely"
+  ]
+ },
+ "wineries/milestii-mici": {
+  "n": 142,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/milestii-mici.jpg",
+  "pages": [
+   "/tours/milestii-mici-petru-costin-gallery"
+  ]
+ },
+ "wineries/purcari": {
+  "n": 143,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/purcari.jpg",
+  "pages": [
+   "/tours/causeni-purcari"
+  ]
+ },
+ "wineries/vartely": {
+  "n": 144,
+  "file": "C:/Users/user/marketing-project/Enjoy Moldova/Design prototip/img/wineries/vartely.jpg",
+  "pages": [
+   "/tours/old-orhei-chateau-vartely"
+  ]
+ }
+}
