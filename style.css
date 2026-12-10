@@ -17,7 +17,7 @@
   /* shape + elevation */
   --r-sm:8px; --r:14px; --r-pill:999px;
   --shadow-1:0 2px 10px rgba(42,31,29,.06); --shadow-2:0 10px 30px rgba(42,31,29,.10); --ring:0 0 0 3px rgba(142,4,66,.15);
-  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+  --sans:"Inter",system-ui,sans-serif; --serif:var(--sans);  /* client (11.12.2026): one font on the whole site */
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -1002,3 +1002,11 @@ details.dest-type>summary h2{margin:0}
 
 /* client (11.12.2026): text runs as wide as the cards and photos around it; legal pages stay narrow */
 .about-intro,.ch-intro,.prose.place,.narrow-prose:not(.legal),.m-intro,.wrap>.lead,.about-intro .lead,.prose>.lead{max-width:none}
+
+h1,h2,h3{letter-spacing:-.02em}
+/* 1-day trips: compact text */
+.about-short p{margin-bottom:8px;line-height:1.55}.about-short details.readmore{margin:0}
+.tour-main .route .prose p{margin-bottom:8px;line-height:1.55}.tour-main .about-short+.quick-book{margin-top:12px}
+
+button,input,select,textarea{font-family:var(--sans)}
+.tour-main .route .prose p,.about-short p,.about-short details.readmore p{padding:0 0 0;margin-bottom:8px;line-height:1.55}
