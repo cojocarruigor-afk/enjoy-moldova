@@ -295,8 +295,21 @@ NEW_TOUR_PHOTOS = {
     'codrii-reserve': ['/img/commons/codrii-forest.jpg', '/img/commons/hancu-monastery.jpg'],
     'plaiul-fagului-mircesti': ['/img/commons/plaiul-fagului.jpg', '/img/wine-tasting-table.jpg'],
 }
-SPORT_TRUSTED = ['The Football Association (England)', 'German Football Association', 'Royal Dutch Football Association', 'Tottenham Hotspur',
-                 'Fenerbahçe SK', 'FC Basel', 'GNK Dinamo Zagreb', 'SK Slavia Prague']
+# best-known teams, shown as cards with the country's flag (flags, not club logos: those are trademarks)
+SPORT_TRUSTED = [('en', 'The Football Association', 'England · national association'), ('de', 'German Football Association', 'Germany · national association'),
+                 ('nl', 'Royal Dutch Football Association', 'Netherlands · national association'), ('en', 'Tottenham Hotspur', 'England · club'),
+                 ('tr', 'Fenerbahçe SK', 'Turkey · club'), ('ch', 'FC Basel', 'Switzerland · club'),
+                 ('hr', 'GNK Dinamo Zagreb', 'Croatia · club'), ('cz', 'SK Slavia Prague', 'Czech Republic · club')]
+# drawn on a 60×40 canvas
+FLAGS = {
+    'en': '<path fill="#fff" d="M0 0h60v40H0z"/><path fill="#ce1124" d="M26 0h8v40h-8zM0 16h60v8H0z"/>',
+    'de': '<path d="M0 0h60v14H0z"/><path fill="#d00" d="M0 13.3h60v13.4H0z"/><path fill="#ffce00" d="M0 26.7h60V40H0z"/>',
+    'nl': '<path fill="#ae1c28" d="M0 0h60v14H0z"/><path fill="#fff" d="M0 13.3h60v13.4H0z"/><path fill="#21468b" d="M0 26.7h60V40H0z"/>',
+    'tr': '<path fill="#e30a17" d="M0 0h60v40H0z"/><circle cx="21" cy="20" r="10" fill="#fff"/><circle cx="23.5" cy="20" r="8" fill="#e30a17"/><path fill="#fff" d="M29 20l3.4-1.1V15.3l2.1 2.9 3.4-1.1-2.1 2.9 2.1 2.9-3.4-1.1-2.1 2.9v-3.6z"/>',
+    'ch': '<path fill="#da291c" d="M0 0h60v40H0z"/><path fill="#fff" d="M26 8h8v24h-8zM18 16h24v8H18z"/>',
+    'hr': '<path fill="#f00" d="M0 0h60v14H0z"/><path fill="#fff" d="M0 13.3h60v13.4H0z"/><path fill="#171796" d="M0 26.7h60V40H0z"/><path fill="#fff" stroke="#f00" d="M22 11h16v12q0 6-8 9-8-3-8-9z"/><path fill="#f00" d="M22 11h4v4h-4zM30 11h4v4h-4zM26 15h4v4h-4zM34 15h4v4h-4zM22 19h4v4h-4zM30 19h4v4h-4zM26 23h4v4h-4z"/>',
+    'cz': '<path fill="#fff" d="M0 0h60v20H0z"/><path fill="#d7141a" d="M0 20h60v20H0z"/><path fill="#11457e" d="M0 0l30 20L0 40z"/>',
+}
 
 
 # details under each "Why choose Moldova" reason, all from the client's Drive folder (MICE presentation, Wine Tours 2026, day-trip texts)

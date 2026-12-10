@@ -22,7 +22,7 @@ import content_chisinau
 from content_2026 import (AGENCY_PDF, TASTE5_DAYS, AGENCY_TOUR_TYPES, DAY_TOURS_2026, NEW_DAY_TOURS,
                           MICE_INTRO, MICE_PHILOSOPHY, MICE_WHY_MOLDOVA, MICE_WHY_DETAILS, MICE_SERVICES, MICE_WHY_US, MICE_HOTELS, SPORT_SINCE, SPORT_ASSOCIATIONS,
                           SPORT_CLUBS, SPORT_SERVED, SPORT_SERVICES, SPORT_CATERING, SPORT_TRANSPORT, SPORT_TRAINING, SPORT_COORDINATION, SPORT_TIRASPOL, SPORT_WHY, PROGRAMME_DAYS, PROGRAMME_FACTS,
-                          PROGRAMME_INCLUDED, PROGRAMME_HIGHLIGHTS, NEW_TOUR_PHOTOS, SPORT_TRUSTED)
+                          PROGRAMME_INCLUDED, PROGRAMME_HIGHLIGHTS, NEW_TOUR_PHOTOS, SPORT_TRUSTED, FLAGS)
 e = html.escape
 # new day tours and the 5-day programme (client materials, 13.11.2026); the 2026 Word files also give the tours their new names
 TOURS += [dict(t, title=DAY_TOURS_2026[t['slug']], images=NEW_TOUR_PHOTOS.get(t['slug'], t['images'])) for t in NEW_DAY_TOURS]
@@ -1784,15 +1784,17 @@ def mice_sub_pages():
     secs = ''.join(mcard(t, img=im, sub=s, details=''.join(f'<p>{e(p)}</p>' for p in ps) + mlist(items) + ''.join(f'<p>{e(p)}</p>' for p in after))
                    for k, (t, s, ps, items, after, im) in enumerate(SPORT_SECTIONS, 1))
     why_s = ''.join(mcard(h, x) for h, x in SPORT_WHY_FULL)
+    flags = ''.join(f'<li><svg viewBox="0 0 60 40" aria-hidden="true">{FLAGS[f]}</svg><div><b>{e(n)}</b><span>{e(c)}</span></div></li>' for f, n, c in SPORT_TRUSTED)
     teams = (f'<section class="m-sec reveal"><div class="m-sec-h"><h2>International teams we have assisted</h2><p>{e(SPORT_TEAMS_INTRO)}</p></div>'
-             f'<p class="m-trusted"><b>Trusted by</b> {e(" · ".join(SPORT_TRUSTED))}</p>'
+             f'<ul class="m-flags">{flags}</ul>'
              f'<details class="m-det m-teams"><summary>Show all {len(SPORT_ASSOCIATIONS) + len(SPORT_CLUBS)} teams</summary><div class="m-det-b m-cols">'
              f'<div><h3>National Football Associations</h3>{mlist(SPORT_ASSOCIATIONS)}</div><div><h3>International Football Clubs</h3>{mlist(SPORT_CLUBS)}</div></div></details></section>')
     who = (f'<p>{e(SPORT_WHO[0])}</p><p>{e(SPORT_WHO[1])}</p>'
            f'<details class="m-det"><summary>More about us</summary><div class="m-det-b">{"".join(f"<p>{e(p)}</p>" for p in SPORT_WHO[2:])}</div></details>')
     yield ('/mice/sport-travel/', 'Sports team travel & logistics in Moldova', SPORT_LEAD, '/img/commons/zimbru-stadium.jpg',
            [(str(len(SPORT_ASSOCIATIONS)), 'national football associations'), (str(len(SPORT_CLUBS)), 'international clubs'), (str(SPORT_SINCE), 'first team welcomed'), ('24/7', 'assistance during the stay')],
-           who, msec('Sports we serve', served, 4, tight=True) + msec('Complete team travel & logistics', secs, 3, rows=True) + teams
+           '', teams + f'<div class="m-intro reveal">{who}</div>'  # teams come first, right under the figures
+           + msec('Sports we serve', served, 4, tight=True) + msec('Complete team travel & logistics', secs, 3, rows=True)
            + msec('Why Choose Enjoy Moldova as Your Sports Travel Partner in Moldova?', why_s, 4, lead=SPORT_WHY_SUB, tight=True),
            f'Sport team travel in Moldova since {SPORT_SINCE}: logistics for {len(SPORT_ASSOCIATIONS)} national football associations and {len(SPORT_CLUBS)} clubs, including away matches in Tiraspol.')
 
