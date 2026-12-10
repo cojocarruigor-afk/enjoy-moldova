@@ -1000,7 +1000,8 @@ def tasting_html(key):
     tour = BY_SLUG.get(DAY_TOUR.get(key, ''))
     extra = {'cricova': ['/img/cricova.jpg'], 'milestii-mici': ['/img/milestii-mici.jpg'], 'purcari': ['/img/purcari.jpg']}.get(key, [])
     gdir = os.path.join(ROOT, 'img', 'wineries', 'g')
-    photos = [f'/img/wineries/g/{f}' for f in sorted(os.listdir(gdir)) if f.startswith(key + '-')] + extra
+    # cricova-4 is a close-up of an aquarium: it says nothing about the winery
+    photos = [f'/img/wineries/g/{f}' for f in sorted(os.listdir(gdir)) if f.startswith(key + '-') and f != 'cricova-4.jpg'] + extra
     slides = ''.join(f'<button class="wg-slide" type="button" data-full="{rsrc(ph, 1600)}" aria-label="Enlarge photo {n} of {len(photos)}: {e(name)}">{pic(ph, name, sizes="(max-width: 980px) 100vw, 720px")}</button>' for n, ph in enumerate(photos, 1))
     return f"""<h2 id="tastings">Tastings &amp; prices</h2>
 <div class="wg js-gallery"><div class="wg-track">{slides}</div>
@@ -1675,7 +1676,7 @@ def rows_html(items, icon='f-romb'):
 
 
 def mice_pages():
-    imgs = {'/mice/why-moldova/': '/img/hero-vineyard.jpg', '/mice/services/': '/img/unsplash/svc-networking.jpg', '/mice/hotels-venues/': '/img/commons/radisson-blu-leogrand.jpg', '/mice/sport-travel/': '/img/commons/zimbru-stadium.jpg'}
+    imgs = {'/mice/why-moldova/': '/img/hero-vineyard.jpg', '/mice/services/': '/img/venues/castelmimi.jpg', '/mice/hotels-venues/': '/img/commons/radisson-blu-leogrand.jpg', '/mice/sport-travel/': '/img/commons/zimbru-stadium.jpg'}
     cards = ''.join(f'<a class="mice-card" href="{u}"><div class="ph">{pic(imgs[u], n, sizes="(max-width: 640px) 90vw, 300px")}</div><div class="mc-body"><h3>{e(n)}</h3><p>{e(MICE_CARD_INTRO[u])}</p><span class="mc-go">Explore <span aria-hidden="true">→</span></span></div></a>' for u, n in MICE_PAGES)
     intro = ''.join(f'<p>{e(x)}</p>' for x in MICE_INTRO)
     mice_layout('/mice/', 'Your trusted local DMC partner in Moldova', 'Conferences, seminars, corporate meetings, incentive trips and sport travel, organised end to end by one local team.',
@@ -1756,10 +1757,10 @@ def venue_list():
 
 def mice_sub_pages():
     # 1. Why choose Moldova
-    why_img = ['/img/hero-river.jpg', '/img/unsplash/banquet-hall.jpg', '/img/wine-tasting-table.jpg', '/img/orheiul-vechi.jpg', '/img/unsplash/team-golden-hour.jpg', '/img/unsplash/event-room-setup.jpg']
+    why_img = ['/img/hero-river.jpg', '/img/venues/cricova.jpg', '/img/wine-tasting-table.jpg', '/img/orheiul-vechi.jpg', '/img/moldova/grape-harvest.jpg', '/img/transport/fleet.jpg']
     why = ''.join(mcard(h, x, img=im, details=f'<h4>{e(dt)}</h4>{mlist(items)}', link=lk)
                   for k, ((_, h, x), im, (dt, items, lk)) in enumerate(zip(MICE_WHY_MOLDOVA, why_img, MICE_WHY_DETAILS), 1))
-    yield ('/mice/why-moldova/', 'Why choose Moldova for your next event?', 'A distinctive destination. Meaningful connections. Memorable experiences.', '/img/unsplash/meeting-room.jpg',
+    yield ('/mice/why-moldova/', 'Why choose Moldova for your next event?', 'A distinctive destination. Meaningful connections. Memorable experiences.', '/img/venues/cojusna.jpg',
            [('2001', 'local DMC since'), (str(len(VENUES)), 'event venues'), ('1,200 sq m', 'largest convention center'), ('7', 'partner wineries')],
            '<p>Conferences, executive meetings, incentive trips, team building and corporate celebrations: since 2001 Enjoy Moldova by Solei Tourism selects the venue, books the hotels and arranges transfers, catering, audio-visual equipment, interpreters and the social programme, with one point of contact from the first request to the last transfer.</p>',
            msec('Six reasons to meet in Moldova', why, 3),
@@ -1768,7 +1769,7 @@ def mice_sub_pages():
     # 2. Our services
     svc = ''.join(mcard(h, x, img=im) for h, x, im in SERVICES)
     why_us = ''.join(mcard(h, x) for h, x in WHY_US)
-    yield ('/mice/services/', 'Our services: MICE & conference packages', SERVICES_TAGLINE, '/img/unsplash/event-room-setup.jpg',
+    yield ('/mice/services/', 'Our services: MICE & conference packages', SERVICES_TAGLINE, '/img/venues/radisson.jpg',
            [('10', 'MICE services'), ('1', 'local point of contact'), ('2001', 'established'), (str(len(VENUES)), 'event venues')],
            f'<p>{e(WHY_US_CLOSING[0])}</p>',
            msec('Our Services', svc, 5) + msec('Why work with us?', why_us, 4, after=f'<p class="m-note">{e(WHY_US_CLOSING[1])}</p>'),
