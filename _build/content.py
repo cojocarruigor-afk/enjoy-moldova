@@ -11,7 +11,7 @@ SITE = dict(
     hours='Mon–Fri, 09:00–17:00',
     facebook='https://www.facebook.com/DMCEnjoyMoldova',
     instagram='https://www.instagram.com/enjoymoldova/',
-    whatsapp='37300000000',  # ponytail: placeholder until the real WhatsApp number is confirmed
+    whatsapp='37360433133',  # first WhatsApp number on the client's facts PDF
     langs=[('en', 'English'), ('ro', 'Română'), ('ru', 'Русский'), ('de', 'Deutsch'), ('it', 'Italiano'),
            ('es', 'Español'), ('pl', 'Polski'), ('lv', 'Latviešu'), ('lt', 'Lietuvių'), ('nl', 'Nederlands')],
 )
@@ -403,4 +403,42 @@ BLOG_CATS = [  # first match wins
     ('Wine & wineries', ['wine', 'cricova', 'mimi', 'milest', 'asconi', 'vernissage', 'vin', 'mustfest']),
     ('Festivals & traditions', ['festival', 'easter', 'christmas', 'new year', 'martisor', 'mărţişor', 'valentine', 'women', 'flag', 'duminica', 'iprosop', 'craftsman', 'gustar', 'bostaniada', 'pottery', 'events', 'rose', 'picnic', 'carpet']),
     ('Travel tips', ['']),
+]
+
+# Facts about Moldova: the client's 20 facts, word for word, from pdf/facts-about-moldova.pdf (client, 12.12.2026); photos img/facts/fact-NN.jpg cut from the same PDF
+FACTS_LIST = [
+    ('The largest wine cellars', 'The Cricova wine cellars (“2025 Best Winery of Moldova”) and Milestii Mici wine cellars are among the largest wine cellars on Earth, with underground tunnels stretching for miles.'),
+    ('Largest wine cellar by number of bottles', 'One of the wineries of Moldova, Milestii Mici, was included in 2005 in the Guinness World Records for the “Largest wine cellar by number of bottles”. Over 1.5 mil. bottles of wine are stored in 55 km (34 miles) of underground galleries excavated in lime mining operations. The first bottle was stored in 1968, and new vintages are added each year.'),
+    ('Moldova is famous and proud for its ecological fruits and vegetables', 'Moldova is famous and proud for its ecological fruits and vegetables; among other our country is one of the world’s largest exporters of walnuts. The local climate and soil conditions are ideal for growing walnuts. They are widely used in the local cuisine, and sweet cakes with walnut filling are very popular.'),
+    ('Moldova is proud for its rich traditions', 'Moldova is proud for its rich traditions which are carefully preserved; thus in Moldova, people celebrate Christmas and New Year twice, following both old and new calendar traditions.'),
+    ('Autumn tourism season in Moldova', 'Autumn Tourism Season in Moldova is very colorful – all kind of festivals dedicated to fruits and vegetables harvest like Wine Festival, Pumpkin Festival, Apple Festival etc.'),
+    ('Moldova hosts a variety of running races', 'Moldova hosts a variety of running races, from city marathons in Chișinău to scenic trail runs through vineyards and countryside. Well-known examples include the Chișinău International Marathon, Half Marathon, VeloHora as well as vineyard races at Mileștii Mici Wine Run, Purcari Nocturne Night Run, Cricova LoveRun FEST, Asconi TulbuRun, and Château Vartely Taraboste Run.'),
+    ('Transnistria/Pridnestrovie', 'Transnistria/Pridnestrovie – a breakaway Moldovan region, self-declared independent Republic with its own government and president since 1990.'),
+    ('Gagauz Yeri – an autonomous region in Moldova', 'Gagauz Yeri – an autonomous region in Moldova with population of Turkic origin and unique Gagauzian language.'),
+    ('2023 Best Tourism Village', '“2023 Best Tourism Village” award was given to Eco Village Valeni – the heart of the Lower Prut UNESCO Biosphere Reserve.'),
+    ('UNESCO World Heritage Site in Moldova', 'There is only one UNESCO World Heritage Site in Moldova. The Struve Geodetic Arc is a chain of survey triangulations stretching from the north of Norway to the Black Sea. It was built by the Russian astronomer von Struve to determine the exact dimensions of the earth by the meridian.'),
+    ('Highest density of vineyards', 'Moldova has the highest density of vineyards per capita in the world, with approximately 4 hectares for every 100 people. Covering nearly 110,000 hectares, the country ranks among the top 20 global wine producers and 10th in wine exports per capita.'),
+    ('200 registered professional wineries', 'There are over 200 registered, professional wineries in Moldova, a part of them can boast the best gastronomic experience offering food pairing packages.'),
+    ('The Republic of Moldova offers medical tourism opportunities', 'The Republic of Moldova offers medical tourism opportunities in dentistry, IVF and fertility treatments, balneotherapy, rehabilitation, and aesthetic procedures at affordable prices. Key advantages include high-quality medical services, modern facilities, personalized care, short waiting times, and competitive costs.'),
+    ('Best countryside experience', 'Taste homemade Moldovan food and local products, take a journey into the villagers’ cellar filled with homemade treats, be a part of craft workshops, and enjoy the beautiful countryside views.'),
+    ('Cultural-touristic events', 'Moldova attracts tourists by a number of cultural-touristic events among which the most vivid are “Horse Racing Festival”, “National Wine Day”, Wineries Running Races and more others which can be found on “Tree of life” Agenda (prepared annually by the National Tourism Office).'),
+    ('The largest horseshoe collection', 'The Gallery of Collections “Petru Costin” is another Guinness Records Book Achievements in Moldova for the largest horseshoe collection.'),
+    ('2024 Best Winery of Moldova', '“2024 Best Winery of Moldova” award was given to the oldest winery in Moldova “Chateau Purcari”.'),
+    ('Moldova is on Netflix', 'Moldova is on Netflix with a video spot “The Flavours of Romania and the Republic of Moldova”. The three episodes dedicated to our country capture the authenticity of its villages, living traditions, high-quality wines, and natural landscapes – all elements that define Moldova’s tourism identity.'),
+    ('The country ranks 3rd in the world by gigabit coverage', 'Internet in Moldova is one of the fastest and least expensive in the world. The country ranks 3rd in the world by gigabit coverage with around 90% of the population having the option to subscribe to a gigabit plan.'),
+    ('Lonely Planet guidebooks #2 “off the beaten path” destination in the world', 'In 2013, Moldova was voted by readers of the Lonely Planet guidebooks #2 “off the beaten path” destination in the world. This nomination highlights the country as an emerging destination and Moldova is still seen as a hidden gem, offering authentic experiences that align perfectly with the principles of slow tourism.'),
+]
+
+# Our cuisine (client, 12.12.2026): short text + 9 dishes; photos img/food/<key>.jpg, credits in data/photo_credits.json
+CUISINE_INTRO = ['Moldovan food is simple, generous and seasonal: vegetables from the garden, cheese from the village, meat from the yard and bread baked at home. Over the centuries it took in Romanian, Ukrainian, Russian, Turkish, Greek and Jewish influences.', 'Every meal comes with wine, and a guest never leaves hungry. Here are the dishes you should taste on your trip.']
+DISHES = [
+    ('zeama', 'Zeamă cu pui și tăiței', 'Chicken soup with home-made noodles, soured with borș and finished with lovage. The first thing a Moldovan grandmother puts on the table.'),
+    ('placinte', 'Plăcinte', 'Thin pastry, stretched by hand and filled with sheep cheese, potatoes, cabbage, pumpkin or cherries. Baked or fried, eaten hot.'),
+    ('sarmale', 'Sarmale', 'Rice and meat rolled in pickled cabbage or vine leaves and slowly cooked. Served with sour cream and mămăligă.'),
+    ('mamaliga', 'Mămăligă', 'Thick maize porridge, turned out on a board and cut with a thread. With brânză, sour cream and fried pork, it is a meal in itself.'),
+    ('baba-neagra', 'Baba neagră', 'A dark, moist cake baked from yoghurt and baking soda, a classic of Moldovan home baking.'),
+    ('cusma', 'Cușma lui Guguță', 'Pancakes filled with sour cherries, piled into a tall “hat” and covered with cream: named after Guguță, the boy from Spiridon Vangheli’s stories.'),
+    ('prune', 'Prune umplute cu nuci', 'Prunes stuffed with walnuts and topped with cream. Moldova grows both, so this simple dessert is on every festive table.'),
+    ('clatite', 'Clătite cu brânză', 'Thin pancakes filled with sweet cottage cheese, rolled and served warm with sour cream.'),
+    ('fasolita', 'Fasoliță', 'Beans boiled and mashed with garlic, topped with onions fried in oil: a dish for fasting days and for every day.'),
 ]

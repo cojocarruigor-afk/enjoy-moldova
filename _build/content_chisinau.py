@@ -21,8 +21,15 @@ HIGHLIGHTS = [
     ('history-museum', 'National Museum of History', 'The history of Moldova from archaeological finds to modern times, in the building of the former Boys’ Gymnasium.'),
     ('ethnography-museum', 'Museum of Ethnography & Natural History', 'The oldest museum in the country, founded in 1889: folk costumes, carpets and nature in a Moorish-style building.'),
     ('organ-hall', 'Organ Hall', 'A concert hall since 1978, in an elegant former bank building of the early 1900s on the main boulevard.'),
+    # added 12.12.2026 (client): the rest of the city tour; photos from Wikimedia Commons
+    ('boulevard', 'Ștefan cel Mare Boulevard', 'The main avenue of Chișinău, running through the centre past government buildings, theatres, parks and cafés.'),
+    ('presidency', 'Presidential Palace', 'The seat of the President of Moldova, a white Soviet-era building on Ștefan cel Mare Boulevard, facing the Parliament.'),
+    ('parliament', 'Parliament', 'A Soviet-era building on the main boulevard, home of the Parliament of the Republic of Moldova since independence.'),
+    ('cityhall', 'City Hall', 'Built in 1902 for the City Duma, in a Venetian Gothic style. It still houses the city’s administration.'),
+    ('theatre', 'Mihai Eminescu National Theatre', 'The national drama theatre, named after the poet Mihai Eminescu, in a neoclassical building on the main boulevard.'),
+    ('circus', 'National Circus', 'A landmark of Soviet modernist architecture, opened in 1981 on the banks of the Bîc river.'),
+    ('station', 'Railway Station', 'The railway reached Chișinău in 1871. The station’s historic building is one of the landmarks of the city centre.'),
 ]
-ALSO = 'Also on our city tour: Ștefan cel Mare Boulevard, the Presidential Palace, the Parliament, the City Hall, the Mihai Eminescu National Theatre, the National Circus and the historic Railway Station.'
 
 CATS = [('culture', 'Culture & museums'), ('education', 'Education'), ('offices', 'City & offices'), ('faith', 'Faith & health')]
 # (category, then, year, today, year)
@@ -87,30 +94,31 @@ ERAS = [
     ]),
 ]
 NAME_INTRO = 'Chișinău is one of the few cities whose name has not changed through the centuries. Where it comes from is still debated:'
+# (word, language, meaning): the same four theories as the client's text
 NAME_THEORIES = [
-    ('A pocket', 'From the Ukrainian word “chișeni”, pocket: Ukrainian, Armenian, Jewish and Moldovan merchants gathered here to trade and fill their pockets.'),
-    ('A new sheepfold', 'From “Cîșla Nouă”, the new sheepfold.'),
-    ('A chapel or hermitage', 'From the Tatar “keșene”, a chapel on a tomb or mausoleum, or “keșen”, a hermitage or monastery.'),
-    ('A Hungarian word', 'With a suffix of Hungarian origin, perhaps from Kisjenő (“little Ieno”), or from the words Keszentevo, Keszen, Kiszinel.'),
+    ('chișeni', 'Ukrainian', 'A pocket: Ukrainian, Armenian, Jewish and Moldovan merchants gathered here to trade and fill their pockets.'),
+    ('Cîșla Nouă', 'Romanian', 'The new sheepfold.'),
+    ('keșene / keșen', 'Tatar', 'A chapel on a tomb or mausoleum / a hermitage or monastery.'),
+    ('Kisjenő (Keszen, Kiszinel)', 'Hungarian', 'A name with a Hungarian suffix, perhaps “little Ieno”.'),
 ]
 
 PEOPLE = [
-    ('Ion & Doina Aldea-Teodorovici', 'Singers who lived in the city, famous for their patriotic songs.'),
-    ('Gavriil Bănulescu-Bodoni', 'Bishop of Bessarabia, lived in Chișinău.'),
-    ('Alexander Bernardazzi', 'Architect who lived here and designed buildings in Chișinău.'),
-    ('Maria Bieșu', 'World-famous soprano, soloist of the Chișinău Opera and Ballet Theatre.'),
-    ('Natalia Dadiani', 'Teacher, lived and taught in Chișinău.'),
-    ('Bogdan Petriceicu Hasdeu', 'Writer, linguist and encyclopedist who lived and worked in the capital.'),
-    ('Alexei Mateevici', 'Poet and patriot who worked in Chișinău.'),
-    ('Lewis Milestone (Lev Milstein)', 'Film director born in Chișinău, Oscar winner.'),
-    ('Constantin Negruzzi', 'Writer who lived in Chișinău.'),
-    ('Natalia Obrenović', 'Queen of Serbia, born Keșcu, lived in Chișinău.'),
-    ('Alexandru Plămădeală', 'Painter and sculptor, born and worked in Chișinău.'),
-    ('Alexander Pushkin', 'Russian writer who was exiled to Chișinău.'),
-    ('Alecu Russo', 'Writer and folklorist born in Chișinău.'),
-    ('Carol Schmidt', 'Mayor of the city.'),
-    ('Alexey Shchusev', 'Architect born in Chișinău.'),
-    ('Grigore Vieru', 'Poet who lived and wrote in Chișinău.'),
+    ('f-music', 'Ion & Doina Aldea-Teodorovici', 'Singers who lived in the city, famous for their patriotic songs.'),
+    ('f-church', 'Gavriil Bănulescu-Bodoni', 'Bishop of Bessarabia, lived in Chișinău.'),
+    ('f-compass', 'Alexander Bernardazzi', 'Architect who lived here and designed buildings in Chișinău.'),
+    ('f-music', 'Maria Bieșu', 'World-famous soprano, soloist of the Chișinău Opera and Ballet Theatre.'),
+    ('f-school', 'Natalia Dadiani', 'Teacher, lived and taught in Chișinău.'),
+    ('f-book', 'Bogdan Petriceicu Hasdeu', 'Writer, linguist and encyclopedist who lived and worked in the capital.'),
+    ('f-book', 'Alexei Mateevici', 'Poet and patriot who worked in Chișinău.'),
+    ('f-film', 'Lewis Milestone (Lev Milstein)', 'Film director born in Chișinău, Oscar winner.'),
+    ('f-book', 'Constantin Negruzzi', 'Writer who lived in Chișinău.'),
+    ('f-crown', 'Natalia Obrenović', 'Queen of Serbia, born Keșcu, lived in Chișinău.'),
+    ('f-brush', 'Alexandru Plămădeală', 'Painter and sculptor, born and worked in Chișinău.'),
+    ('f-book', 'Alexander Pushkin', 'Russian writer who was exiled to Chișinău.'),
+    ('f-book', 'Alecu Russo', 'Writer and folklorist born in Chișinău.'),
+    ('f-mayor', 'Carol Schmidt', 'Mayor of the city.'),
+    ('f-compass', 'Alexey Shchusev', 'Architect born in Chișinău.'),
+    ('f-book', 'Grigore Vieru', 'Poet who lived and wrote in Chișinău.'),
 ]
 
 TOURS = ['chisinau-cojusna', 'chisinau-asconi', 'milestii-mici-wine-cellars-and-private-gallery-by-petru-costin']

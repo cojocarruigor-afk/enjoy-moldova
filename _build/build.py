@@ -63,6 +63,14 @@ SPRITE = '''<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
 <symbol id="f-route" viewBox="0 0 48 48"><path d="M8 40c12 0 6-14 16-14s4-14 16-14"/><circle cx="8" cy="40" r="4"/><circle cx="40" cy="12" r="4" fill="currentColor"/></symbol>
 <symbol id="f-leaf" viewBox="0 0 48 48"><path d="M5 34l11-13h27L32 34z" fill="currentColor" stroke="none" opacity=".28"/><path d="M5 34l11-13h27L32 34z"/></symbol>
 <symbol id="f-grapes" viewBox="0 0 48 48"><path d="M24 10V3M24 6c4-4 10-3 12 1"/><circle cx="14" cy="16" r="5"/><circle cx="24" cy="16" r="5"/><circle cx="34" cy="16" r="5"/><circle cx="19" cy="26" r="5"/><circle cx="29" cy="26" r="5"/><circle cx="24" cy="36" r="5" fill="currentColor"/></symbol>
+<symbol id="f-music" viewBox="0 0 48 48"><path d="M18 36V10l22-4v26"/><circle cx="13" cy="36" r="5"/><circle cx="35" cy="32" r="5"/></symbol>
+<symbol id="f-book" viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-18-2v28c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2zM24 12v28"/></symbol>
+<symbol id="f-compass" viewBox="0 0 48 48"><path d="M24 6v6M24 12l-12 30M24 12l12 30M15 34h18"/><circle cx="24" cy="12" r="3"/></symbol>
+<symbol id="f-brush" viewBox="0 0 48 48"><path d="M40 6L20 28M14 30c-5 0-7 4-7 10 6 0 11-2 11-7z"/><path d="M18 26l4 4"/></symbol>
+<symbol id="f-film" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="2"/><path d="M14 10v28M34 10v28M6 19h8M6 29h8M34 19h8M34 29h8"/></symbol>
+<symbol id="f-school" viewBox="0 0 48 48"><path d="M4 18l20-10 20 10-20 10zM12 22v11c6 5 18 5 24 0V22M44 18v12"/></symbol>
+<symbol id="f-crown" viewBox="0 0 48 48"><path d="M6 36l-2-22 11 9 9-15 9 15 11-9-2 22zM6 41h36"/></symbol>
+<symbol id="f-mayor" viewBox="0 0 48 48"><path d="M6 20h36L24 8zM10 20v18M19 20v18M29 20v18M38 20v18M5 42h38"/></symbol>
 <symbol id="f-church" viewBox="0 0 48 48"><path d="M24 3v7M21 6h6M24 10c-6 4-9 8-9 12h18c0-4-3-8-9-12zM15 22h18v22H15zM21 44v-7a3 3 0 0 1 6 0v7M7 44h34"/></symbol>
 <symbol id="f-fortress" viewBox="0 0 48 48"><path d="M8 44V18h6v-5h5v5h10v-5h5v5h6v26zM8 27h32M20 44v-9a4 4 0 0 1 8 0v9"/></symbol>
 <symbol id="f-heart" viewBox="0 0 48 48"><path d="M24 42L8 26a8.5 8.5 0 0 1 16-12 8.5 8.5 0 0 1 16 12z"/><path d="M24 20l5 5-5 5-5-5z" fill="currentColor"/></symbol>
@@ -326,7 +334,7 @@ MENU = [
         ('Wineries & wine tastings', [('All wineries', '/tours/wineries/', True)]),
         ('By interest', [('Wine tours', '/tours/wine-tours/', False), ('Culture & heritage', '/tours/culture-heritage/', False),
                          ('Nature & countryside', '/tours/nature-countryside/', False), ('Active trips', None, False)])]),
-    ('Destinations', '/destinations/', [('By type', [(n, {'wineries': '/tours/wineries/', 'monasteries': '/destinations/monasteries/', 'historical-sights': '/destinations/historical-sights/'}.get(k, f'/destinations/#{k}'), True) for k, n in DEST_TYPES])]),
+    ('Destinations', '/destinations/', [('By type', [(n, {'wineries': '/tours/wineries/', 'monasteries': '/destinations/monasteries/', 'historical-sights': '/destinations/historical-sights/', 'craftsmanship': '/destinations/craftsmanship/'}.get(k, f'/destinations/#{k}'), True) for k, n in DEST_TYPES])]),
     ('Plan your trip', '/plan-your-trip/', [
         ('Before you go', [('Is Moldova safe?', '/plan-your-trip/is-moldova-safe/', False), ('Moldova in 3, 5 or 7 days', '/plan-your-trip/moldova-itinerary/', True),
                            ('Cricova or Mileștii Mici?', '/plan-your-trip/cricova-vs-milestii-mici/', True), ('Build my trip', None, False)]),
@@ -335,7 +343,7 @@ MENU = [
                          ('Festivals & holidays', '/plan-your-trip/festivals-holidays/', True)])]),
     ('About', '/about-us/', [
         ('Moldova', [('Why Moldova?', '/about-moldova/why-moldova/', False), ('Facts about Moldova', '/about-moldova/facts/', True),
-                     ('Chișinău', '/about-moldova/chisinau/', False), ('Our cuisine', '/about-moldova/moldovan-cuisine/', False)]),
+                     ('Chișinău', '/about-moldova/chisinau/', True), ('Our cuisine', '/about-moldova/moldovan-cuisine/', True)]),
         ('About us', [('Get to know us', '/about-us/', True), ('Our services', '/about-us/our-services/', True),
                       ('Transportation services', '/about-us/transportation/', True), ('Contact', '/contact/', True)])]),
     ('MICE & Business Travel', '/mice/', [('MICE & Business Travel', [('Why choose Moldova?', '/mice/why-moldova/', True), ('Our services', '/mice/services/', True),
@@ -1177,13 +1185,12 @@ def why_partner():
     ask = '<a class="btn btn-primary" href="/travel-agencies/tour-samples/#quote">Request a proposal</a>'
     body = page_hero('For travel agencies', 'Your Moldova DMC for travel agencies', 'You sell the trip. We run it in Moldova: hotels, transport, guides, wine tastings and meals.', '/img/hero-vineyard.jpg') + f"""
 <section class="section"><div class="wrap">{crumbs(('For travel agencies', None), ('Why partner with us?', None))}
-<div class="wc-ctas">{ask}<a class="btn btn-outline" href="/travel-agencies/tour-samples/">See sample programmes</a></div></div></section>
-<section class="facts section"><div class="wrap"><div class="grid g4">{''.join(f'<div><b>{n}</b><span>{e(t)}</span></div>' for n, t in facts)}</div></div></section>
-<section class="section"><div class="wrap"><h2 class="mb">Why partner with us?</h2>
-<div class="grid g2">{''.join(f'<div class="feat">{ic(i, "ic ic-lg")}<h3>{e(h)}</h3><p>{e(x)}</p></div>' for i, h, x in reasons)}</div>
+<ul class="wp-facts">{''.join(f'<li><b>{n}</b><span>{e(t)}</span></li>' for n, t in facts)}</ul>
+<h2 class="mb">Why partner with us?</h2>
+<div class="grid g4">{''.join(f'<div class="feat">{ic(i, "ic ic-lg")}<h3>{e(h)}</h3><p>{e(x)}</p></div>' for i, h, x in reasons)}</div>
 <h2 class="mt mb">How it works</h2>
 <div class="grid g3 steps">{''.join(f'<div class="step"><h3>{e(h)}</h3><p>{e(x)}</p></div>' for h, x in steps)}</div>
-<h2 class="mt mb">Ready to bring your group to Moldova?</h2><div class="wc-ctas">{ask}</div>
+<h2 class="mt mb">Ready to bring your group to Moldova?</h2><div class="wc-ctas">{ask}<a class="btn btn-outline" href="/travel-agencies/tour-samples/">See sample programmes</a></div>
 </div></section>"""
     layout('/travel-agencies/why-partner-with-us/', 'Moldova DMC for Travel Agencies | Enjoy Moldova',
            'Local Moldova DMC since 2001. Tailor-made group tours, wine experiences and one point of contact for travel agencies. Request a proposal.',
@@ -1193,10 +1200,9 @@ def why_partner():
 def tour_samples():
     """For travel agencies: the multi-day programmes as samples; each card opens the programme or downloads its PDF (prices only in the PDF)."""
     types = ''.join(f'<li>{e(x)}</li>' for x in AGENCY_TOUR_TYPES)
-    body = page_hero('For travel agencies', 'Customized tour samples', 'Multi-day programmes we run for groups formed by our partners abroad. Every sample can be adjusted to your group, dates and budget.', '/img/purcari.jpg') + f"""
+    body = page_hero('For travel agencies', 'Customized tour samples', '', '/img/purcari.jpg') + f"""
 <section class="section"><div class="wrap">{crumbs(('For travel agencies', None), ('Customized tour samples', None))}
-<div class="note"><b>How it works:</b> you form the group, we organise everything in Moldova: hotels, transport, guides, tastings and meals. Group rates on request, groups from 5 people. Each programme has a PDF with prices that you can send to your clients.</div>
-<div class="prose mt"><h2>What we can organise for your groups</h2><ul class="ticks cols2">{types}</ul>
+<div class="prose"><h2>What we can organise for your groups</h2><ul class="ticks cols2">{types}</ul>
 <p>A DMC based in Chișinău since 2001, repeatedly awarded Best Inbound Travel Agency in Moldova, with one local contact for the whole programme.</p></div>
 <h2 class="mt mb">Sample programmes</h2>
 <div class="grid g3">{''.join(programme_card(t) for t in MULTI)}</div>
@@ -1281,7 +1287,7 @@ def dest_by_type():
             state = (f'<span class="d-state on">In {len(slugs)} tour{"s" if len(slugs) > 1 else ""}</span>' if slugs
                      else '<span class="d-state">On request</span>')
             rows.append(f'<li class="{"" if slugs else "req"}">{ic(icon)}<div><b>{title}</b>{state}<span class="d-txt">{e(text)}</span></div></li>')
-        more = '<p><a class="btn btn-outline" href="/destinations/historical-sights/">All historical sights with photos and map →</a></p>' if key == 'historical-sights' else ''
+        more = f'<p><a class="btn btn-outline" href="/destinations/{key}/">All {name.lower()} with photos and map →</a></p>' if key in TYPE_PAGES else ''
         body = (more + f'<ul class="gtk dense">{"".join(rows)}</ul>' if rows else
                 '<p>Ask us what is on during your dates.</p>')
         out.append(f'<details class="dest-type" id="{key}"{" open" if not out else ""}><summary><h2>{e(name)} <small>{len(rows) or ""}</small></h2></summary>{body}</details>')
@@ -1295,20 +1301,30 @@ SIGHT_PHOTO = {'soroca': '/img/soroca.jpg', 'transnistria': '/img/tiraspol.jpg',
                'causeni': '/img/places/causeni.jpg', 'petru-costin': '/img/sights/petru-costin.jpg'}
 
 
+TYPE_PAGES = {  # menu → destination type pages (client, 12.12.2026): the map, then each place with its photo and a short text
+    'historical-sights': ('Historical sights', 'Historical Sights of Moldova', 'Fortresses on the Dniester, a medieval church and the traces of the Soviet years.', 'Historical Sights of Moldova: Map & Photos'),
+    'craftsmanship': ('Craftsmanship', 'Craftsmanship of Moldova', 'Hand-woven carpets, Gagauz museums and village crafts kept alive by local masters.', 'Moldovan Crafts & Carpets: Map & Photos'),
+}
+SIGHT_PHOTO.update({'arta-rustica': '/img/craft/arta-rustica.jpg', 'besalma': '/img/besalma.jpg', 'congaz': '/img/craft/congaz.jpg', 'gagauzia': '/img/gagauzia-festival.jpg'})
+
+
 def historical_page():
-    """Menu → Historical sights (client, 12.12.2026): the map, then each sight with its photo and a short text."""
+    for k in TYPE_PAGES: type_page(k)
+
+
+def type_page(tkey):
+    short, title, intro, seo = TYPE_PAGES[tkey]
     info = {k: (n, b, ll, f'/destinations/{k}/') for k, n, ll, b, _, _ in DESTINATIONS}
     info.update({k: (n, x, ll, place_url(k) if k in PLACES else BY_SLUG[sl[0]]['url']) for k, n, _, ll, _, x, sl in POIS if k not in info})
-    keys = DEST_TYPE['historical-sights']
+    keys = DEST_TYPE[tkey]
     cards = ''.join(f'<a class="card" id="{k}" href="{info[k][3]}"><div class="ph">{pic(SIGHT_PHOTO[k], info[k][0])}</div><div class="body">'
                     f'<h3><span class="pnum">{n}</span>{e(info[k][0])}</h3><p class="meta">{e(info[k][1])}</p></div></a>' for n, k in enumerate(keys, 1))
-    title, intro = 'Historical Sights of Moldova', 'Fortresses on the Dniester, a medieval church and the traces of the Soviet years.'
     body = plain_hero('Destinations', title, intro) + f"""
-<section class="section"><div class="wrap">{crumbs(('Destinations', '/destinations/'), ('Historical sights', None))}
+<section class="section"><div class="wrap">{crumbs(('Destinations', '/destinations/'), (short, None))}
 <div class="side-layout">{dest_side(None)}<div>{places_map(keys, {k: (info[k][0], info[k][2], info[k][3]) for k in keys})}<div class="grid g2">{cards}</div></div></div>
-</div></section>{cta_band('Want to see them? Tell us your dates.', 'Hello! I’d like to visit the historical sights.')}"""
-    layout('/destinations/historical-sights/', 'Historical Sights of Moldova: Map & Photos | Enjoy Moldova', intro, body,
-           [crumbs_ld(('Destinations', '/destinations/'), ('Historical sights', '/destinations/historical-sights/'))])
+</div></section>{cta_band('Want to see them? Tell us your dates.', f'Hello! I’d like to visit the {short.lower()}.')}"""
+    layout(f'/destinations/{tkey}/', f'{seo} | Enjoy Moldova', intro, body,
+           [crumbs_ld(('Destinations', '/destinations/'), (short, f'/destinations/{tkey}/'))])
 
 
 def destinations_page():
@@ -1376,6 +1392,11 @@ def content_page(key, section, title, intro, src_slugs):
     text = PAGE_TEXT.get(key, '') + ''.join((f'<h2>{e(src["text"].strip().splitlines()[0].strip())}</h2>' if head else '') + text_to_html(sl, src.get('text', ''))
                                             for sl, src in zip(src_slugs, srcs))
     src = {'images': [i for x in srcs for i in x.get('images', [])]}
+    if key == 'about-moldova/moldovan-cuisine':  # client, 12.12.2026: short text, then 9 dishes as cards
+        C = __import__('content')
+        text, src = ''.join(f'<p class="lead">{e(x)}</p>' for x in C.CUISINE_INTRO) + '<div class="grid g3 mt">' + ''.join(f'<div class="card"><div class="ph">{pic(f"/img/food/{k}.jpg", n, "(max-width: 640px) 90vw, 300px")}</div><div class="body"><h3>{e(n)}</h3><p class="meta">{e(t)}</p></div></div>' for k, n, t in C.DISHES) + '</div>', {'images': []}
+    if key == 'about-moldova/facts':  # client, 12.12.2026: the 20 facts from the PDF instead of the general text
+        text, src = '<ol class="fact-list">' + ''.join(f'<li><div class="ph">{pic(f"/img/facts/fact-{n:02d}.jpg", h, "(max-width: 640px) 90vw, 320px")}</div><div><h3>{e(h)}</h3><p>{e(t)}</p></div></li>' for n, (h, t) in enumerate(__import__("content").FACTS_LIST, 1)) + '</ol>', {'images': []}
     sec_name = {'about-moldova': 'About Moldova', 'useful-info': 'Useful info', 'about-us': 'About us'}[section]
     sec_url = '/about-us/' if section == 'about-us' else f'/{section}/'
     siblings = ''.join(f'<a class="{"on" if k == key else ""}" href="/{k}/">{e(v[1])}</a>' for k, v in PAGES.items() if v[0] == section)
@@ -1395,36 +1416,29 @@ def content_page(key, section, title, intro, src_slugs):
 
 
 def transport_page():
-    """Transportation: the client's text (docx, 09.12.2026), kept whole; vehicle facts from their transport brochure (no prices)."""
-    title = 'Transportation Services in Moldova & Beyond'
-    common = ['Ergonomic, adjustable seats with seat belts', 'Generous space between seats', 'Modern air conditioning', 'Room for luggage',
-              'TV, video and USB', 'Interior lighting and free Wi-Fi on board']
-    cars = [('v-class', 'Mercedes-Benz V-Class', 'Minivan · 6 passenger seats · 2018', common),
-            ('sprinter', 'Mercedes-Benz Sprinter', 'Minibus · 20 passenger seats · 2024', common + ['Microphone', 'External luggage compartment'])]
-    fleet = ''.join(f'<article class="card"><div class="ph">{pic("/img/transport/" + k + ".jpg", n, "(max-width: 640px) 90vw, 560px")}</div>'
-                    f'<div class="body"><h3>{n}</h3><p class="meta">{m}</p><ul class="ticks">{"".join(f"<li>{x}</li>" for x in f)}</ul></div>'
-                    f'<div class="ph">{pic("/img/transport/" + k + "-inside.jpg", n + ", interior", "(max-width: 640px) 90vw, 560px")}</div></article>'
-                    for k, n, m, f in cars)
+    """Transportation: the client's text (docx, 09.12.2026) first, then one photo per vehicle type, names only (client, 12.12.2026)."""
+    title = 'Transportation services in Moldova & beyond'
+    cars = [('sedan', 'Sedan'), ('v-class', 'Minivan'), ('sprinter', 'Minibus'), ('coach', 'Coach')]
+    fleet = ''.join(f'<figure class="veh"><div class="ph">{pic("/img/transport/" + k + ".jpg", n, "(max-width: 640px) 45vw, 280px")}</div><figcaption>{n}</figcaption></figure>' for k, n in cars)
     services = [('f-route', 'Airport transfers and private transfers'), ('f-heart', 'Transportation for individual travelers and tourist groups'),
                 ('f-sun', 'Full-day vehicle and coach hire'), ('f-church', 'Sightseeing tours and excursions throughout Moldova'),
                 ('f-fortress', 'Transportation for corporate events, business delegations and MICE groups'),
                 ('f-star', 'Ground transportation and logistical support for international football teams and sports delegations'),
                 ('f-tower', 'Cross-border transfers and transportation to neighboring countries')]
-    body = page_hero('About us', title, 'Comfortable, Reliable and Tailor-Made Transportation Solutions', '/img/transport/fleet.jpg').replace('class="phero"', 'class="phero tr-hero"') + f"""
+    body = page_hero('About us', title, 'Comfortable, reliable and tailor-made transportation solutions', '/img/transport/fleet.jpg').replace('class="phero"', 'class="phero tr-hero"') + f"""
 <section class="section"><div class="wrap">{crumbs(('About us', '/about-us/'), ('Transportation services', None))}
 <div class="prose"><p class="lead">At <b>Enjoy Moldova</b>, we provide professional transportation services throughout the Republic of Moldova and to neighboring countries, offering reliable and comfortable travel solutions for individual travelers, tourist groups, corporate delegations, sports teams and other organized groups.</p>
-</div>
-<h2 class="mt mb">Our vehicles</h2><div class="grid g2">{fleet}</div>
-<div class="prose mt"><p>Our diverse fleet includes a wide range of vehicles, from comfortable passenger cars and minivans to minibuses and large coaches with capacities ranging from 30 to 60 seats. This flexibility allows us to accommodate different group sizes and travel requirements, ensuring the right transportation solution for every occasion.</p>
-<p>Whether you need an airport transfer, a private vehicle for a business delegation, transportation for a sightseeing tour, or comprehensive ground transportation arrangements for an international sports team, we are ready to take care of every detail.</p></div></div></section>
-<section class="section pt0"><div class="wrap"><div class="prose"><h2>Comfort, Safety &amp; Professional Service</h2>
+<p>Our diverse fleet includes a wide range of vehicles, from comfortable passenger cars and minivans to minibuses and large coaches with capacities ranging from 30 to 60 seats. This flexibility allows us to accommodate different group sizes and travel requirements, ensuring the right transportation solution for every occasion.</p>
+<p>Whether you need an airport transfer, a private vehicle for a business delegation, transportation for a sightseeing tour, or comprehensive ground transportation arrangements for an international sports team, we are ready to take care of every detail.</p>
+<h2>Comfort, safety &amp; professional service</h2>
 <p>We place great emphasis on passenger comfort, safety and service quality. Our transportation services are provided by modern, well-maintained and comfortable vehicles, equipped with air conditioning and, where applicable, onboard microphones and other facilities to ensure a pleasant travel experience.</p>
 <p>Our experienced and professional drivers are familiar with local routes and destinations and are committed to providing safe, punctual and smooth transportation throughout your journey.</p></div>
-<h2 class="mt mb">Our Transportation Solutions Include</h2>
+<h2 class="mt mb">Our transportation solutions include</h2>
 <ul class="gtk">{''.join(f'<li>{ic(i)}<div><b>{x}</b></div></li>' for i, x in services)}</ul>
+<h2 class="mt mb">Our vehicles</h2><div class="veh-grid">{fleet}</div>
 <p class="lead mt"><b>With Enjoy Moldova, you can count on professional coordination, comfortable vehicles and dependable transportation services — wherever your journey takes you.</b></p></div></section>{cta_band('Tell us your route. We’ll send you a price.', 'Hello! I’d like a quote for transportation.')}"""
     layout('/about-us/transportation/', 'Transportation Services in Moldova & Beyond | Enjoy Moldova',
-           'Airport transfers, minivan, minibus and coach hire with professional drivers in Moldova and to neighbouring countries.', body)
+           'Airport transfers, sedan, minivan, minibus and coach hire with professional drivers in Moldova and to neighbouring countries.', body)
 
 
 def chisinau_page():
@@ -1443,9 +1457,9 @@ def chisinau_page():
                     for k, a, ay, b, by in c.LANDMARKS)
     eras = ''.join(f'<details{" open" if i == 0 else ""}><summary>{e(h)}</summary><ol class="ch-time">{"".join(f"<li><b>{e(d)}</b><span>{e(x)}</span></li>" for d, x in items)}</ol></details>'
                    for i, (h, items) in enumerate(c.ERAS))
-    theories = ''.join(f'<div class="feat"><h3>{e(h)}</h3><p>{e(x)}</p></div>' for h, x in c.NAME_THEORIES)
-    initials = lambda n: ''.join(w[0] for w in n.split('(')[0].replace('&', '').split()[:2])
-    people = ''.join(f'<li><i aria-hidden="true">{e(initials(n))}</i><div><b>{e(n)}</b><span>{e(x)}</span></div></li>' for n, x in c.PEOPLE)
+    theories = ('<div class="m-table"><table><thead><tr><th scope="col">The word</th><th scope="col">Language</th><th scope="col">What it means</th></tr></thead><tbody>'
+                + ''.join(f'<tr><td><b>{e(w)}</b></td><td>{e(l)}</td><td>{e(x)}</td></tr>' for w, l, x in c.NAME_THEORIES) + '</tbody></table></div>')
+    people = ''.join(f'<li><i aria-hidden="true">{ic(f)}</i><div><b>{e(n)}</b><span>{e(x)}</span></div></li>' for f, n, x in c.PEOPLE)
     trail = [('Plan your trip', '/plan-your-trip/'), ('About Moldova', '/about-moldova/')]
     body = page_hero('About Moldova', title, intro, c.IMG + 'cityhall.jpg').replace('class="phero"', 'class="phero ch-hero"') + f"""
 <section class="section"><div class="wrap">{crumbs(*trail, (title, None))}
@@ -1453,12 +1467,12 @@ def chisinau_page():
 <section class="facts section"><div class="wrap"><div class="grid g4">{''.join(f'<div><b>{e(n)}</b><span>{e(t)}</span></div>' for n, t in c.FACTS)}</div></div></section>
 <section class="section"><div class="wrap ch">
 <nav class="ch-tabs" aria-label="Chișinău sections">{tab_html}</nav>
-<div class="ch-panel" id="p-highlights"><h2>Chișinău highlights</h2><div class="grid g4">{high}</div>
-<p class="mt">{e(c.ALSO)}</p><div class="note mt"><b>Fancy a glass of Moldovan wine?</b> In town, try Carpe Diem Wine Shop &amp; Bar (136 Columna St) or the Wine.md tasting room (62 Șciusev St). Or visit one of the <a href="/tours/wineries/">wineries near Chișinău</a>.</div></div>
+<div class="ch-panel" id="p-highlights"><h2>Chișinău highlights</h2><div class="grid g5">{high}</div>
+<div class="note mt"><b>Fancy a glass of Moldovan wine?</b> In town, try Carpe Diem Wine Shop &amp; Bar (136 Columna St) or the Wine.md tasting room (62 Șciusev St). Or visit one of the <a href="/tours/wineries/">wineries near Chișinău</a>.</div></div>
 <div class="ch-panel" id="p-landmarks"><h2>Landmarks: yesterday &amp; today</h2><p>Buildings in the city centre that have survived and still recall the architecture of the old days.</p>
 <div><div class="chips js-filter mt">{chips}</div><ul class="then-now js-items">{lands}</ul><p class="empty" hidden></p></div><p class="small mt">{e(c.LANDMARK_SOURCES)}</p></div>
 <div class="ch-panel" id="p-history"><h2>Historical background</h2>{eras}
-<h2 class="mt">Where does the name come from?</h2><p class="mb">{e(c.NAME_INTRO)}</p><div class="grid g2">{theories}</div><p class="small mt">{e(c.GEO)}</p></div>
+<h2 class="mt">Where does the name come from?</h2><p class="mb">{e(c.NAME_INTRO)}</p>{theories}<p class="small mt">{e(c.GEO)}</p></div>
 <div class="ch-panel" id="p-people"><h2>Famous people of Chișinău</h2><ul class="people">{people}</ul></div>
 </div></section>
 <section class="section pt0"><div class="wrap"><h2 class="mb">Tours that start in Chișinău</h2><div class="grid g3">{''.join(card(BY_SLUG[s]) for s in c.TOURS)}</div></div></section>{cta_band()}"""
@@ -1775,7 +1789,7 @@ def mice_pages():
                 'MICE and business travel in Moldova: conference venues, hotels, transport, catering and sport travel, organised by Enjoy Moldova by Solei Tourism, a DMC since 2001.', biz=True)
     # ---- the four MICE pages share one template: cover, facts bar, short intro, card grids, closing band, related links
     for path, title, sub, cover, facts, intro, body, desc in mice_sub_pages():
-        mice_layout(path, title, sub, cover, (mfacts(facts) if facts else '') + (f'<div class="m-intro reveal">{intro}</div>' if intro else '') + body + mice_band(path) + mice_related(path),
+        mice_layout(path, title, sub, cover, (mfacts(facts) if facts else '') + (f'<div class="m-intro reveal{" box" if path == "/mice/hotels-venues/" else ""}">{intro}</div>' if intro else '') + body + mice_band(path) + mice_related(path),
                     desc, form=False, biz=True)
 
 
@@ -1883,7 +1897,7 @@ def mice_sub_pages():
            f'<details class="m-det"><summary>More about us</summary><div class="m-det-b">{"".join(f"<p>{e(p)}</p>" for p in SPORT_WHO[2:])}</div></details>')
     yield ('/mice/sport-travel/', 'Sports team travel & logistics in Moldova', SPORT_LEAD, '/img/commons/zimbru-stadium.jpg',
            [(str(len(SPORT_ASSOCIATIONS)), 'national football associations'), (str(len(SPORT_CLUBS)), 'international clubs'), (str(SPORT_SINCE), 'first team welcomed'), ('24/7', 'assistance during the stay')],
-           '', teams + f'<div class="m-intro reveal">{who}</div>'  # teams come first, right under the figures
+           '', teams + f'<div class="m-intro reveal box">{who}</div>'  # teams come first, right under the figures
            + msec('Sports we serve', served, 4, tight=True) + msec('Complete team travel & logistics', secs, 3, rows=True)
            + msec('Why Choose Enjoy Moldova as Your Sports Travel Partner in Moldova?', why_s, 4, lead=SPORT_WHY_SUB, tight=True),
            f'Sport team travel in Moldova since {SPORT_SINCE}: logistics for {len(SPORT_ASSOCIATIONS)} national football associations and {len(SPORT_CLUBS)} clubs, including away matches in Tiraspol.')
