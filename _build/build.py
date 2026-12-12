@@ -147,7 +147,7 @@ PHOTO_FIX = {  # client (11.12.2026): photos that fit the tour, sharp, no photo 
     'atv-buket-moldavii': ['/img/day/atv-dniester.jpg', '/img/places/buket-moldavii.jpg', '/img/day/atv-group.jpg'],
     'plaiul-fagului-mircesti': ['/img/commons/plaiul-fagului.jpg', '/img/places/mircesti-wines.jpg', '/img/places/mircesti.jpg'],
     'chisinau-asconi': ['/img/day/asconi-house.jpg', '/img/commons/chisinau-arch.jpg', '/img/day/asconi-village.jpg'],
-    'chisinau-cojusna': [_T + 'capriana-monastery-2.jpg', '/img/commons/chisinau-cathedral.jpg', '/img/wineries/g/cojusna-2.jpg'],
+    'chisinau-cojusna': ['/img/winery/cojusna-2.jpg', '/img/commons/chisinau-cathedral.jpg', '/img/winery/cojusna-1.jpg'],
     'causeni-purcari': ['/img/purcari.jpg', _T + 'purcari-winery-and-the-medieval-church-1.jpg', '/img/wineries/g/purcari-1.jpg'],
 }
 
@@ -1023,6 +1023,8 @@ def place_url(key):
 
 
 def place_photo(key):
+    if PLACES[key].get('photos'):
+        return PLACES[key]['photos'][0]
     new = f'/img/places/{key}.jpg'
     return new if os.path.exists(ROOT + new) else OLD_PHOTO.get(key)
 
@@ -1031,34 +1033,54 @@ def from_price(key):
     return min(v for _, r in WINE_PRICES[key]['rows'] for v in r if v)
 
 
+def winery_gallery(key):
+    """One or two sharp photos of the winery, at the top of its page (client, 12.12.2026)."""
+    name, photos = PLACES[key]['name'], PLACES[key].get('photos') or ([place_photo(key)] if place_photo(key) else [])
+    if not photos:
+        return ''
+    slides = ''.join(f'<button class="wg-slide" type="button" data-full="{rsrc(ph, 1600)}" aria-label="Enlarge photo {n} of {len(photos)}: {e(name)}">{pic(ph, name, sizes="(max-width: 980px) 100vw, 900px", eager=n == 1)}</button>' for n, ph in enumerate(photos, 1))
+    nav = '<button class="wg-nav prev" type="button" aria-label="Previous photo">‹</button><button class="wg-nav next" type="button" aria-label="Next photo">›</button><div class="wg-dots"></div>' if len(photos) > 1 else ''
+    return f'<div class="wg wg-top js-gallery"><div class="wg-track">{slides}</div>{nav}</div>'
+
+
 def tasting_html(key):
-    """Photos, opening days and every tasting with its price: the wineries of the 2026 price list."""
-    pr, name = WINE_PRICES[key], PLACES[key]['name']
+    """Opening days and every tasting with its price: the wineries of the 2026 price list."""
+    pr = WINE_PRICES[key]
     head = ''.join(f'<th scope="col">{n}<small>pax</small></th>' for n in pr['pax'])
     rows = ''.join(f'<tr><th scope="row">{e(o)}</th>' + ''.join(f'<td>{"–" if v is None else f"{v}€"}</td>' for v in vals) + '</tr>' for o, vals in pr['rows'])
     tour = BY_SLUG.get(DAY_TOUR.get(key, ''))
-    extra = {'cricova': ['/img/cricova.jpg'], 'milestii-mici': ['/img/milestii-mici.jpg'], 'purcari': ['/img/purcari.jpg']}.get(key, [])
-    gdir = os.path.join(ROOT, 'img', 'wineries', 'g')
-    # cricova-4 is a close-up of an aquarium: it says nothing about the winery
-    photos = [f'/img/wineries/g/{f}' for f in sorted(os.listdir(gdir)) if f.startswith(key + '-') and f != 'cricova-4.jpg'] + extra
-    slides = ''.join(f'<button class="wg-slide" type="button" data-full="{rsrc(ph, 1600)}" aria-label="Enlarge photo {n} of {len(photos)}: {e(name)}">{pic(ph, name, sizes="(max-width: 980px) 100vw, 720px")}</button>' for n, ph in enumerate(photos, 1))
     return f"""<h2 id="tastings">Tastings &amp; prices</h2>
-<div class="wg js-gallery"><div class="wg-track">{slides}</div>
-<button class="wg-nav prev" type="button" aria-label="Previous photo">‹</button><button class="wg-nav next" type="button" aria-label="Next photo">›</button><div class="wg-dots"></div></div>
-<p class="wc-meta">{ic('f-sun')}{e(pr['days'])}<span>From <b>€{from_price(key)}</b> per person</span></p>
+<p class="wc-meta">{ic('f-sun')}{e(pr['days'])}</p>
 <details class="wine-more" open><summary>Tastings &amp; prices <span>{len(pr['rows'])} options</span></summary><div class="wine-prices"><table><caption>Price in EUR per 1 person, by group size</caption><thead><tr><th scope="col">Tour &amp; tasting</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>
 <ul class="wine-notes">{''.join(f'<li>{e(n)}</li>' for n in pr['notes'])}<li>Wine tours run in {e(pr['langs'])}</li></ul></details>
 <div class="wc-ctas"><a class="btn btn-primary" href="{QUOTE}">Request this tasting</a>{f'<a class="btn btn-outline" href="{tour["url"]}">Full-day tour with this winery</a>' if tour else ''}</div>"""
 
 
 def place_text(key):
-    """The client's text for one place, whole; then its tastings or an enquiry button."""
+    """The client's text for one place, whole. Wineries: photo first, then a table, then tastings or an enquiry button."""
     p = PLACES[key]
-    (where_h, where), *rest = p['fields']
-    text = ''.join(f'<div class="note mt"><b>Did you know?</b> {e(v)}</div>' if h == 'Did you know?' else f'<h2>{e(h)}</h2><p>{e(v)}</p>' for h, v in rest)
+    warn = TRANSNISTRIA_WARN if key in IN_TRANSNISTRIA else ''
     ask = (tasting_html(key) if key in WINE_PRICES else
            f'<div class="wc-ctas mt"><a class="btn btn-primary" href="{QUOTE}">Ask about this {p["kind"]}</a>{wa("Hello! I’d like to visit " + p["name"] + ".")}</div>')
-    return f"""{TRANSNISTRIA_WARN if key in IN_TRANSNISTRIA else ''}<p class="place-loc">{ic('f-route')}<span><b>{e(where_h)}:</b> {e(where)}</span></p>{text}{ask}"""
+    if p['kind'] == 'winery':
+        facts = ''.join(f'<div><dt>{e(h)}</dt><dd>{e(v)}</dd></div>' for h, v in p['fields'] if h != 'Did you know?')
+        know = ''.join(f'<aside class="didyou">{ic("f-romb")}<div><b>Did you know?</b><p>{e(v)}</p></div></aside>' for h, v in p['fields'] if h == 'Did you know?')
+        return f'{winery_gallery(key)}<dl class="winery-facts">{facts}</dl>{know}{warn}{ask}'
+    (where_h, where), *rest = p['fields']
+    text = ''.join(f'<div class="note mt"><b>Did you know?</b> {e(v)}</div>' if h == 'Did you know?' else f'<h2>{e(h)}</h2><p>{e(v)}</p>' for h, v in rest)
+    return f"""{warn}<p class="place-loc">{ic('f-route')}<span><b>{e(where_h)}:</b> {e(where)}</span></p>{text}{ask}"""
+
+
+def dest_side(on):
+    """The "Destinations" menu at the left of destination and winery pages."""
+    return '<aside class="side"><h4>Destinations</h4>' + ''.join(
+        f'<a class="{"on" if k == on else ""}" href="/destinations/{k}/">{e(PLACES[k]["name"] if k in PLACES and PLACES[k]["kind"] == "winery" else n)}</a>'
+        for k, n, *_ in DESTINATIONS if k != 'chisinau') + '</aside>'
+
+
+def plain_hero(eyebrow, title, intro):
+    """Header without a background photo: the page shows its photo right below."""
+    return f'<section class="phero"><div class="wrap"><p class="eyebrow light">{e(eyebrow)}</p><h1>{e(title)}</h1><p>{e(intro)}</p></div></section><div class="ornament"></div>'
 
 
 def place_card(key, num=None):
@@ -1102,15 +1124,15 @@ def place_pages():
             continue
         list_url, list_name, _ = KIND_LIST[p['kind']]
         img = place_photo(key)
-        hero = page_hero(list_name, p['name'], p['tagline'], img or ('/img/hero-vineyard.jpg' if p['kind'] == 'winery' else '/img/orheiul-vechi.jpg'))
-        if not img:  # no photo of this place yet: a plain header, not somebody else's picture
-            hero = f'<section class="phero"><div class="wrap"><p class="eyebrow light">{list_name}</p><h1>{e(p["name"])}</h1><p>{e(p["tagline"])}</p></div></section><div class="ornament"></div>'
+        winery = p['kind'] == 'winery'
+        # no photo of this place yet: a plain header, not somebody else's picture
+        hero = (plain_hero(list_name, p['name'], p['tagline']) if winery or not img else page_hero(list_name, p['name'], p['tagline'], img))
         tours = [BY_SLUG[s] for s in pois.get(key, []) if s != 'wine-tastings' and s in BY_SLUG]
         tours_html = f'<h2 class="mt mb">Tours that go there</h2><div class="grid g3">{"".join(card(t) for t in tours[:3])}</div>' if tours else ''
         near = sorted((k for k in PLACES if k != key), key=lambda k: km_between(p['coords'], PLACES[k]['coords']))[:3]
         body = hero + f"""
 <section class="section"><div class="wrap">{crumbs((list_name, list_url), (p['name'], None))}
-<article class="prose place">{place_text(key)}</article>{tours_html}
+{f'<div class="side-layout">{dest_side(key)}<article class="prose place">{place_text(key)}</article></div>' if winery else f'<article class="prose place">{place_text(key)}</article>'}{tours_html}
 <h2 class="mt mb">Nearby wineries and monasteries</h2><div class="grid g3">{''.join(place_card(k) for k in near)}</div>
 <p class="mt"><a class="more" href="{list_url}">All {list_name.lower()} →</a></p></div></section>{cta_band(f'Want to visit? Tell us your dates.', f'Hello! I’d like to visit {p["name"]}.')}"""
         layout(place_url(key), f'{p["name"]}, Moldova: Visitor Guide | Enjoy Moldova', f'{p["tagline"]} {p["fields"][0][1]}'[:158], body,
@@ -1283,9 +1305,13 @@ def destinations_page():
         if key == 'chisinau':
             continue
         facts, combine, near, tours = dest_info(key, latlon, slugs)
-        body = page_hero('Destinations', name, blurb, img) + f'''
+        hero = page_hero('Destinations', name, blurb, img)
+        if key in PLACES and PLACES[key]['kind'] == 'winery':  # client: photo first, no distance / price / tours block
+            name, facts = PLACES[key]['name'], ''
+            hero = plain_hero('Destinations', name, blurb)
+        body = hero + f'''
 <section class="section"><div class="wrap">{crumbs(('Destinations', '/destinations/'), (name, None))}
-<div class="side-layout"><aside class="side"><h4>Destinations</h4>{''.join(f'<a class="{"on" if k == key else ""}" href="/destinations/{k}/">{e(n)}</a>' for k, n, *_ in DESTINATIONS if k != 'chisinau')}</aside>
+<div class="side-layout">{dest_side(key)}
 <article class="prose">{TRANSNISTRIA_WARN if key == 'transnistria' else ''}{facts}{place_text(key) if key in PLACES else ''}
 {''.join(f'<p><a class="more" href="{place_url(k)}">{e(PLACES[k]["name"])}: history and what to see →</a></p>' for k in ('saharna', 'tipova')) if key == 'tipova-saharna' else ''}
 <h2>Tours that go to {e(name)}</h2><div class="grid g2">{''.join(card(t) for t in tours)}</div>

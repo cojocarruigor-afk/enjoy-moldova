@@ -1010,3 +1010,14 @@ h1,h2,h3{letter-spacing:-.02em}
 
 button,input,select,textarea{font-family:var(--sans)}
 .tour-main .route .prose p,.about-short p,.about-short details.readmore p{padding:0 0 0;margin-bottom:8px;line-height:1.55}
+/* winery pages: photo first, description as a table (client, 12.12.2026) */
+.side-layout>.prose.place{max-width:none;min-width:0}
+.wg-top{margin:0 0 var(--s5)}.wg-top .wg-slide{aspect-ratio:16/9}
+.winery-facts{margin:0;border-top:1px solid rgba(0,0,0,.12)}
+.winery-facts>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--s4);padding:12px 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.winery-facts dt{font-weight:700;color:var(--wine)}.winery-facts dd{margin:0;line-height:1.55}
+.didyou{display:flex;gap:var(--s4);align-items:flex-start;margin-top:var(--s5);padding:18px 20px;background:var(--coral-tint);border-left:5px solid var(--coral);border-radius:var(--r-sm)}
+.didyou .ic{flex:none;width:30px;height:30px;color:var(--coral)}
+.didyou b{display:block;font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}
+.prose .didyou p{margin:4px 0 0;font-size:1.15em;font-weight:600;line-height:1.45}
+@media (max-width:640px){.winery-facts>div{grid-template-columns:minmax(0,1fr);gap:4px}.wg-top .wg-slide{aspect-ratio:4/3}}

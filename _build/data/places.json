@@ -41,7 +41,7 @@
   {
    "key": "cricova",
    "kind": "winery",
-   "name": "Cricova",
+   "name": "Cricova Wine Cellars",
    "tagline": "An underground wine city just outside Chișinău.",
    "zone": "near",
    "fields": [
@@ -73,12 +73,16 @@
    "coords": [
     47.138,
     28.862
+   ],
+   "photos": [
+    "/img/winery/cricova-1.jpg",
+    "/img/winery/cricova-2.jpg"
    ]
   },
   {
    "key": "milestii-mici",
    "kind": "winery",
-   "name": "Mileștii Mici",
+   "name": "Mileștii Mici Wine Cellars",
    "tagline": "Home of the largest wine collection in the world.",
    "zone": "near",
    "fields": [
@@ -110,12 +114,16 @@
    "coords": [
     46.92,
     28.83
+   ],
+   "photos": [
+    "/img/milestii-mici.jpg",
+    "/img/wineries/g/milestii-mici-1.jpg"
    ]
   },
   {
    "key": "purcari",
    "kind": "winery",
-   "name": "Château Purcari",
+   "name": "Château Purcari Winery",
    "tagline": "Moldova's historic flagship estate since 1827.",
    "zone": "south",
    "fields": [
@@ -147,12 +155,16 @@
    "coords": [
     46.53,
     29.85
+   ],
+   "photos": [
+    "/img/winery/purcari-1.jpg",
+    "/img/winery/purcari-2.jpg"
    ]
   },
   {
    "key": "vartely",
    "kind": "winery",
-   "name": "Château Vartely",
+   "name": "Château Vartely Winery",
    "tagline": "A modern estate at the gateway to Orheiul Vechi.",
    "zone": "centre",
    "fields": [
@@ -184,12 +196,16 @@
    "coords": [
     47.368,
     28.827
+   ],
+   "photos": [
+    "/img/winery/vartely-1.jpg",
+    "/img/winery/vartely-2.jpg"
    ]
   },
   {
    "key": "cojusna",
    "kind": "winery",
-   "name": "Château Cojușna",
+   "name": "Château Cojușna Winery",
    "tagline": "A French-style château on the edge of Chișinău.",
    "zone": "near",
    "fields": [
@@ -221,12 +237,16 @@
    "coords": [
     47.094,
     28.669
+   ],
+   "photos": [
+    "/img/winery/cojusna-1.jpg",
+    "/img/winery/cojusna-2.jpg"
    ]
   },
   {
    "key": "etcetera",
    "kind": "winery",
-   "name": "Et Cetera",
+   "name": "Et Cetera Winery",
    "tagline": "A family estate among vineyards, orchards and lavender fields.",
    "zone": "south",
    "fields": [
@@ -263,7 +283,7 @@
   {
    "key": "asconi",
    "kind": "winery",
-   "name": "Asconi",
+   "name": "Asconi Winery",
    "tagline": "A family winery and traditional-style village complex.",
    "zone": "near",
    "fields": [
@@ -295,12 +315,16 @@
    "coords": [
     46.824,
     29.034
+   ],
+   "photos": [
+    "/img/day/asconi-house.jpg",
+    "/img/day/asconi-village.jpg"
    ]
   },
   {
    "key": "kvint",
    "kind": "winery",
-   "name": "KVINT",
+   "name": "KVINT Winery & Distillery",
    "tagline": "Over a century of divin making in Tiraspol.",
    "zone": "transnistria",
    "fields": [
@@ -337,7 +361,7 @@
   {
    "key": "buket-moldavii",
    "kind": "winery",
-   "name": "Buket Moldavii (Bouquet of Moldova)",
+   "name": "Buket Moldavii Winery",
    "tagline": "Vermouths, herbal balms and divins from the left bank of the Dniester.",
    "zone": "transnistria",
    "fields": [
@@ -374,7 +398,7 @@
   {
    "key": "comrat-wines",
    "kind": "winery",
-   "name": "Comrat Wines (Vinuri de Comrat)",
+   "name": "Comrat Winery",
    "tagline": "Wine and Gagauz traditions in the south of Moldova.",
    "zone": "south",
    "fields": [
@@ -411,7 +435,7 @@
   {
    "key": "carlevana",
    "kind": "winery",
-   "name": "Carlevana",
+   "name": "Carlevana Winery",
    "tagline": "The pioneer of Moldovan ice wine.",
    "zone": "near",
    "fields": [
@@ -448,7 +472,7 @@
   {
    "key": "poiana",
    "kind": "winery",
-   "name": "Vinăria Poiana",
+   "name": "Poiana Winery",
    "tagline": "A boutique winery in a forest clearing of the Codri.",
    "zone": "near",
    "fields": [
@@ -485,7 +509,7 @@
   {
    "key": "castel-mimi",
    "kind": "winery",
-   "name": "Castel Mimi",
+   "name": "Castel Mimi Winery",
    "tagline": "Moldova's wine castle.",
    "zone": "near",
    "fields": [
@@ -517,12 +541,16 @@
    "coords": [
     46.89,
     29.3
+   ],
+   "photos": [
+    "/img/wineries/g/castel-mimi-1.jpg",
+    "/img/wineries/g/castel-mimi-2.jpg"
    ]
   },
   {
    "key": "luca",
    "kind": "winery",
-   "name": "Casa Vinicolă Luca",
+   "name": "Luca Winery",
    "tagline": "Meet the winemaker behind the Carpe Diem wines.",
    "zone": "near",
    "fields": [
@@ -554,12 +582,15 @@
    "coords": [
     47.134,
     28.866
+   ],
+   "photos": [
+    "/img/winery/luca-1.jpg"
    ]
   },
   {
    "key": "mircesti",
    "kind": "winery",
-   "name": "Crama Mircești",
+   "name": "Mircești Winery",
    "tagline": "The \"Little Tuscany of Moldova\".",
    "zone": "centre",
    "fields": [
@@ -591,12 +622,16 @@
    "coords": [
     47.403,
     28.0
+   ],
+   "photos": [
+    "/img/places/mircesti.jpg",
+    "/img/places/mircesti-wines.jpg"
    ]
   },
   {
    "key": "din-vale",
    "kind": "winery",
-   "name": "Vinăria din Vale",
+   "name": "Din Vale Winery",
    "tagline": "A family winery in a UNESCO biosphere reserve.",
    "zone": "south",
    "fields": [
@@ -628,12 +663,15 @@
    "coords": [
     45.577,
     28.176
+   ],
+   "photos": [
+    "/img/winery/din-vale-1.jpg"
    ]
   },
   {
    "key": "domeniile-pana",
    "kind": "winery",
-   "name": "Domeniile Pană",
+   "name": "Domeniile Pană Winery",
    "tagline": "Artisanal wines from old vines.",
    "zone": "south",
    "fields": [
@@ -666,13 +704,13 @@
   {
    "key": "unicorn",
    "kind": "winery",
-   "name": "Unicorn Estate",
+   "name": "Unicorn Estate Winery",
    "tagline": "A micro-winery with a drop of Mount Athos in every bottle.",
-   "zone": "south",
+   "zone": "centre",
    "fields": [
     [
      "Location & wine region",
-     "Vineyards in central Moldova and in the Purcari microzone in the south-east."
+     "Saca village, Strășeni district, central Moldova, with further vineyards in the Purcari microzone in the south-east."
     ],
     [
      "History",
@@ -696,14 +734,14 @@
     ]
    ],
    "coords": [
-    46.525,
-    29.86
+    47.1963,
+    28.6115
    ]
   },
   {
    "key": "tataru",
    "kind": "winery",
-   "name": "Crama Tataru",
+   "name": "Tataru Winery",
    "tagline": "A small family winery in the Codri hills.",
    "zone": "centre",
    "fields": [
@@ -731,6 +769,10 @@
    "coords": [
     47.234,
     28.424
+   ],
+   "photos": [
+    "/img/winery/tataru-1.jpg",
+    "/img/winery/tataru-2.jpg"
    ]
   },
   {
@@ -773,7 +815,7 @@
   {
    "key": "doina-vin",
    "kind": "winery",
-   "name": "Doina Vin",
+   "name": "Doina Vin Winery",
    "tagline": "A family winery with roots going back to 1875.",
    "zone": "near",
    "fields": [
@@ -805,12 +847,15 @@
    "coords": [
     46.767,
     28.902
+   ],
+   "photos": [
+    "/img/winery/doina-vin-1.jpg"
    ]
   },
   {
    "key": "pomusoara",
    "kind": "winery",
-   "name": "Pomușoară Dulcișoară",
+   "name": "Pomușoară Dulcișoară Winery",
    "tagline": "A family micro-winery with a cellar from the early 1800s.",
    "zone": "near",
    "fields": [
@@ -842,6 +887,10 @@
    "coords": [
     47.09,
     28.672
+   ],
+   "photos": [
+    "/img/winery/pomusoara-1.jpg",
+    "/img/winery/pomusoara-2.jpg"
    ]
   },
   {
@@ -884,7 +933,7 @@
   {
    "key": "kara-gani",
    "kind": "winery",
-   "name": "Kara Gani",
+   "name": "Kara Gani Winery",
    "tagline": "Wines with a Gagauz accent.",
    "zone": "south",
    "fields": [
@@ -916,6 +965,10 @@
    "coords": [
     45.682,
     28.402
+   ],
+   "photos": [
+    "/img/winery/kara-gani-1.jpg",
+    "/img/winery/kara-gani-2.jpg"
    ]
   },
   {
