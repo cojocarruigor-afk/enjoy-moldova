@@ -1057,22 +1057,19 @@ def tasting_html(key):
 
 
 def place_text(key):
-    """The client's text for one place, whole. Wineries: photo first, then a table, then tastings or an enquiry button."""
+    """The client's text for one place, whole. Photo first, then a table, then tastings or an enquiry button."""
     p = PLACES[key]
     warn = TRANSNISTRIA_WARN if key in IN_TRANSNISTRIA else ''
     ask = (tasting_html(key) if key in WINE_PRICES else
            f'<div class="wc-ctas mt"><a class="btn btn-primary" href="{QUOTE}">Ask about this {p["kind"]}</a>{wa("Hello! I’d like to visit " + p["name"] + ".")}</div>')
-    if p['kind'] == 'winery':
-        facts = ''.join(f'<div><dt>{e(h)}</dt><dd>{e(v)}</dd></div>' for h, v in p['fields'] if h != 'Did you know?')
-        know = ''.join(f'<aside class="didyou">{ic("f-romb")}<div><b>Did you know?</b><p>{e(v)}</p></div></aside>' for h, v in p['fields'] if h == 'Did you know?')
-        return f'{winery_gallery(key)}<dl class="winery-facts">{facts}</dl>{know}{warn}{ask}'
-    (where_h, where), *rest = p['fields']
-    text = ''.join(f'<div class="note mt"><b>Did you know?</b> {e(v)}</div>' if h == 'Did you know?' else f'<h2>{e(h)}</h2><p>{e(v)}</p>' for h, v in rest)
-    return f"""{warn}<p class="place-loc">{ic('f-route')}<span><b>{e(where_h)}:</b> {e(where)}</span></p>{text}{ask}"""
+    high = ('Did you know?', 'Legends & interesting facts')  # shown in the highlighted box, under the table
+    facts = ''.join(f'<div><dt>{e(h)}</dt><dd>{e(v)}</dd></div>' for h, v in p['fields'] if h not in high)
+    know = ''.join(f'<aside class="didyou">{ic("f-romb")}<div><b>{e(h)}</b><p>{e(v)}</p></div></aside>' for h, v in p['fields'] if h in high)
+    return f'{winery_gallery(key)}<dl class="winery-facts">{facts}</dl>{know}{warn}{ask}'
 
 
 def dest_side(on):
-    """The "Destinations" menu at the left of destination and winery pages."""
+    """The "Destinations" menu at the left of destination, winery and monastery pages."""
     return '<aside class="side"><h4>Destinations</h4>' + ''.join(
         f'<a class="{"on" if k == on else ""}" href="/destinations/{k}/">{e(PLACES[k]["name"] if k in PLACES and PLACES[k]["kind"] == "winery" else n)}</a>'
         for k, n, *_ in DESTINATIONS if k != 'chisinau') + '</aside>'
@@ -1123,16 +1120,13 @@ def place_pages():
         if key in MAIN_DEST:
             continue
         list_url, list_name, _ = KIND_LIST[p['kind']]
-        img = place_photo(key)
-        winery = p['kind'] == 'winery'
-        # no photo of this place yet: a plain header, not somebody else's picture
-        hero = (plain_hero(list_name, p['name'], p['tagline']) if winery or not img else page_hero(list_name, p['name'], p['tagline'], img))
+        hero = plain_hero(list_name, p['name'], p['tagline'])
         tours = [BY_SLUG[s] for s in pois.get(key, []) if s != 'wine-tastings' and s in BY_SLUG]
         tours_html = f'<h2 class="mt mb">Tours that go there</h2><div class="grid g3">{"".join(card(t) for t in tours[:3])}</div>' if tours else ''
         near = sorted((k for k in PLACES if k != key), key=lambda k: km_between(p['coords'], PLACES[k]['coords']))[:3]
         body = hero + f"""
 <section class="section"><div class="wrap">{crumbs((list_name, list_url), (p['name'], None))}
-{f'<div class="side-layout">{dest_side(key)}<article class="prose place">{place_text(key)}</article></div>' if winery else f'<article class="prose place">{place_text(key)}</article>'}{tours_html}
+<div class="side-layout">{dest_side(key)}<article class="prose place">{place_text(key)}</article></div>{tours_html}
 <h2 class="mt mb">Nearby wineries and monasteries</h2><div class="grid g3">{''.join(place_card(k) for k in near)}</div>
 <p class="mt"><a class="more" href="{list_url}">All {list_name.lower()} →</a></p></div></section>{cta_band(f'Want to visit? Tell us your dates.', f'Hello! I’d like to visit {p["name"]}.')}"""
         layout(place_url(key), f'{p["name"]}, Moldova: Visitor Guide | Enjoy Moldova', f'{p["tagline"]} {p["fields"][0][1]}'[:158], body,
@@ -1306,8 +1300,9 @@ def destinations_page():
             continue
         facts, combine, near, tours = dest_info(key, latlon, slugs)
         hero = page_hero('Destinations', name, blurb, img)
-        if key in PLACES and PLACES[key]['kind'] == 'winery':  # client: photo first, no distance / price / tours block
-            name, facts = PLACES[key]['name'], ''
+        if key in PLACES:  # client: photo first, no distance / price / tours block
+            facts = ''
+            name = PLACES[key]['name'] if PLACES[key]['kind'] == 'winery' else name
             hero = plain_hero('Destinations', name, blurb)
         body = hero + f'''
 <section class="section"><div class="wrap">{crumbs(('Destinations', '/destinations/'), (name, None))}
@@ -1878,7 +1873,7 @@ def photo_credits():
     rows = ''.join(f'<tr><td>{name(p, c)}</td><td>{e(c[0] or "Wikimedia Commons")}</td><td>{e(c[1])}</td></tr>'
                    for p, c in sorted(PHOTO_CREDITS.items()))
     body = f'''{page_hero("About", "Photo credits", "Photos from Wikimedia Commons, Unsplash and other websites used here, with their authors and sources.", "/img/hero-vineyard.jpg")}
-<section class="section"><div class="wrap narrow">{crumbs(("Photo credits", None))}<div class="m-table"><table><thead><tr><th scope="col">Photo</th><th scope="col">Author</th><th scope="col">Licence</th></tr></thead><tbody>{rows}</tbody></table></div>
+<section class="section"><div class="wrap">{crumbs(("Photo credits", None))}<div class="m-table"><table><thead><tr><th scope="col">Photo</th><th scope="col">Author</th><th scope="col">Licence</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="small mt">All other photos: Enjoy Moldova by Solei Tourism.</p></div></section>'''
     layout('/photo-credits/', 'Photo credits | Enjoy Moldova', 'Authors and sources of the photos from Wikimedia Commons, Unsplash and other websites used by Enjoy Moldova.', body, [ORG_LD])
 
