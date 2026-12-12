@@ -326,7 +326,7 @@ MENU = [
         ('Wineries & wine tastings', [('All wineries', '/tours/wineries/', True)]),
         ('By interest', [('Wine tours', '/tours/wine-tours/', False), ('Culture & heritage', '/tours/culture-heritage/', False),
                          ('Nature & countryside', '/tours/nature-countryside/', False), ('Active trips', None, False)])]),
-    ('Destinations', '/destinations/', [('By type', [(n, {'wineries': '/tours/wineries/', 'monasteries': '/destinations/monasteries/'}.get(k, f'/destinations/#{k}'), True) for k, n in DEST_TYPES])]),
+    ('Destinations', '/destinations/', [('By type', [(n, {'wineries': '/tours/wineries/', 'monasteries': '/destinations/monasteries/', 'historical-sights': '/destinations/historical-sights/'}.get(k, f'/destinations/#{k}'), True) for k, n in DEST_TYPES])]),
     ('Plan your trip', '/plan-your-trip/', [
         ('Before you go', [('Is Moldova safe?', '/plan-your-trip/is-moldova-safe/', False), ('Moldova in 3, 5 or 7 days', '/plan-your-trip/moldova-itinerary/', True),
                            ('Cricova or Mileștii Mici?', '/plan-your-trip/cricova-vs-milestii-mici/', True), ('Build my trip', None, False)]),
@@ -1089,12 +1089,13 @@ def place_card(key, num=None):
     return f'<a class="card" id="{key}" href="{place_url(key)}">{ph}<div class="body"><h3>{n}{e(p["name"])}</h3><p class="meta">{e(p["tagline"])}</p>{price}</div></a>'
 
 
-def places_map(keys):
-    """One kind of place on the map: numbered dots (the numbers on the cards), each a link to the place."""
+def places_map(keys, spots=None):
+    """Numbered dots (the numbers on the cards), each a link. spots: {key: (name, (lat, lon), url)}; default: wineries and monasteries."""
     W, H, land = map_land()
-    pts = {k: proj(PLACES[k]['coords'][1], PLACES[k]['coords'][0]) for k in keys}
+    spots = spots or {k: (PLACES[k]['name'], PLACES[k]['coords'], place_url(k)) for k in keys}
+    pts = {k: proj(spots[k][1][1], spots[k][1][0]) for k in keys}
     placed = place_badges([(k, x, y, 10) for k, (x, y) in pts.items()], W, H)
-    dots = ''.join(f'<a href="{place_url(k)}" aria-label="{n}. {e(PLACES[k]["name"])}"><title>{n}. {e(PLACES[k]["name"])}</title>'
+    dots = ''.join(f'<a href="{spots[k][2]}" aria-label="{n}. {e(spots[k][0])}"><title>{n}. {e(spots[k][0])}</title>'
                    f'<line x1="{pts[k][0]:.1f}" y1="{pts[k][1]:.1f}" x2="{placed[k][0]:.1f}" y2="{placed[k][1]:.1f}"/><circle class="pt" cx="{pts[k][0]:.1f}" cy="{pts[k][1]:.1f}" r="2.5"/>'
                    f'<circle class="bg" cx="{placed[k][0]:.1f}" cy="{placed[k][1]:.1f}" r="10"/><text x="{placed[k][0]:.1f}" y="{placed[k][1] + 4:.1f}">{n}</text></a>'
                    for n, k in enumerate(keys, 1))
@@ -1280,13 +1281,34 @@ def dest_by_type():
             state = (f'<span class="d-state on">In {len(slugs)} tour{"s" if len(slugs) > 1 else ""}</span>' if slugs
                      else '<span class="d-state">On request</span>')
             rows.append(f'<li class="{"" if slugs else "req"}">{ic(icon)}<div><b>{title}</b>{state}<span class="d-txt">{e(text)}</span></div></li>')
-        body = (f'<ul class="gtk dense">{"".join(rows)}</ul>' if rows else
+        more = '<p><a class="btn btn-outline" href="/destinations/historical-sights/">All historical sights with photos and map →</a></p>' if key == 'historical-sights' else ''
+        body = (more + f'<ul class="gtk dense">{"".join(rows)}</ul>' if rows else
                 '<p>Ask us what is on during your dates.</p>')
         out.append(f'<details class="dest-type" id="{key}"{" open" if not out else ""}><summary><h2>{e(name)} <small>{len(rows) or ""}</small></h2></summary>{body}</details>')
     return f'''<section class="section pt0"><div class="wrap"><h2 class="mb">Destinations by type</h2>
 <div class="chips mb">{''.join(f'<a class="chip" href="#{k}">{e(n)}</a>' for k, n in DEST_TYPES)}</div>
 <p class="small mb"><span class="d-state on">In our tours</span> places we visit on our tours · <span class="d-state">On request</span> we arrange a visit on request.</p>
 <div class="dest-types">{''.join(out)}</div></div></section>'''
+
+
+SIGHT_PHOTO = {'soroca': '/img/soroca.jpg', 'transnistria': '/img/tiraspol.jpg', 'tighina': '/img/commons/tighina-fortress.jpg',
+               'causeni': '/img/places/causeni.jpg', 'petru-costin': '/img/sights/petru-costin.jpg'}
+
+
+def historical_page():
+    """Menu → Historical sights (client, 12.12.2026): the map, then each sight with its photo and a short text."""
+    info = {k: (n, b, ll, f'/destinations/{k}/') for k, n, ll, b, _, _ in DESTINATIONS}
+    info.update({k: (n, x, ll, place_url(k) if k in PLACES else BY_SLUG[sl[0]]['url']) for k, n, _, ll, _, x, sl in POIS if k not in info})
+    keys = DEST_TYPE['historical-sights']
+    cards = ''.join(f'<a class="card" id="{k}" href="{info[k][3]}"><div class="ph">{pic(SIGHT_PHOTO[k], info[k][0])}</div><div class="body">'
+                    f'<h3><span class="pnum">{n}</span>{e(info[k][0])}</h3><p class="meta">{e(info[k][1])}</p></div></a>' for n, k in enumerate(keys, 1))
+    title, intro = 'Historical Sights of Moldova', 'Fortresses on the Dniester, a medieval church and the traces of the Soviet years.'
+    body = plain_hero('Destinations', title, intro) + f"""
+<section class="section"><div class="wrap">{crumbs(('Destinations', '/destinations/'), ('Historical sights', None))}
+<div class="side-layout">{dest_side(None)}<div>{places_map(keys, {k: (info[k][0], info[k][2], info[k][3]) for k in keys})}<div class="grid g2">{cards}</div></div></div>
+</div></section>{cta_band('Want to see them? Tell us your dates.', 'Hello! I’d like to visit the historical sights.')}"""
+    layout('/destinations/historical-sights/', 'Historical Sights of Moldova: Map & Photos | Enjoy Moldova', intro, body,
+           [crumbs_ld(('Destinations', '/destinations/'), ('Historical sights', '/destinations/historical-sights/'))])
 
 
 def destinations_page():
@@ -2027,7 +2049,7 @@ if __name__ == '__main__':
     for k, v in PAGES.items(): custom[k]() if k in custom else content_page(k, *v)
     plan_hub(); safety_page(); itinerary_page(); cricova_vs_milestii()
     blog(); about_us(); mice_pages(); photo_credits(); wineries_page(); why_partner(); tour_samples(); contact(); legal_pages(); thank_you(); not_found()
-    builder_page(); destinations_page(); monasteries_page(); place_pages()
+    builder_page(); destinations_page(); historical_page(); monasteries_page(); place_pages()
     n = redirects()
     k = design_kit()
     print('built', len(TOURS), 'tours,', len(DESTINATIONS) - 1, 'destinations,', n, 'redirects,', k, 'motifs')
