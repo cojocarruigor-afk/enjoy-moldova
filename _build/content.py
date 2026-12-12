@@ -178,7 +178,7 @@ PAGES = {
     'plan-your-trip/general-advice': ('useful-info', 'General advice', 'Money, time, language, getting around, safety and useful numbers.', ['embassies-in-the-republic-of-moldova']),
     'plan-your-trip/passport-visa': ('useful-info', 'Passport & visa', 'Who needs a visa, what your passport needs and what to show at the border.', ['embassies-of-the-republic-of-moldova']),
     'plan-your-trip/customs-border-points': ('useful-info', 'Customs rules & border crossing points', 'The official rules, from the Customs Service and the Border Police.', []),
-    'plan-your-trip/festivals-holidays': ('useful-info', 'Festivals & holidays', 'Wine festivals, spring traditions and village feasts through the year.', []),
+    'plan-your-trip/events-holidays': ('useful-info', 'Events & holidays', 'Public holidays, concerts, exhibitions, sport, wine and food events in 2027.', []),
     'about-us/our-services': ('about-us', 'Our services', 'Everything for your trip to Moldova, from one local team.', []),
     'about-us/transportation': ('about-us', 'Transportation services', 'Any vehicle for your trip, on time and with professional drivers.', []),
 }
@@ -205,16 +205,6 @@ PAGE_TEXT = {
     'plan-your-trip/customs-border-points': '''<ul class="plus"><li><a href="https://www.customs.gov.md" rel="noopener">Customs Service of Moldova</a>: what you can bring in and take out</li>
 <li><a href="https://www.border.gov.md/" rel="noopener">Border Police</a>: border crossing points and rules for foreigners</li></ul>
 <h2>In short</h2><ul class="ticks"><li>Cash over €10,000 per person must be declared in writing.</li><li>Objects of cultural value need an authorisation to leave the country.</li></ul>''',
-    'plan-your-trip/festivals-holidays': '''<ul class="gtk">
-<li><div><b>Mărțișor · 1 March</b>The start of spring: red-and-white tokens worn for luck.</div></li>
-<li><div><b>Easter</b>The biggest family holiday, with painted eggs and village traditions.</div></li>
-<li><div><b>National Wine Day · first weekend of October, Chișinău</b>Almost every Moldovan winery in one square.</div></li>
-<li><div><b>Wine Vernissage</b>Tastings with the winemakers, several editions a year.</div></li>
-<li><div><b>Gustar · summer</b>Open-air music and wine festival.</div></li>
-<li><div><b>MustFest at Cricova · autumn</b>The grape harvest festival.</div></li>
-<li><div><b>Festivals of traditions</b>Duminica Mare, Iprosop (traditional towels), the Carpet Festival in Gagauzia, the Young Craftsman’s Festival, Bostaniada and the Medieval Festival in Soroca.</div></li></ul>
-<p><a class="more" href="/blog/category/festivals-traditions/">Festival stories on our blog →</a></p>
-<div class="todo"><b>De completat</b>Pozele (le trimiteți voi) și datele exacte pe 2027.</div>''',
     'about-us/our-services': '''<ul class="ticks">
 <li><b>Tours and excursions</b> in Moldova, private and with a licensed guide</li>
 <li><b>Tailor-made packages</b> for individual travellers (FIT) and groups</li>
@@ -246,6 +236,7 @@ NEW_SLUGS = {  # tour data key (= old slug) → new slug
     'hiking-tour-tipova-saharna': 'tipova-saharna-hiking',
 }
 PAGE_REDIRECTS = {
+    '/plan-your-trip/festivals-holidays/': '/plan-your-trip/events-holidays/',  # renamed by the client, 12.12.2026
     '/about-moldova/moldova/': '/about-moldova/facts/',
     '/about-moldova/moldavian-cuisine/': '/about-moldova/moldovan-cuisine/',
     # old pages merged into the new menu (11.2026)

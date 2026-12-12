@@ -334,13 +334,13 @@ MENU = [
         ('Wineries & wine tastings', [('All wineries', '/tours/wineries/', True)]),
         ('By interest', [('Wine tours', '/tours/wine-tours/', False), ('Culture & heritage', '/tours/culture-heritage/', False),
                          ('Nature & countryside', '/tours/nature-countryside/', False), ('Active trips', None, False)])]),
-    ('Destinations', '/destinations/', [('By type', [(n, {'wineries': '/tours/wineries/', 'monasteries': '/destinations/monasteries/', 'historical-sights': '/destinations/historical-sights/', 'craftsmanship': '/destinations/craftsmanship/'}.get(k, f'/destinations/#{k}'), True) for k, n in DEST_TYPES])]),
+    ('Destinations', '/destinations/', [('By type', [(n, {'wineries': '/tours/wineries/', 'monasteries': '/destinations/monasteries/', 'historical-sights': '/destinations/historical-sights/', 'craftsmanship': '/destinations/craftsmanship/', 'festivals': '/destinations/festivals/'}.get(k, f'/destinations/#{k}'), True) for k, n in DEST_TYPES])]),
     ('Plan your trip', '/plan-your-trip/', [
         ('Before you go', [('Is Moldova safe?', '/plan-your-trip/is-moldova-safe/', False), ('Moldova in 3, 5 or 7 days', '/plan-your-trip/moldova-itinerary/', True),
                            ('Cricova or Mileștii Mici?', '/plan-your-trip/cricova-vs-milestii-mici/', True), ('Build my trip', None, False)]),
         ('Useful info', [('General advice', '/plan-your-trip/general-advice/', True), ('Passport & visa', '/plan-your-trip/passport-visa/', True),
                          ('Customs rules & border crossing points', '/plan-your-trip/customs-border-points/', True),
-                         ('Festivals & holidays', '/plan-your-trip/festivals-holidays/', True)])]),
+                         ('Events & holidays', '/plan-your-trip/events-holidays/', True)])]),
     ('About', '/about-us/', [
         ('Moldova', [('Why Moldova?', '/about-moldova/why-moldova/', False), ('Facts about Moldova', '/about-moldova/facts/', True),
                      ('Chișinău', '/about-moldova/chisinau/', True), ('Our cuisine', '/about-moldova/moldovan-cuisine/', True)]),
@@ -976,6 +976,7 @@ def home():
 <div class="step"><h3>Enjoy Moldova</h3><p>Your guide and driver pick you up. Transport, guide and tastings are all set.</p></div>
 </div></div></section>
 
+{ev_upcoming()}
 <section class="section pt0"><div class="wrap narrow">
 <div class="center head"><p class="eyebrow">Good to know</p><h2>Frequently asked questions</h2></div>{faq_html(HOME_FAQ)}
 <p class="center mt"><a class="more" href="/plan-your-trip/">More travel tips →</a></p></div></section>
@@ -1287,9 +1288,9 @@ def dest_by_type():
             state = (f'<span class="d-state on">In {len(slugs)} tour{"s" if len(slugs) > 1 else ""}</span>' if slugs
                      else '<span class="d-state">On request</span>')
             rows.append(f'<li class="{"" if slugs else "req"}">{ic(icon)}<div><b>{title}</b>{state}<span class="d-txt">{e(text)}</span></div></li>')
-        more = f'<p><a class="btn btn-outline" href="/destinations/{key}/">All {name.lower()} with photos and map →</a></p>' if key in TYPE_PAGES else ''
+        more = f'<p><a class="btn btn-outline" href="/destinations/{key}/">All {name.lower()} with photos and map →</a></p>' if key in TYPE_PAGES else ('<p><a class="btn btn-outline" href="/destinations/festivals/">All festivals 2027 with dates →</a></p>' if key == 'festivals' else '')
         body = (more + f'<ul class="gtk dense">{"".join(rows)}</ul>' if rows else
-                '<p>Ask us what is on during your dates.</p>')
+                more or '<p>Ask us what is on during your dates.</p>')
         out.append(f'<details class="dest-type" id="{key}"{" open" if not out else ""}><summary><h2>{e(name)} <small>{len(rows) or ""}</small></h2></summary>{body}</details>')
     return f'''<section class="section pt0"><div class="wrap"><h2 class="mb">Destinations by type</h2>
 <div class="chips mb">{''.join(f'<a class="chip" href="#{k}">{e(n)}</a>' for k, n in DEST_TYPES)}</div>
@@ -1325,6 +1326,109 @@ def type_page(tkey):
 </div></section>{cta_band('Want to see them? Tell us your dates.', f'Hello! I’d like to visit the {short.lower()}.')}"""
     layout(f'/destinations/{tkey}/', f'{seo} | Enjoy Moldova', intro, body,
            [crumbs_ld(('Destinations', '/destinations/'), (short, f'/destinations/{tkey}/'))])
+
+
+# ---- Events & holidays 2027 (client list, 12.12.2026). Data: _build/events.py (Google Sheet → _build/data/*.csv) ----
+import events as EV
+EV_ICON = {'Festival': 'f-star', 'Traditions': 'f-flower', 'Wine & Gastronomy': 'f-glass', 'Concert': 'f-music', 'Show': 'f-film',
+           'Exhibition': 'f-tower', 'Sport': 'f-route', 'Forum / Conference': 'f-book'}
+EV_DEST = [('Cricova', 'cricova'), ('Mileștii Mici', 'milestii-mici'), ('Castel Mimi', 'castel-mimi'), ('Butuceni', 'orheiul-vechi'),
+           ('Soroca', 'soroca'), ('Comrat', 'gagauzia'), ('Ceadîr-Lunga', 'gagauzia'), ('Găgăuzia', 'gagauzia'), ('Purcari', 'purcari')]
+
+
+def ev_dest(loc):
+    return next((d for w, d in EV_DEST if w in loc), None)
+
+
+def ev_card(r):
+    img = f'/img/events/{r["slug"]}.jpg'
+    ph = (f'<div class="ph">{pic(img, r["event"], "(max-width: 640px) 90vw, 360px")}</div>' if os.path.exists(ROOT + img)
+          else f'<div class="ph ph-none">{ic(EV_ICON.get(r["category"], "f-star"), "ic ic-lg")}</div>')
+    d = ev_dest(r['location'])
+    dname = {k: n for k, n, *_ in DESTINATIONS}.get(d, '')
+    more = f'<a class="ev-more" href="/destinations/{d}/">Tours to {e(dname)} →</a>' if d else ''
+    if r.get('link'):
+        more += f' <a class="ev-more" href="{e(r["link"])}" rel="noopener" target="_blank">Official site ↗</a>'
+    cal = '<button type="button" class="ev-cal js-ics">Add to calendar</button>' if r['start'] else ''
+    note = f' · {e(r["note"])}' if r['note'] else ''
+    attrs = f'data-cat="{e(r["category"])}" data-m="{r["m"]}" data-loc="{e(r["location"])}" data-start="{r["start"] or ""}" data-end="{r["end"] or ""}"'
+    ask = wa('Hello! I’d like to plan a trip around ' + r['event'] + ' (' + EV.when(r) + ').', 'Ask about this event', 'btn btn-outline btn-sm')
+    return (f'<article class="card ev" id="ev-{r["slug"]}" {attrs}>{ph}<div class="body"><p class="ev-date">{e(EV.when(r))}</p>'
+            f'<h3>{e(r["event"])}</h3><p class="meta"><span class="ev-cat">{e(r["category"])}</span> · {e(r["location"])}{note}</p>'
+            f'<div class="ev-act">{ask}{cal}</div>{more}</div></article>')
+
+
+def ev_ld(rows):
+    out = []
+    for r in rows:
+        if not r['start']:
+            continue  # TBC: no structured data, so Google never shows a made-up date
+        d = {'@context': 'https://schema.org', '@type': 'Event', 'name': r['event'], 'startDate': str(r['start']), 'endDate': str(r['end'] or r['start']),
+             'eventStatus': 'https://schema.org/EventScheduled', 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+             'location': {'@type': 'Place', 'name': r['location'], 'address': {'@type': 'PostalAddress', 'addressLocality': r['location'], 'addressCountry': 'MD'}}}
+        if os.path.exists(f'{ROOT}/img/events/{r["slug"]}.jpg'):
+            d['image'] = f'https://moldova.solei.md/img/events/{r["slug"]}.jpg'
+        out.append(d)
+    return out
+
+
+def ev_list(rows, which):
+    cats = [c for c in EV.CATS if any(r['category'] == c for r in rows)]
+    locs = sorted({r['location'] for r in rows}, key=str.lower)
+    months = ''.join(f'<button type="button" class="chip" data-m="{i}">{m[:3]}</button>' for i, m in enumerate(EV.MONTHS, 1))
+    cat_opts = ''.join(f'<option>{e(c)}</option>' for c in cats)
+    loc_opts = ''.join(f'<option>{e(x)}</option>' for x in locs)
+    return (f'<div class="ev-wrap" data-which="{which}" data-sheet="{EV.SHEET_CSV.format("Events")}">'
+            f'<div class="ev-filters"><div class="chips ev-months"><button type="button" class="chip on" data-m="0">All</button>{months}</div>'
+            f'<label>Type <select class="ev-f-cat"><option value="">All types</option>{cat_opts}</select></label>'
+            f'<label>Place <select class="ev-f-loc"><option value="">All places</option>{loc_opts}</select></label>'
+            f'<p class="small ev-count" aria-live="polite">{len(rows)} events</p></div>'
+            f'<div class="grid g3 ev-grid">{"".join(ev_card(r) for r in rows)}</div>'
+            '<p class="ev-empty small" hidden>No events match. Try another month or place.</p>'
+            '<p class="small mt">Dates marked <b>TBC</b> are not announced yet; we update them as soon as the organisers publish them. '
+            'Photo sources: <a href="/photo-credits/">photo credits</a>.</p></div>')
+
+
+def festivals_page():
+    rows = [r for r in EV.load()[0] if r['category'] in EV.FESTIVAL_CATS]
+    title, intro = 'Festivals & Traditions in Moldova 2027', 'Village feasts, wine and music festivals, carpets, pies and folk traditions all year round.'
+    body = (plain_hero('Destinations', title, intro)
+            + f'<section class="section"><div class="wrap">{crumbs(("Destinations", "/destinations/"), ("Festivals", None))}'
+            + ev_list(rows, 'festivals')
+            + '<p class="mt"><a class="more" href="/plan-your-trip/events-holidays/">Concerts, exhibitions, sport and public holidays →</a></p></div></section>'
+            + cta_band('Want to plan your trip around a festival? Tell us which one.', 'Hello! I’d like to plan a trip around a festival in Moldova.'))
+    layout('/destinations/festivals/', 'Festivals in Moldova 2027: Dates & Places | Enjoy Moldova', intro, body,
+           [crumbs_ld(('Destinations', '/destinations/'), ('Festivals', '/destinations/festivals/'))] + ev_ld(rows))
+
+
+def events_page():
+    rows, hol, _ = EV.load()
+    rows = [r for r in rows if r['category'] not in EV.FESTIVAL_CATS]
+    title, intro = 'Events & holidays in Moldova 2027', 'Public holidays, concerts, exhibitions, sport, wine and food events: what’s on, month by month.'
+    hrows = ''.join(f'<tr><td>{e(EV.when(dict(h, m=h["start"].month)))}</td><td>{e(h["holiday"])}</td></tr>' for h in hol)
+    body = (page_hero('Useful info', title, intro, '/img/gagauzia-festival.jpg')
+            + f'<section class="section"><div class="wrap">{crumbs(("Plan your trip", "/plan-your-trip/"), ("Useful info", "/useful-info/"), ("Events & holidays", None))}'
+            + '<h2 class="mb">Official public holidays 2027</h2><p>Non-working days in the Republic of Moldova: banks and offices are closed.</p>'
+            + f'<div class="m-table"><table><thead><tr><th>Date</th><th>Public holiday</th></tr></thead><tbody>{hrows}</tbody></table></div>'
+            + '<h2 class="mt mb">Events 2027</h2>' + ev_list(rows, 'events')
+            + '<p class="mt"><a class="more" href="/destinations/festivals/">Festivals &amp; traditions →</a></p></div></section>'
+            + cta_band('Coming for an event? We’ll arrange the transfers, hotel and tours around it.', 'Hello! I’m coming to Moldova for an event and need help with my trip.'))
+    layout('/plan-your-trip/events-holidays/', 'Events & Public Holidays in Moldova 2027 | Enjoy Moldova', intro, body,
+           [crumbs_ld(('Plan your trip', '/plan-your-trip/'), ('Useful info', '/useful-info/'), ('Events & holidays', '/plan-your-trip/events-holidays/'))] + ev_ld(rows))
+
+
+def ev_upcoming(n=3):
+    """'Coming up' strip: the next dated events of any category (home page)."""
+    import datetime
+    today = datetime.date.today()
+    rows = [r for r in EV.load()[0] if r['start'] and (r['end'] or r['start']) >= today]
+    rows = sorted(rows, key=lambda r: r['start'])[:n]
+    if not rows:
+        return ''
+    return ('<section class="section pt0"><div class="wrap"><h2 class="mb">Coming up in Moldova</h2>'
+            f'<div class="grid g3">{"".join(ev_card(r) for r in rows)}</div>'
+            '<p class="mt"><a class="more" href="/destinations/festivals/">All festivals →</a> · '
+            '<a class="more" href="/plan-your-trip/events-holidays/">Events &amp; holidays →</a></p></div></section>')
 
 
 def destinations_page():
@@ -2059,11 +2163,11 @@ if __name__ == '__main__':
     for t in TOURS: tour_page(t)
     section_index('about-moldova', 'About Moldova', 'Facts, the capital, food and why Moldova is worth the trip.', '/img/orheiul-vechi.jpg')
     section_index('useful-info', 'Useful info', 'Practical information for your trip: phone numbers, customs, borders and embassies.', '/img/capriana.jpg')
-    custom = {'about-moldova/chisinau': chisinau_page, 'about-us/transportation': transport_page}
+    custom = {'about-moldova/chisinau': chisinau_page, 'about-us/transportation': transport_page, 'plan-your-trip/events-holidays': events_page}
     for k, v in PAGES.items(): custom[k]() if k in custom else content_page(k, *v)
     plan_hub(); safety_page(); itinerary_page(); cricova_vs_milestii()
     blog(); about_us(); mice_pages(); photo_credits(); wineries_page(); why_partner(); tour_samples(); contact(); legal_pages(); thank_you(); not_found()
-    builder_page(); destinations_page(); historical_page(); monasteries_page(); place_pages()
+    builder_page(); destinations_page(); historical_page(); festivals_page(); monasteries_page(); place_pages()
     n = redirects()
     k = design_kit()
     print('built', len(TOURS), 'tours,', len(DESTINATIONS) - 1, 'destinations,', n, 'redirects,', k, 'motifs')

@@ -323,7 +323,7 @@ function wgOpen(slides, i) {
 }
 $$('.js-gallery').forEach(g => {
   const track = $('.wg-track', g), slides = $$('.wg-slide', g), prev = $('.wg-nav.prev', g), next = $('.wg-nav.next', g), dots = $('.wg-dots', g);
-  if (slides.length < 2) { prev.hidden = true; next.hidden = true; }
+  if (slides.length < 2) { if (prev) prev.hidden = true; if (next) next.hidden = true; return; }  // one photo: nothing to slide
   const go = i => track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
   const cur = () => Math.round(track.scrollLeft / track.clientWidth);
   slides.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Photo ${i + 1}`); b.onclick = () => go(i); dots.append(b); });
@@ -379,4 +379,98 @@ if ((askedVenue || askedSport) && $('#ev-msg')) {
   if (askedVenue) $('#ev-msg').value = `Venue: ${askedVenue}`;
   if (askedSport) $('#ev-type').value = 'Sport team travel';
   addEventListener('load', () => $('#quote').scrollIntoView({ behavior: 'instant' }));
+}
+
+// Events & festivals 2027: filters (month, type, place), "Add to calendar", and a live re-read of the client's Google Sheet
+$$('.ev-wrap').forEach(wrap => {
+  const grid = $('.ev-grid', wrap), cat = $('.ev-f-cat', wrap), loc = $('.ev-f-loc', wrap), count = $('.ev-count', wrap), empty = $('.ev-empty', wrap);
+  let month = 0;
+  const today = new Date().toISOString().slice(0, 10);
+  function apply() {
+    let n = 0;
+    $$('.ev', grid).forEach(c => {
+      const ok = (!month || +c.dataset.m === month) && (!cat.value || c.dataset.cat === cat.value) && (!loc.value || c.dataset.loc === loc.value);
+      c.hidden = !ok; n += ok;
+      const past = (c.dataset.end || c.dataset.start) && (c.dataset.end || c.dataset.start) < today;
+      c.classList.toggle('past', !!past);
+      if (past) grid.append(c);  // finished events go to the end
+    });
+    count.textContent = `${n} event${n === 1 ? '' : 's'}`;
+    empty.hidden = n > 0;
+  }
+  $$('.ev-months .chip', wrap).forEach(b => b.addEventListener('click', () => {
+    month = +b.dataset.m;
+    $$('.ev-months .chip', wrap).forEach(x => x.classList.toggle('on', x === b));
+    apply();
+  }));
+  cat.addEventListener('change', apply); loc.addEventListener('change', apply);
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.js-ics'); if (!b) return;
+    const c = b.closest('.ev'), d = s => s.replaceAll('-', '');
+    const end = new Date((c.dataset.end || c.dataset.start) + 'T00:00:00Z'); end.setUTCDate(end.getUTCDate() + 1);
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Enjoy Moldova//Events//EN', 'BEGIN:VEVENT', `UID:${c.id}@enjoymoldova`,
+      `DTSTAMP:${d(today)}T000000Z`, `DTSTART;VALUE=DATE:${d(c.dataset.start)}`, `DTEND;VALUE=DATE:${end.toISOString().slice(0, 10).replaceAll('-', '')}`,
+      `SUMMARY:${$('h3', c).textContent}`, `LOCATION:${c.dataset.loc}, Moldova`, `URL:${location.href.split('#')[0]}#${c.id}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = c.id.slice(3) + '.ics'; a.click();
+  });
+  apply();
+
+  // Live data: the page re-reads the Google Sheet, so the client's changes show without a new build.
+  // Only works once the Sheet is shared "anyone with the link can view"; otherwise the built list stays.
+  const festivals = wrap.dataset.which === 'festivals';
+  fetch(wrap.dataset.sheet).then(r => r.ok ? r.text() : Promise.reject()).then(text => {
+    const rows = parseCsv(text); const head = rows.shift().map(h => h.trim());
+    if (!head.includes('event') || !head.includes('category')) return;
+    const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const slug = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+    const fmt = (s, t, m) => {
+      if (!s) return m ? `${M[m - 1]} 2027 · date TBC` : 'Date TBC';
+      const a = new Date(s + 'T00:00:00Z'), b = t && t !== s ? new Date(t + 'T00:00:00Z') : null, D = x => x.getUTCDate(), N = x => M[x.getUTCMonth()];
+      if (!b) return `${D(a)} ${N(a)} ${a.getUTCFullYear()}`;
+      return a.getUTCMonth() === b.getUTCMonth() ? `${D(a)}–${D(b)} ${N(a)} ${a.getUTCFullYear()}` : `${D(a)} ${N(a)} – ${D(b)} ${N(b)} ${b.getUTCFullYear()}`;
+    };
+    const old = Object.fromEntries($$('.ev', grid).map(c => [c.id, c]));
+    const esc = s => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    const cards = rows.map(v => Object.fromEntries(head.map((h, i) => [h, (v[i] || '').trim()])))
+      .filter(r => r.event && (['Festival', 'Traditions'].includes(r.category) === festivals))
+      .map(r => {
+        const s = isoDate(r.date_start), t = isoDate(r.date_end), m = s ? +s.slice(5, 7) : M.indexOf(r.month) + 1, id = 'ev-' + slug(r.event);
+        const was = old[id];
+        const ph = r.photo ? `<div class="ph"><img class="ph-img" src="${esc(r.photo)}" alt="${esc(r.event)}" loading="lazy"></div>` : was ? $('.ph', was).outerHTML : '<div class="ph ph-none"></div>';
+        const when = fmt(s, t, m);
+        const msg = `Hello! I’d like to plan a trip around ${r.event} (${when}).`;
+        return { m, s, html: `<article class="card ev" id="${id}" data-cat="${esc(r.category)}" data-m="${m}" data-loc="${esc(r.location)}" data-start="${s}" data-end="${t}">${ph}<div class="body">
+<p class="ev-date">${esc(when)}</p><h3>${esc(r.event)}</h3><p class="meta"><span class="ev-cat">${esc(r.category)}</span> · ${esc(r.location)}${r.note ? ' · ' + esc(r.note) : ''}</p>
+<div class="ev-act"><a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://wa.me/${window.WA}?text=${encodeURIComponent(msg)}">Ask about this event</a>${s ? '<button type="button" class="ev-cal js-ics">Add to calendar</button>' : ''}</div>
+${was ? $$('.ev-more', was).filter(a => !a.target).map(a => a.outerHTML).join('') : ''}${/^https?:\/\//.test(r.link || '') ? ` <a class="ev-more" href="${esc(r.link)}" rel="noopener" target="_blank">Official site ↗</a>` : ''}</div></article>` };
+      }).sort((a, b) => (a.m || 13) - (b.m || 13) || (a.s || '9').localeCompare(b.s || '9'));
+    if (!cards.length) return;
+    grid.innerHTML = cards.map(c => c.html).join('');
+    const opts = (sel, vals) => { const cur = sel.value; sel.length = 1; [...new Set(vals)].sort((a, b) => a.localeCompare(b)).forEach(v => sel.add(new Option(v))); sel.value = cur; };
+    opts(cat, $$('.ev', grid).map(c => c.dataset.cat)); opts(loc, $$('.ev', grid).map(c => c.dataset.loc));
+    apply();
+  }).catch(() => {});
+});
+
+// 2027-05-23, 23.05.2027 or 5/23/2027 → 2027-05-23 ('' if empty or not a date)
+function isoDate(v) {
+  v = (v || '').trim().split(' ')[0]; let y, m, d;
+  if (v.includes('.')) [d, m, y] = v.split('.'); else if (v.includes('/')) [m, d, y] = v.split('/'); else [y, m, d] = v.split('-');
+  const ok = +y > 2000 && +m >= 1 && +m <= 12 && +d >= 1 && +d <= 31;
+  return ok ? `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` : '';
+}
+
+function parseCsv(t) {
+  const out = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (ch === '"') q = false; else f += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(f); f = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(f); out.push(row); row = []; f = ''; }
+    else f += ch;
+  }
+  if (f || row.length) { row.push(f); out.push(row); }
+  return out.filter(r => r.some(x => x.trim()));
 }
