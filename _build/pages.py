@@ -5,7 +5,7 @@ SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT, BASE = sys.argv[1], sys.argv[2].rstrip('/')
 SKIP = {'_build', '.git'}
 # root-absolute URLs in attributes, url(), srcset lists and JSON strings: "/x" -> "/enjoy-moldova/x"
-ABS = re.compile(r'(?:(?<==")|(?<==\')|(?<=url\()|(?<=, )(?=/img/)|(?<=": ")|(?<=":"))/(?![/\s>])')
+ABS = re.compile(r'(?:(?<==")|(?<==\')|(?<=url\()|(?<=; url=)|(?<=, )(?=/img/)|(?<=": ")|(?<=":"))/(?![/\s>])')
 
 for dp, dirs, fs in os.walk(SRC):
     dirs[:] = [d for d in dirs if d not in SKIP and os.path.join(dp, d) != os.path.abspath(OUT)]
