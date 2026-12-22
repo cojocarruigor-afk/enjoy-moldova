@@ -14,6 +14,7 @@ Redirect 301 /tours/gagausia-tour/ /tours/gagauzia-tour/
 Redirect 301 /tours/soroca-fortress-tour/ /tours/soroca-fortress-arta-rustica/
 Redirect 301 /tours/hiking-tour-tipova-saharna/ /tours/tipova-saharna-hiking/
 Redirect 301 /plan-your-trip/festivals-holidays/ /plan-your-trip/events-holidays/
+Redirect 301 /destinations/craftsmanship/ /destinations/workshops-experiences/
 Redirect 301 /about-moldova/moldova/ /about-moldova/facts/
 Redirect 301 /about-moldova/moldavian-cuisine/ /about-moldova/moldovan-cuisine/
 Redirect 301 /useful-info/emmergency-calls/ /plan-your-trip/general-advice/

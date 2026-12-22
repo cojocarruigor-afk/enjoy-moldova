@@ -327,14 +327,14 @@ QUOTE = '/contact/#quote'  # the trip builder is switched off for now (new site 
 # Main menu from "new site menu_11.26.docx": (label, url, groups); item = (label, url or None, live).
 # Items not live yet stay visible with a "soon" tag: linked when the page already exists, plain text when it doesn't.
 DEST_TYPES = [('wineries', 'Wineries'), ('monasteries', 'Monasteries'), ('natural-reserves', 'Natural reserves'),
-              ('historical-sights', 'Historical sights'), ('craftsmanship', 'Craftsmanship'), ('festivals', 'Festivals')]
+              ('historical-sights', 'Historical sights'), ('workshops-experiences', 'Workshops & Experiences'), ('festivals', 'Festivals')]
 MENU = [
     ('Tours', '/tours/', [
         ('Popular tours', [('1-day trips', '/tours/day-trips/', True), ('Weekend trips (2–3 days)', None, False), ('City breaks', None, False)]),
         ('Wineries & wine tastings', [('All wineries', '/tours/wineries/', True)]),
         ('By interest', [('Wine tours', '/tours/wine-tours/', False), ('Culture & heritage', '/tours/culture-heritage/', False),
                          ('Nature & countryside', '/tours/nature-countryside/', False), ('Active trips', None, False)])]),
-    ('Destinations', '/destinations/', [('By type', [(n, {'wineries': '/tours/wineries/', 'monasteries': '/destinations/monasteries/', 'historical-sights': '/destinations/historical-sights/', 'craftsmanship': '/destinations/craftsmanship/', 'festivals': '/destinations/festivals/'}.get(k, f'/destinations/#{k}'), True) for k, n in DEST_TYPES])]),
+    ('Destinations', '/destinations/', [('By type', [(n, {'wineries': '/tours/wineries/', 'monasteries': '/destinations/monasteries/', 'historical-sights': '/destinations/historical-sights/', 'workshops-experiences': '/destinations/workshops-experiences/', 'festivals': '/destinations/festivals/'}.get(k, f'/destinations/#{k}'), True) for k, n in DEST_TYPES])]),
     ('Plan your trip', '/plan-your-trip/', [
         ('Before you go', [('Is Moldova safe?', '/plan-your-trip/is-moldova-safe/', False), ('Moldova in 3, 5 or 7 days', '/plan-your-trip/moldova-itinerary/', True),
                            ('Cricova or Mileștii Mici?', '/plan-your-trip/cricova-vs-milestii-mici/', True), ('Build my trip', None, False)]),
@@ -1304,7 +1304,7 @@ SIGHT_PHOTO = {'soroca': '/img/soroca.jpg', 'transnistria': '/img/tiraspol.jpg',
 
 TYPE_PAGES = {  # menu → destination type pages (client, 12.12.2026): the map, then each place with its photo and a short text
     'historical-sights': ('Historical sights', 'Historical Sights of Moldova', 'Fortresses on the Dniester, a medieval church and the traces of the Soviet years.', 'Historical Sights of Moldova: Map & Photos'),
-    'craftsmanship': ('Craftsmanship', 'Craftsmanship of Moldova', 'Hand-woven carpets, Gagauz museums and village crafts kept alive by local masters.', 'Moldovan Crafts & Carpets: Map & Photos'),
+    'workshops-experiences': ('Workshops & Experiences', 'Workshops & Experiences in Moldova', 'Hand-woven carpets, Gagauz museums, village crafts and hands-on experiences with local masters.', 'Workshops & Experiences in Moldova: Crafts, Carpets & More'),
 }
 SIGHT_PHOTO.update({'arta-rustica': '/img/craft/arta-rustica.jpg', 'besalma': '/img/besalma.jpg', 'congaz': '/img/craft/congaz.jpg', 'gagauzia': '/img/gagauzia-festival.jpg'})
 

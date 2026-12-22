@@ -237,6 +237,7 @@ NEW_SLUGS = {  # tour data key (= old slug) → new slug
 }
 PAGE_REDIRECTS = {
     '/plan-your-trip/festivals-holidays/': '/plan-your-trip/events-holidays/',  # renamed by the client, 12.12.2026
+    '/destinations/craftsmanship/': '/destinations/workshops-experiences/',  # renamed by the client, 22.12.2026
     '/about-moldova/moldova/': '/about-moldova/facts/',
     '/about-moldova/moldavian-cuisine/': '/about-moldova/moldovan-cuisine/',
     # old pages merged into the new menu (11.2026)
@@ -349,7 +350,7 @@ DEST_TYPE = {
     'monasteries': ['capriana', 'curchi', 'orheiul-vechi'],
     'natural-reserves': ['tipova-saharna'],
     'historical-sights': ['soroca', 'transnistria', 'tighina', 'causeni', 'petru-costin'],
-    'craftsmanship': ['arta-rustica', 'besalma', 'congaz', 'gagauzia'],
+    'workshops-experiences': ['arta-rustica', 'besalma', 'congaz', 'gagauzia'],
     'festivals': [],
 }
 
